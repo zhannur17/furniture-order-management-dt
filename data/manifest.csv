@@ -1,0 +1,11 @@
+file,source_sheet,source_range,rows,columns,blank_cells
+processed/zenodo/simulation_inputs.csv,Simulation_Input_Data,A10:AN20,418,3,0
+processed/zenodo/lead_time_pairs.csv,Lead_Time_Paired Data,A21:AH27; A31:AH37,231,4,0
+processed/zenodo/setup_tasks.csv,Setup_Time_Data,B3:G32,30,6,0
+processed/zenodo/defect_counts.csv,Defect_Data,B3:E4,2,4,0
+processed/zenodo/simulation_results.csv,Simulation_Results_Data,A18:C31,14,3,0
+processed/figshare/capacityproduction.csv,Data,A3:D42,40,4,0
+processed/figshare/demand.csv,Data,A3:B42,40,2,0
+processed/mendeley/current_cycle.csv,1,B5:E12,8,4,0
+processed/mendeley/proposed_cycle.csv,2,C4:F11,8,4,0
+processed/mendeley/oee_summary.csv,5,I5:K10,6,3,0
