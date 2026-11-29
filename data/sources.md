@@ -13,11 +13,18 @@
 - https://doi.org/10.6084/m9.figshare.14444609.v1
 - Original files: CapacityProduction.xlsx, Demand.xlsx, FitSummaryCapacityProduction.dft, FitSummaryDemand.dft.
 - Only the Data sheets are extracted; fitted distributions and repeated statistical views are retained in the originals.
-- License must be verified on the source page before public redistribution.
+- License: Creative Commons Attribution 4.0 International (CC BY 4.0).
+- https://creativecommons.org/licenses/by/4.0/
+- License verified on November 29, 2026.
+- Related publication authors: José Emmanuel Gómez-Rocha,
+  Eva Selene Hernández-Gress, Héctor Rivera-Gómez (2021).
 
 ## S3 — Mendeley Data
 - Improvement in the furniture manufacturing.
 - https://data.mendeley.com/datasets/69wsz4p8n9/1
 - Original file: Dataset DEMAIC 21062020.xlsx.
 - Current and proposed process tables and OEE summary are extracted. The workbook identifies the process as manufacture of a 9-services locker; it is not assumed equivalent to the cedar production process in S1.
-- License must be verified on the source page before public redistribution.
+- License: Creative Commons Attribution 4.0 International (CC BY 4.0).
+- https://creativecommons.org/licenses/by/4.0/
+- License verified on November 29, 2026.
+- Author: Patricia Acosta-Vargas (2020).
