@@ -1,0 +1,9 @@
+operation_id,description,minimum_time,takt
+1,Cut pieces,22.39,512
+2,Tracing,13.53,512
+3,Blunt,7.46,512
+4,Bent,68.7,512
+5,armed,126.17,512
+6,Prepared,54.45,512
+7,Painted,57.15,512
+8,Final Enlistment,26.46,512

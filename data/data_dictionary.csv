@@ -1,0 +1,38 @@
+file,feature,type,description,unit
+processed/zenodo/simulation_inputs.csv,workstation,category,Original workstation label,
+processed/zenodo/simulation_inputs.csv,sample_id,integer,Sample number within workstation,
+processed/zenodo/simulation_inputs.csv,time_minutes,float,Reported simulation input time,min
+processed/zenodo/lead_time_pairs.csv,operation,category,Production operation,
+processed/zenodo/lead_time_pairs.csv,sample_id,integer,Paired sample number,
+processed/zenodo/lead_time_pairs.csv,before_minutes_per_unit,float,Before framework lead time,min/unit
+processed/zenodo/lead_time_pairs.csv,after_minutes_per_unit,float,After framework lead time,min/unit
+processed/zenodo/setup_tasks.csv,activity_before,category,Original activity,
+processed/zenodo/setup_tasks.csv,method_before,category,Original method,
+processed/zenodo/setup_tasks.csv,minutes_before,float,Time before SMED,min
+processed/zenodo/setup_tasks.csv,activity_after,category,Improved activity,
+processed/zenodo/setup_tasks.csv,method_after,category,Improved method,
+processed/zenodo/setup_tasks.csv,minutes_after,float,Time after SMED,min
+processed/zenodo/defect_counts.csv,cause,category,Defect cause,
+processed/zenodo/defect_counts.csv,before_units_year,integer,Before framework count,units/year
+processed/zenodo/defect_counts.csv,after_units_year,integer,After framework count,units/year
+processed/zenodo/defect_counts.csv,difference_units_year,integer,Reported difference,units/year
+processed/zenodo/simulation_results.csv,metric,category,Arena output metric,
+processed/zenodo/simulation_results.csv,before_value,float,Reported before value,metric-specific
+processed/zenodo/simulation_results.csv,after_value,float,Reported after value,metric-specific
+processed/figshare/capacityproduction.csv,period,integer,Period identifier,
+processed/figshare/capacityproduction.csv,workers,integer,Worker count,workers
+processed/figshare/capacityproduction.csv,parts,integer,Parts produced,parts
+processed/figshare/capacityproduction.csv,capacity_production,float,Parts per worker per period,parts/worker/period
+processed/figshare/demand.csv,period,integer,Period identifier,
+processed/figshare/demand.csv,demand,integer,Reported demand,not confirmed
+processed/mendeley/current_cycle.csv,operation_id,integer,Operation number,
+processed/mendeley/current_cycle.csv,description,category,Original operation label,
+processed/mendeley/current_cycle.csv,minimum_time,float,Reported minimum operation time,min (context: sheet 3)
+processed/mendeley/current_cycle.csv,takt,float,Reported takt time,unit not explicit
+processed/mendeley/proposed_cycle.csv,operation_id,integer,Operation number,
+processed/mendeley/proposed_cycle.csv,description,category,Original operation label,
+processed/mendeley/proposed_cycle.csv,minimum_time,float,Reported minimum operation time,min (context: sheet 3)
+processed/mendeley/proposed_cycle.csv,takt,float,Reported takt time,unit not explicit
+processed/mendeley/oee_summary.csv,metric,category,Reported OEE metric,
+processed/mendeley/oee_summary.csv,value,float,Reported value,metric-specific
+processed/mendeley/oee_summary.csv,unit,category,Source unit,
