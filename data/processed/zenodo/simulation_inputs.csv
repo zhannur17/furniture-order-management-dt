@@ -1,0 +1,419 @@
+workstation,sample_id,time_minutes
+Cedar Arrival,1,10
+Cedar Arrival,2,11
+Cedar Arrival,3,12
+Cedar Arrival,4,9
+Cedar Arrival,5,8
+Cedar Arrival,6,14
+Cedar Arrival,7,9
+Cedar Arrival,8,13
+Cedar Arrival,9,9
+Cedar Arrival,10,13
+Cedar Arrival,11,14
+Cedar Arrival,12,14
+Cedar Arrival,13,14
+Cedar Arrival,14,13
+Cedar Arrival,15,12
+Cedar Arrival,16,13
+Cedar Arrival,17,10
+Cedar Arrival,18,8
+Cedar Arrival,19,8
+Cedar Arrival,20,13
+Cedar Arrival,21,14
+Cedar Arrival,22,8
+Cedar Arrival,23,10
+Cedar Arrival,24,10
+Cedar Arrival,25,8
+Cedar Arrival,26,14
+Cedar Arrival,27,11
+Cedar Arrival,28,13
+Cedar Arrival,29,11
+Cedar Arrival,30,8
+Cedar Arrival,31,9
+Cedar Arrival,32,13
+Cedar Arrival,33,10
+Cedar Arrival,34,11
+Cedar Arrival,35,14
+Cedar Arrival,36,9
+Cedar Arrival,37,10
+Cedar Arrival,38,9
+Cutting Machine - Band SAW,1,28
+Cutting Machine - Band SAW,2,24
+Cutting Machine - Band SAW,3,27
+Cutting Machine - Band SAW,4,26
+Cutting Machine - Band SAW,5,27
+Cutting Machine - Band SAW,6,27
+Cutting Machine - Band SAW,7,23
+Cutting Machine - Band SAW,8,23
+Cutting Machine - Band SAW,9,27
+Cutting Machine - Band SAW,10,24
+Cutting Machine - Band SAW,11,26
+Cutting Machine - Band SAW,12,24
+Cutting Machine - Band SAW,13,26
+Cutting Machine - Band SAW,14,25
+Cutting Machine - Band SAW,15,23
+Cutting Machine - Band SAW,16,24
+Cutting Machine - Band SAW,17,28
+Cutting Machine - Band SAW,18,25
+Cutting Machine - Band SAW,19,28
+Cutting Machine - Band SAW,20,27
+Cutting Machine - Band SAW,21,28
+Cutting Machine - Band SAW,22,25
+Cutting Machine - Band SAW,23,27
+Cutting Machine - Band SAW,24,28
+Cutting Machine - Band SAW,25,28
+Cutting Machine - Band SAW,26,27
+Cutting Machine - Band SAW,27,26
+Cutting Machine - Band SAW,28,28
+Cutting Machine - Band SAW,29,26
+Cutting Machine - Band SAW,30,27
+Cutting Machine - Band SAW,31,25
+Cutting Machine - Band SAW,32,27
+Cutting Machine - Band SAW,33,26
+Cutting Machine - Band SAW,34,25
+Cutting Machine - Band SAW,35,24
+Cutting Machine - Band SAW,36,24
+Cutting Machine - Band SAW,37,28
+Cutting Machine - Band SAW,38,25
+Cutting Machine - Table SAW,1,27
+Cutting Machine - Table SAW,2,30
+Cutting Machine - Table SAW,3,32
+Cutting Machine - Table SAW,4,28
+Cutting Machine - Table SAW,5,27
+Cutting Machine - Table SAW,6,32
+Cutting Machine - Table SAW,7,30
+Cutting Machine - Table SAW,8,32
+Cutting Machine - Table SAW,9,28
+Cutting Machine - Table SAW,10,30
+Cutting Machine - Table SAW,11,27
+Cutting Machine - Table SAW,12,30
+Cutting Machine - Table SAW,13,29
+Cutting Machine - Table SAW,14,27
+Cutting Machine - Table SAW,15,30
+Cutting Machine - Table SAW,16,28
+Cutting Machine - Table SAW,17,28
+Cutting Machine - Table SAW,18,27
+Cutting Machine - Table SAW,19,32
+Cutting Machine - Table SAW,20,29
+Cutting Machine - Table SAW,21,31
+Cutting Machine - Table SAW,22,29
+Cutting Machine - Table SAW,23,32
+Cutting Machine - Table SAW,24,32
+Cutting Machine - Table SAW,25,31
+Cutting Machine - Table SAW,26,29
+Cutting Machine - Table SAW,27,28
+Cutting Machine - Table SAW,28,28
+Cutting Machine - Table SAW,29,31
+Cutting Machine - Table SAW,30,28
+Cutting Machine - Table SAW,31,27
+Cutting Machine - Table SAW,32,31
+Cutting Machine - Table SAW,33,28
+Cutting Machine - Table SAW,34,30
+Cutting Machine - Table SAW,35,27
+Cutting Machine - Table SAW,36,28
+Cutting Machine - Table SAW,37,31
+Cutting Machine - Table SAW,38,32
+Cutting Machine - Milter SAW,1,30
+Cutting Machine - Milter SAW,2,32
+Cutting Machine - Milter SAW,3,33
+Cutting Machine - Milter SAW,4,32
+Cutting Machine - Milter SAW,5,30
+Cutting Machine - Milter SAW,6,31
+Cutting Machine - Milter SAW,7,34
+Cutting Machine - Milter SAW,8,30
+Cutting Machine - Milter SAW,9,30
+Cutting Machine - Milter SAW,10,34
+Cutting Machine - Milter SAW,11,31
+Cutting Machine - Milter SAW,12,30
+Cutting Machine - Milter SAW,13,33
+Cutting Machine - Milter SAW,14,34
+Cutting Machine - Milter SAW,15,30
+Cutting Machine - Milter SAW,16,30
+Cutting Machine - Milter SAW,17,33
+Cutting Machine - Milter SAW,18,32
+Cutting Machine - Milter SAW,19,33
+Cutting Machine - Milter SAW,20,34
+Cutting Machine - Milter SAW,21,33
+Cutting Machine - Milter SAW,22,35
+Cutting Machine - Milter SAW,23,33
+Cutting Machine - Milter SAW,24,34
+Cutting Machine - Milter SAW,25,34
+Cutting Machine - Milter SAW,26,31
+Cutting Machine - Milter SAW,27,32
+Cutting Machine - Milter SAW,28,35
+Cutting Machine - Milter SAW,29,35
+Cutting Machine - Milter SAW,30,30
+Cutting Machine - Milter SAW,31,34
+Cutting Machine - Milter SAW,32,30
+Cutting Machine - Milter SAW,33,32
+Cutting Machine - Milter SAW,34,34
+Cutting Machine - Milter SAW,35,34
+Cutting Machine - Milter SAW,36,34
+Cutting Machine - Milter SAW,37,31
+Cutting Machine - Milter SAW,38,30
+Cutting Machine: Planner,1,42
+Cutting Machine: Planner,2,42
+Cutting Machine: Planner,3,36
+Cutting Machine: Planner,4,41
+Cutting Machine: Planner,5,38
+Cutting Machine: Planner,6,36
+Cutting Machine: Planner,7,40
+Cutting Machine: Planner,8,42
+Cutting Machine: Planner,9,37
+Cutting Machine: Planner,10,38
+Cutting Machine: Planner,11,36
+Cutting Machine: Planner,12,37
+Cutting Machine: Planner,13,38
+Cutting Machine: Planner,14,38
+Cutting Machine: Planner,15,42
+Cutting Machine: Planner,16,42
+Cutting Machine: Planner,17,41
+Cutting Machine: Planner,18,37
+Cutting Machine: Planner,19,37
+Cutting Machine: Planner,20,40
+Cutting Machine: Planner,21,39
+Cutting Machine: Planner,22,41
+Cutting Machine: Planner,23,41
+Cutting Machine: Planner,24,40
+Cutting Machine: Planner,25,42
+Cutting Machine: Planner,26,40
+Cutting Machine: Planner,27,38
+Cutting Machine: Planner,28,38
+Cutting Machine: Planner,29,41
+Cutting Machine: Planner,30,38
+Cutting Machine: Planner,31,42
+Cutting Machine: Planner,32,41
+Cutting Machine: Planner,33,38
+Cutting Machine: Planner,34,40
+Cutting Machine: Planner,35,42
+Cutting Machine: Planner,36,42
+Cutting Machine: Planner,37,42
+Cutting Machine: Planner,38,37
+Cutting Machine: Planner 2,1,27
+Cutting Machine: Planner 2,2,25
+Cutting Machine: Planner 2,3,21
+Cutting Machine: Planner 2,4,30
+Cutting Machine: Planner 2,5,26
+Cutting Machine: Planner 2,6,27
+Cutting Machine: Planner 2,7,26
+Cutting Machine: Planner 2,8,27
+Cutting Machine: Planner 2,9,28
+Cutting Machine: Planner 2,10,23
+Cutting Machine: Planner 2,11,23
+Cutting Machine: Planner 2,12,27
+Cutting Machine: Planner 2,13,28
+Cutting Machine: Planner 2,14,27
+Cutting Machine: Planner 2,15,27
+Cutting Machine: Planner 2,16,22
+Cutting Machine: Planner 2,17,21
+Cutting Machine: Planner 2,18,26
+Cutting Machine: Planner 2,19,27
+Cutting Machine: Planner 2,20,20
+Cutting Machine: Planner 2,21,21
+Cutting Machine: Planner 2,22,20
+Cutting Machine: Planner 2,23,25
+Cutting Machine: Planner 2,24,30
+Cutting Machine: Planner 2,25,27
+Cutting Machine: Planner 2,26,22
+Cutting Machine: Planner 2,27,23
+Cutting Machine: Planner 2,28,21
+Cutting Machine: Planner 2,29,20
+Cutting Machine: Planner 2,30,26
+Cutting Machine: Planner 2,31,30
+Cutting Machine: Planner 2,32,24
+Cutting Machine: Planner 2,33,29
+Cutting Machine: Planner 2,34,25
+Cutting Machine: Planner 2,35,25
+Cutting Machine: Planner 2,36,27
+Cutting Machine: Planner 2,37,30
+Cutting Machine: Planner 2,38,22
+Assembly Machine: Nail Gun 1,1,20
+Assembly Machine: Nail Gun 1,2,21
+Assembly Machine: Nail Gun 1,3,21
+Assembly Machine: Nail Gun 1,4,18
+Assembly Machine: Nail Gun 1,5,18
+Assembly Machine: Nail Gun 1,6,16
+Assembly Machine: Nail Gun 1,7,20
+Assembly Machine: Nail Gun 1,8,21
+Assembly Machine: Nail Gun 1,9,16
+Assembly Machine: Nail Gun 1,10,16
+Assembly Machine: Nail Gun 1,11,19
+Assembly Machine: Nail Gun 1,12,19
+Assembly Machine: Nail Gun 1,13,18
+Assembly Machine: Nail Gun 1,14,17
+Assembly Machine: Nail Gun 1,15,16
+Assembly Machine: Nail Gun 1,16,16
+Assembly Machine: Nail Gun 1,17,17
+Assembly Machine: Nail Gun 1,18,17
+Assembly Machine: Nail Gun 1,19,20
+Assembly Machine: Nail Gun 1,20,17
+Assembly Machine: Nail Gun 1,21,21
+Assembly Machine: Nail Gun 1,22,17
+Assembly Machine: Nail Gun 1,23,17
+Assembly Machine: Nail Gun 1,24,19
+Assembly Machine: Nail Gun 1,25,18
+Assembly Machine: Nail Gun 1,26,19
+Assembly Machine: Nail Gun 1,27,20
+Assembly Machine: Nail Gun 1,28,19
+Assembly Machine: Nail Gun 1,29,21
+Assembly Machine: Nail Gun 1,30,18
+Assembly Machine: Nail Gun 1,31,19
+Assembly Machine: Nail Gun 1,32,17
+Assembly Machine: Nail Gun 1,33,21
+Assembly Machine: Nail Gun 1,34,16
+Assembly Machine: Nail Gun 1,35,16
+Assembly Machine: Nail Gun 1,36,17
+Assembly Machine: Nail Gun 1,37,18
+Assembly Machine: Nail Gun 1,38,19
+Assembly Machine: Nail Gun 2,1,25
+Assembly Machine: Nail Gun 2,2,25
+Assembly Machine: Nail Gun 2,3,21
+Assembly Machine: Nail Gun 2,4,23
+Assembly Machine: Nail Gun 2,5,20
+Assembly Machine: Nail Gun 2,6,22
+Assembly Machine: Nail Gun 2,7,23
+Assembly Machine: Nail Gun 2,8,23
+Assembly Machine: Nail Gun 2,9,21
+Assembly Machine: Nail Gun 2,10,23
+Assembly Machine: Nail Gun 2,11,24
+Assembly Machine: Nail Gun 2,12,20
+Assembly Machine: Nail Gun 2,13,20
+Assembly Machine: Nail Gun 2,14,22
+Assembly Machine: Nail Gun 2,15,24
+Assembly Machine: Nail Gun 2,16,24
+Assembly Machine: Nail Gun 2,17,20
+Assembly Machine: Nail Gun 2,18,21
+Assembly Machine: Nail Gun 2,19,23
+Assembly Machine: Nail Gun 2,20,24
+Assembly Machine: Nail Gun 2,21,21
+Assembly Machine: Nail Gun 2,22,21
+Assembly Machine: Nail Gun 2,23,24
+Assembly Machine: Nail Gun 2,24,23
+Assembly Machine: Nail Gun 2,25,22
+Assembly Machine: Nail Gun 2,26,25
+Assembly Machine: Nail Gun 2,27,24
+Assembly Machine: Nail Gun 2,28,21
+Assembly Machine: Nail Gun 2,29,21
+Assembly Machine: Nail Gun 2,30,21
+Assembly Machine: Nail Gun 2,31,25
+Assembly Machine: Nail Gun 2,32,21
+Assembly Machine: Nail Gun 2,33,24
+Assembly Machine: Nail Gun 2,34,20
+Assembly Machine: Nail Gun 2,35,22
+Assembly Machine: Nail Gun 2,36,21
+Assembly Machine: Nail Gun 2,37,20
+Assembly Machine: Nail Gun 2,38,25
+Painting Machine: Spray Gun 1,1,42
+Painting Machine: Spray Gun 1,2,46
+Painting Machine: Spray Gun 1,3,49
+Painting Machine: Spray Gun 1,4,42
+Painting Machine: Spray Gun 1,5,43
+Painting Machine: Spray Gun 1,6,40
+Painting Machine: Spray Gun 1,7,42
+Painting Machine: Spray Gun 1,8,46
+Painting Machine: Spray Gun 1,9,47
+Painting Machine: Spray Gun 1,10,46
+Painting Machine: Spray Gun 1,11,41
+Painting Machine: Spray Gun 1,12,41
+Painting Machine: Spray Gun 1,13,43
+Painting Machine: Spray Gun 1,14,46
+Painting Machine: Spray Gun 1,15,46
+Painting Machine: Spray Gun 1,16,43
+Painting Machine: Spray Gun 1,17,44
+Painting Machine: Spray Gun 1,18,41
+Painting Machine: Spray Gun 1,19,43
+Painting Machine: Spray Gun 1,20,50
+Painting Machine: Spray Gun 1,21,48
+Painting Machine: Spray Gun 1,22,49
+Painting Machine: Spray Gun 1,23,45
+Painting Machine: Spray Gun 1,24,47
+Painting Machine: Spray Gun 1,25,50
+Painting Machine: Spray Gun 1,26,46
+Painting Machine: Spray Gun 1,27,40
+Painting Machine: Spray Gun 1,28,49
+Painting Machine: Spray Gun 1,29,47
+Painting Machine: Spray Gun 1,30,41
+Painting Machine: Spray Gun 1,31,46
+Painting Machine: Spray Gun 1,32,43
+Painting Machine: Spray Gun 1,33,41
+Painting Machine: Spray Gun 1,34,47
+Painting Machine: Spray Gun 1,35,49
+Painting Machine: Spray Gun 1,36,42
+Painting Machine: Spray Gun 1,37,41
+Painting Machine: Spray Gun 1,38,43
+Painting Machine: Spray Gun 2,1,48
+Painting Machine: Spray Gun 2,2,50
+Painting Machine: Spray Gun 2,3,52
+Painting Machine: Spray Gun 2,4,51
+Painting Machine: Spray Gun 2,5,45
+Painting Machine: Spray Gun 2,6,48
+Painting Machine: Spray Gun 2,7,44
+Painting Machine: Spray Gun 2,8,47
+Painting Machine: Spray Gun 2,9,50
+Painting Machine: Spray Gun 2,10,48
+Painting Machine: Spray Gun 2,11,46
+Painting Machine: Spray Gun 2,12,48
+Painting Machine: Spray Gun 2,13,45
+Painting Machine: Spray Gun 2,14,48
+Painting Machine: Spray Gun 2,15,46
+Painting Machine: Spray Gun 2,16,47
+Painting Machine: Spray Gun 2,17,45
+Painting Machine: Spray Gun 2,18,44
+Painting Machine: Spray Gun 2,19,51
+Painting Machine: Spray Gun 2,20,48
+Painting Machine: Spray Gun 2,21,46
+Painting Machine: Spray Gun 2,22,51
+Painting Machine: Spray Gun 2,23,44
+Painting Machine: Spray Gun 2,24,52
+Painting Machine: Spray Gun 2,25,48
+Painting Machine: Spray Gun 2,26,48
+Painting Machine: Spray Gun 2,27,50
+Painting Machine: Spray Gun 2,28,45
+Painting Machine: Spray Gun 2,29,45
+Painting Machine: Spray Gun 2,30,50
+Painting Machine: Spray Gun 2,31,47
+Painting Machine: Spray Gun 2,32,46
+Painting Machine: Spray Gun 2,33,47
+Painting Machine: Spray Gun 2,34,52
+Painting Machine: Spray Gun 2,35,52
+Painting Machine: Spray Gun 2,36,52
+Painting Machine: Spray Gun 2,37,44
+Painting Machine: Spray Gun 2,38,44
+Painting Machine: Spray Gun 3,1,44
+Painting Machine: Spray Gun 3,2,41
+Painting Machine: Spray Gun 3,3,43
+Painting Machine: Spray Gun 3,4,49
+Painting Machine: Spray Gun 3,5,47
+Painting Machine: Spray Gun 3,6,43
+Painting Machine: Spray Gun 3,7,54
+Painting Machine: Spray Gun 3,8,41
+Painting Machine: Spray Gun 3,9,52
+Painting Machine: Spray Gun 3,10,47
+Painting Machine: Spray Gun 3,11,45
+Painting Machine: Spray Gun 3,12,49
+Painting Machine: Spray Gun 3,13,45
+Painting Machine: Spray Gun 3,14,45
+Painting Machine: Spray Gun 3,15,51
+Painting Machine: Spray Gun 3,16,41
+Painting Machine: Spray Gun 3,17,42
+Painting Machine: Spray Gun 3,18,53
+Painting Machine: Spray Gun 3,19,42
+Painting Machine: Spray Gun 3,20,47
+Painting Machine: Spray Gun 3,21,49
+Painting Machine: Spray Gun 3,22,50
+Painting Machine: Spray Gun 3,23,47
+Painting Machine: Spray Gun 3,24,46
+Painting Machine: Spray Gun 3,25,50
+Painting Machine: Spray Gun 3,26,48
+Painting Machine: Spray Gun 3,27,44
+Painting Machine: Spray Gun 3,28,47
+Painting Machine: Spray Gun 3,29,51
+Painting Machine: Spray Gun 3,30,46
+Painting Machine: Spray Gun 3,31,42
+Painting Machine: Spray Gun 3,32,48
+Painting Machine: Spray Gun 3,33,47
+Painting Machine: Spray Gun 3,34,46
+Painting Machine: Spray Gun 3,35,53
+Painting Machine: Spray Gun 3,36,42
+Painting Machine: Spray Gun 3,37,44
+Painting Machine: Spray Gun 3,38,53

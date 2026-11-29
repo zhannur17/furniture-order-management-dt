@@ -1,0 +1,15 @@
+metric,before_value,after_value
+TSystem,109.84,73.733000000000004
+Queue 1 Size,0,0
+Queue 2 Size,1.325E-2,0
+Queue 3 Size,3.2689999999999997E-2,2.3599999999999999E-2
+Cedar.WIP,4.5746000000000002,1.917
+Cutting Machine: Saw Bench.Utilization,0.74314000000000002,0.59694999999999998
+Cutting Machine: Planer.Utilization,0.56998000000000004,3.2559999999999999E-2
+Cutting Machine: Mitre Saw.Utilization,0.42792999999999998,3.2559999999999999E-2
+Cutting Machine: Band Saw.Utilization,0.16395000000000001,0
+Assembly Machine: Nail Gun 1.Utilization,0.42053000000000001,0.20430000000000001
+Assembly Machine: Nail Gun 2.Utilization,0.65107000000000004,3.1269999999999999E-2
+Painting Machine: Pressure Spray Gun 1.Utilization,0.54215999999999998,0.42397000000000001
+Painting Machine: Pressure Spray Gun 2.Utilization,0.98472000000000004,0.20488999999999999
+Painting Machine: Pressure Spray Gun 3.Utilization,0.31502999999999998,3.2059999999999998E-2
