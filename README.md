@@ -48,7 +48,7 @@ Python, SimPy, FastAPI, PostgreSQL, React/TypeScript, Docker. The final choice i
 - `config/` configuration examples (placeholder values only)
 
 ## Status
-Analysis and design stage. Setup and test instructions will be added when code appears.
+The DIP-19 backend prototype runs on FastAPI and PostgreSQL. It supports the showroom order workflow from delivery estimate through confirmation and completion. Start it from `backend/` with `docker compose up --build` and open [Swagger UI](http://127.0.0.1:8000/docs). See the [backend guide](backend/README.md) for setup, examples and integration tests.
 
 ## Links
 - YouTrack: https://furniture-dt.youtrack.cloud/projects/DIP

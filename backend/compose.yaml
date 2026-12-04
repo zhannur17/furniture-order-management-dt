@@ -1,0 +1,31 @@
+name: furniture-orders
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: furniture
+      POSTGRES_USER: furniture
+      POSTGRES_PASSWORD: furniture
+    volumes:
+      - order_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U furniture -d furniture"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg://furniture:furniture@db:5432/furniture
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+volumes:
+  order_data:
