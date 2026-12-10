@@ -47,8 +47,17 @@ Python, SimPy, FastAPI, PostgreSQL, React/TypeScript, Docker. The final choice i
 - `experiments/` evaluation scripts
 - `config/` configuration examples (placeholder values only)
 
-## Status
-Analysis and design stage. Setup and test instructions will be added when code appears.
+## Run the showroom locally
+
+From the repository root, start the showroom interface, FastAPI and PostgreSQL together:
+
+```sh
+docker compose up --build -d --wait
+```
+
+Open [Sylva Twin](http://127.0.0.1:8080/) to create an order, calculate a delivery estimate and confirm a delivery date. **Orders** lists saved orders and supports production status changes. **Factory status** shows current station workloads. [Swagger](http://127.0.0.1:8080/docs) documents the API.
+
+PostgreSQL stores orders in the Compose volume `furniture-orders_order_data`. Use `docker compose stop` to stop the stack and `docker compose up -d --wait` to resume it. Set `WEB_PORT` or `API_PORT` before startup to change the default local ports (8080 and 8000). The [backend guide](backend/README.md) covers standalone API setup and integration tests.
 
 ## Links
 - YouTrack: https://furniture-dt.youtrack.cloud/projects/DIP
