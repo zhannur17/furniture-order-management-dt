@@ -5,6 +5,5 @@ __pycache__/
 .idea/
 .vscode/
 node_modules/
-# Manufacturing datasets
+# Original manufacturing datasets
 data/raw/
-data/processed/
