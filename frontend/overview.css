@@ -1,0 +1,142 @@
+.overview {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.overview > *,
+.overview .panel {
+  min-width: 0;
+}
+
+.overview-toolbar,
+.overview-filters,
+.overview-load,
+.overview-detail-heading {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.overview-toolbar,
+.overview-detail-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.overview-filterbar {
+  margin-bottom: 1rem;
+  align-items: flex-end;
+}
+
+.overview-filters {
+  flex-wrap: wrap;
+  gap: .75rem 1rem;
+}
+
+.overview-filters label {
+  display: grid;
+  gap: .35rem;
+}
+
+.overview-pager {
+  margin-top: 1rem;
+}
+
+.overview-order-link {
+  border: 0;
+  padding: .4rem 0;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.overview-order-link:hover,
+.overview-order-link:focus-visible {
+  text-decoration: underline;
+}
+
+.overview-detail-heading p {
+  margin: .25rem 0 0;
+}
+
+.overview-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.overview-fields dt {
+  color: var(--muted);
+  font-size: .84rem;
+}
+
+.overview-fields dd {
+  margin: .3rem 0 0;
+  font-weight: 600;
+}
+
+.overview-reasons {
+  margin: 1rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.overview-reasons li + li {
+  margin-top: .4rem;
+}
+
+.overview [data-feedback]:not(:empty) {
+  margin-top: .75rem;
+}
+
+.overview-load {
+  min-width: 7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.overview-load .load-track {
+  width: 6rem;
+  flex-shrink: 0;
+}
+
+.overview [data-status="draft"] {
+  background: var(--field);
+  color: var(--muted);
+}
+
+.overview [data-status="estimated"],
+.overview [data-status="in_production"] {
+  background: #e9f0f4;
+  color: #315a70;
+}
+
+.overview [data-status="at_risk"] {
+  background: #faf0d9;
+  color: #76511a;
+}
+
+.overview [data-status="late"] {
+  background: #fbece7;
+  color: var(--danger);
+}
+
+.overview-timestamp {
+  margin: .75rem 0 0;
+  font-size: .84rem;
+}
+
+@media (max-width: 520px) {
+  .overview th,
+  .overview td {
+    white-space: nowrap;
+  }
+
+  .overview-filters {
+    flex: 1;
+  }
+}

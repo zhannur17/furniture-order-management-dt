@@ -1,0 +1,79 @@
+.order-flow [hidden] {
+  display: none !important;
+}
+
+.order-fields,
+.order-options {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.order-fields,
+.order-items {
+  display: grid;
+  gap: 1rem;
+}
+
+.order-item-head,
+.order-option-list,
+.order-flow .order-option {
+  display: flex;
+  align-items: center;
+}
+
+.order-item-head {
+  justify-content: space-between;
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+
+.order-item-head h3 {
+  margin: 0;
+}
+
+.order-dimensions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+}
+
+.order-option-list {
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  margin-top: .4rem;
+}
+
+.order-flow .order-option {
+  gap: .55rem;
+  cursor: pointer;
+}
+
+.order-flow .order-option input {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  margin: 0;
+}
+
+.order-flow .add-item,
+.order-flow .actions,
+.order-flow .message:not([hidden]),
+.order-flow .order-confirm {
+  margin-top: 1rem;
+}
+
+.order-confirm .field {
+  max-width: 22rem;
+}
+
+.order-reasons {
+  padding-left: 1.25rem;
+}
+
+@media (max-width: 440px) {
+  .order-dimensions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
