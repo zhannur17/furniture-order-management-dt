@@ -49,6 +49,21 @@ class ProductionTrackingTests(unittest.TestCase):
         self.assertTrue(all(row['started_at'] is None and row['completed_at'] is None for row in view['stages']))
         with self.assertRaises(OrderError):apply_action(order,'start','cutting',self.now)
 
+    def test_manager_cannot_reduce_published_package_hold(self):
+        from app.reference_profile import reference_profile
+        profile = reference_profile()
+        order = self.order()
+        order.items[0].update(product_type="chair", material="solid_wood", quantity=1,
+                              coating_min_drying_hours=1)
+        order.estimate = {"model_info": {"resource_configuration": profile}}
+        start = self.through_painting(order)
+        apply_action(order, "start", "drying", start)
+        self.assertEqual(order.production["coating_min_drying_hours"], 24)
+        with self.assertRaises(OrderError):
+            apply_action(order, "complete", "drying", start + timedelta(hours=24))
+        apply_action(order, "complete", "drying", start + timedelta(hours=24, minutes=25))
+        self.assertEqual(order.production["current_stage"], "packing")
+
     def test_sequential_route_no_status_bypass(self):
         order=self.order()
         mark_in_production(order,self.now)

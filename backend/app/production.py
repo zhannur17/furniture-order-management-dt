@@ -67,6 +67,8 @@ def coating_minimum(items,config=None):
                 raise ValueError('invalid coating floor')
         except (TypeError,ValueError):
             hours=default
+        if is_reference_profile(config):
+            hours = max(hours, config['packing_min_hours'])
         values.append(hours)
     return max(values,default=0.0)
 

@@ -44,7 +44,8 @@ app = FastAPI(
     version="0.1.0",
     description=(
         "DIP-19 showroom prototype. Estimate a furniture order, confirm the promised "
-        "date, then track it through production. Dates and timestamps use UTC."
+        "date, then track it through production. Workshop dates use Asia/Almaty. "
+        "Timestamps include their offset."
     ),
     lifespan=lifespan,
     responses={
@@ -271,6 +272,10 @@ def save_order(payload: SaveRequest, session: DB, response: Response):
             return public_order(order)
         if order.status != "estimated":
             raise OrderError(409, "invalid_transition", "Only an estimated order can be confirmed.")
+        saved = ((order.estimate or {}).get("model_info") or {}).get("resource_configuration") or {}
+        current = load_resources()
+        if not is_documented(saved) or is_reference_profile(saved) != is_reference_profile(current):
+            raise OrderError(409, "estimate_stale", "Re-estimate this order in the selected workshop before confirming.")
         validate_committed_date(order, active_items(session), now, payload.committed_date)
         shortages = [] if is_reference_profile(load_resources()) else check_materials(order.items, active_items(session), now, order.allow_backorder)
         ready_date = max((short["next_delivery_date"] for short in shortages), default=None)

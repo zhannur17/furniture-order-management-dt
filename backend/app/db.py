@@ -90,7 +90,13 @@ def get_session() -> Iterator[Session]:
 def lock_workload(session: Session) -> None:
     # Confirmations on different rows compete for the same material stock.
     # The next statement sees committed changes after the previous holder exits.
-    if not LOCAL_SQLITE:
+    if LOCAL_SQLITE:
+        # SQLite ignores SELECT FOR UPDATE. Take the write reservation before
+        # checking inventory so concurrent clients cannot both claim it.
+        connection = session.connection()
+        if not connection.connection.driver_connection.in_transaction:
+            connection.exec_driver_sql("BEGIN IMMEDIATE")
+    else:
         session.execute(text("SELECT pg_advisory_xact_lock(19019, 2)"))
 
 

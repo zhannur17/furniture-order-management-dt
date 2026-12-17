@@ -1,4 +1,4 @@
-"""Integration checks for a running test instance with its own PostgreSQL database."""
+"""Integration checks for a disposable API process with an isolated inventory."""
 
 import json
 import os
@@ -13,7 +13,7 @@ from uuid import uuid4
 def sample_order():
     return {
         "customer": {"name": "Integration test", "contact": "showroom@example.test"},
-        "requested_date": (datetime.now(UTC).date() + timedelta(days=30)).isoformat(),
+        "requested_date": (datetime.now(UTC).date() + timedelta(days=365)).isoformat(),
         "items": [
             {
                 "product_type": "wardrobe",
@@ -101,8 +101,12 @@ class OrderApiTest(unittest.TestCase):
         self.expect(409, "PATCH", path + "/status", {"status": "completed"})
         self.expect(200, "PATCH", path + "/status", {"status": "in_production"})
         self.assertEqual(self.expect(409, "PUT", path, order)["error"]["code"], "order_locked")
-        self.expect(200, "PATCH", path + "/status", {"status": "completed"})
-        self.assertEqual(self.expect(200, "GET", path)["status"], "completed")
+        blocked = self.expect(409, "PATCH", path + "/status", {"status": "completed"})
+        self.assertEqual(blocked["error"]["code"], "production_incomplete")
+        self.assertEqual(self.expect(200, "GET", path)["status"], "in_production")
+        self.assertEqual(self.expect(200, "GET", path + "/production")["current_stage"], "cutting")
+        skipped = self.expect(409, "POST", path + "/production", {"action": "start", "stage": "packing"})
+        self.assertEqual(skipped["error"]["code"], "invalid_stage_transition")
 
     def test_draft_requires_an_estimate_before_confirmation(self):
         order = sample_order()
@@ -128,10 +132,35 @@ class OrderApiTest(unittest.TestCase):
         missing = self.expect(404, "GET", "/orders/" + uuid4().hex)
         self.assertEqual(missing["error"]["code"], "order_not_found")
 
+    def test_profile_switch_requires_a_fresh_quote(self):
+        # The dedicated test harness supplies a documented manual fixture.
+        original = self.expect(200, "GET", "/factory/resources")
+        self.assertTrue(original.get("confirmed_by_manager"))
+        payload = sample_order() | {"allow_backorder": True}
+        payload["items"] = [{
+            "product_type": "chair", "material": "solid_wood", "finish": "painted",
+            "dimensions_mm": {"width": 450, "height": 900, "depth": 450}, "quantity": 1,
+        }]
+        quote = self.expect(200, "POST", "/orders/estimate", payload)
+        self.assertIsNotNone(quote["estimate"]["most_likely"])
+        profile = self.expect(200, "POST", "/factory/profiles/wooden-chair-reference-v1/activate")
+        try:
+            confirmation = {"order_id": quote["order_id"], "committed_date": payload["requested_date"]}
+            blocked = self.expect(409, "POST", "/orders", confirmation)
+            self.assertEqual(blocked["error"]["code"], "estimate_stale")
+            self.assertEqual(self.expect(200, "GET", "/factory/status")["orders_in_progress"], 0)
+            revised = self.expect(200, "PUT", "/orders/" + quote["order_id"], payload)
+            self.assertEqual(revised["estimate"]["simulation"]["runs"], 1)
+            self.assertEqual(revised["estimate"]["method"], "ml_simpy_hybrid")
+            self.expect(201, "POST", "/orders", confirmation)
+            self.assertEqual(self.expect(200, "GET", "/factory/status")["orders_in_progress"], 1)
+        finally:
+            self.expect(200, "PUT", "/factory/resources", original | {"revision": profile["revision"]})
+
     def test_material_shortage_and_backorder(self):
         order = sample_order()
         item = order["items"][0]
-        item.update(material="solid_wood", quantity=50)
+        item.update(material="solid_wood", quantity=3)
         item["dimensions_mm"] = {"width": 3000, "height": 2800, "depth": 1000}
         shortage = self.expect(409, "POST", "/orders/estimate", order)
         self.assertEqual(shortage["error"]["code"], "material_shortage")
@@ -144,11 +173,12 @@ class OrderApiTest(unittest.TestCase):
         })
         path = "/orders/" + draft["order_id"] + "/status"
         self.expect(200, "PATCH", path, {"status": "in_production"})
-        self.expect(200, "PATCH", path, {"status": "completed"})
+        blocked = self.expect(409, "PATCH", path, {"status": "completed"})
+        self.assertEqual(blocked["error"]["code"], "production_incomplete")
 
     def test_competing_confirmations_share_stock(self):
         order = sample_order()
-        # Three MDF sheets per order against an initial stock of four sheets.
+        # The order consumes the four available MDF sheets.
         order["items"][0].update(material="mdf", quantity=2)
         drafts = [self.expect(200, "POST", "/orders/estimate", order) for _ in range(2)]
         flexible = self.expect(200, "POST", "/orders/estimate", order | {"allow_backorder": True})
@@ -171,4 +201,5 @@ class OrderApiTest(unittest.TestCase):
                 self.assertEqual(self.expect(200, "GET", path)["status"], "estimated")
             else:
                 self.expect(200, "PATCH", path + "/status", {"status": "in_production"})
-                self.expect(200, "PATCH", path + "/status", {"status": "completed"})
+                blocked = self.expect(409, "PATCH", path + "/status", {"status": "completed"})
+                self.assertEqual(blocked["error"]["code"], "production_incomplete")
