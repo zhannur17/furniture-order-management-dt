@@ -16,13 +16,15 @@ This document outlines who will be doing work for various tasks on a project, ho
 | Documents | folder `docs/` in the repository |
 | Interface mockups | folder `docs/mockups/` (the Figma link is in its README) |
 
+Current publication split and implementation limits (17 December 2026): [team handoff](13-team-handoff-2026-12-17.md). Shared ML is packaged with the twin dependency; individual publishing does not imply sole authorship. Independent emulator/generator/experiment automation remain planned.
+
 ## 3. Team and Responsibilities
 
 There are two of us in the team. Every task in YouTrack has one person who does it. She writes the files and makes the commits from her own account. The other person checks the pull request and merges it. Nobody merges her own pull request.
 
 | Member | What she is responsible for | What she has done so far | What she will do next |
 |---|---|---|---|
-| Zhannur Meirambek | Requirements, architecture, digital twin, frontend, statistics | Literature review of original articles, proposal, technology comparison, requirements, architecture with component diagram, interface mockups | Digital twin in SimPy, Monte Carlo runs, manager web interface, statistical analysis |
+| Zhannur Meirambek | Requirements, architecture, digital twin, frontend, statistics | Literature review of original articles, proposal, technology comparison, requirements, architecture with component diagram, interface mockups | Digital twin in SimPy, deterministic scheduling, manager web interface, statistical analysis (Monte Carlo removed by the team) |
 | Ayazhan Orynbasar | Backend, emulator, experiments, project plan | Literature review of review articles, comparison of existing systems, context and use case diagrams, API examples, verification plan, this plan | Backend and database, factory emulator, order generator, baselines B1 and B2, experiment runner, Docker Compose |
 
 Some things we do together:
@@ -49,7 +51,7 @@ The first date is fixed by the deadline. The other dates follow the weekly plan 
 | # | Phase | Date | What should be ready |
 |---|---|---|---|
 | M1 | First pre-defense submission (tag `pre-defense-1`) | 24 Oct 2026 | Proposal, evidence of relevance, literature review, system and technology comparison, requirements, architecture, API examples and mockups, verification plan, this plan, supervisor feedback, report and YouTrack screenshots |
-| M2 | Digital twin, first version (weeks 9–11) | 17 Dec 2026 | Model of the production line, Monte Carlo runs, first check of the 10 seconds limit (NFR-01) |
+| M2 | Digital twin, first version (weeks 9–11) | 17 Dec 2026 | Model of the production line, deterministic SimPy scheduling, first check of the 10 seconds limit (NFR-01) |
 | M3 | Factory emulator and order generator (weeks 9–11) | 17 Dec 2026 | Emulator that is separate from the twin, generator of synthetic orders |
 | M4 | Backend, database and manager interface (weeks 9–12) | 24 Dec 2026 | Order check, saving orders, endpoints for orders, catalog and factory status, tests for the main parts, five screens connected to the API |
 | M5 | Second pre-defense submission (tag `pre-defense-2`) | Date from the department | The system works from the interface to the twin, first experiment on one scenario, updated report |

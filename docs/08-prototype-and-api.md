@@ -1,3 +1,5 @@
+> Implementation revision: the executable estimator now uses one deterministic SimPy run and does not return a probability. This document retains the earlier research design; superseding implementation status and decisions are in [12-review-and-decisions-ru.md](12-review-and-decisions-ru.md). Training data, learned date forecasting and 3D remain pending agreement.
+
 # Prototype and API Examples
 
 **Author:** Ayazhan Orynbasar
