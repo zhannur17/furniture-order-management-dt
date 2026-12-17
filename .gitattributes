@@ -1,3 +1,6 @@
 # Preserve hashes of reproducible ML artifacts and vendored libraries across Git checkouts.
 ml/** -text
 frontend/vendor/three/** -text
+emulator/parameters.json text eol=lf
+data/synthetic/dip24/** text eol=lf
+experiments/evidence/** text eol=lf
