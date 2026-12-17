@@ -1,0 +1,1265 @@
+{
+  "synthetic": true,
+  "scope": "solid wood chairs only",
+  "model_fitted_in_this_run": false,
+  "target": "lead_workdays",
+  "features": [
+    "weekday",
+    "shift_second",
+    "width_mm",
+    "height_mm",
+    "depth_mm",
+    "quantity",
+    "armrests",
+    "slatted",
+    "painted",
+    "hold_hours",
+    "component_count",
+    "open_orders",
+    "open_units",
+    "ready_queue_units",
+    "in_service_units",
+    "holding_units",
+    "material_wait_orders",
+    "material_wait_units",
+    "oldest_material_wait_hours",
+    "busy_workers",
+    "available_workers",
+    "busy_machines",
+    "available_machines",
+    "machine_occupancy",
+    "simpy_lead_days"
+  ],
+  "optional_benchmark_feature": "simpy_lead_days",
+  "source_label": "independent factory emulator, final packing across all units",
+  "sizes": {
+    "train": 10500,
+    "validation": 2250,
+    "test": 2250
+  },
+  "total_rows": 15000,
+  "groups_per_scenario": {
+    "train": 14,
+    "validation": 3,
+    "test": 3
+  },
+  "rows_per_stream": 125,
+  "warmup_workdays": 20,
+  "disjoint_streams": true,
+  "disjoint_from_hypothesis_and_history_seeds": true,
+  "seed": 20261217,
+  "namespace": "DIP-24-chair-streams-v1",
+  "profile_digest": "482802ed422fc52eb1c4a3d792643220ff4c943ccd5ea8810b1a9580e545ec2f",
+  "stage_model_sha256": "136584847ae9783b9fdc91fbffa911af781a9226acb6ef0b7bf4c132c4ceda41",
+  "workers_per_shift": 12,
+  "physical_machines": 10,
+  "emulator_parameters_sha256": "c7226b9326f1328ba96f3b5e073a7480e7d719596997bb4b753f1fe41dde38ea",
+  "sha256": {
+    "train.csv": "921386b6e43433c068228f6ff24653f89bc2237ae82fd618b310a54ca5edb245",
+    "validation.csv": "069424df7dd29a8493a125f5c20f03b9a38fc5e6c034fb7298f3c47c4a848dcb",
+    "test.csv": "87484dabb84c554829851e6e57e394f4c00bfdb9dce1e48c7fb8c04cccd70ee7",
+    "audit.csv": "14d0bba9f77c79fb137684a5103a892474b61c56d8c51003e055429524aefe75"
+  },
+  "streams": [
+    {
+      "group": "low_normal-train-01",
+      "scenario": "low_normal",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "normal",
+      "order_seed": 12998824601212727637,
+      "factory_seed": 12353574140881954066,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_normal-train-02",
+      "scenario": "low_normal",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "normal",
+      "order_seed": 3235442509103384965,
+      "factory_seed": 758786428194960098,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_normal-train-03",
+      "scenario": "low_normal",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "normal",
+      "order_seed": 8891655484924287377,
+      "factory_seed": 1693891802201773962,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_normal-train-04",
+      "scenario": "low_normal",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "normal",
+      "order_seed": 697707835911676069,
+      "factory_seed": 8606573004402276208,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_normal-train-05",
+      "scenario": "low_normal",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "normal",
+      "order_seed": 14058840638452791355,
+      "factory_seed": 13442557098457487501,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_normal-train-06",
+      "scenario": "low_normal",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "normal",
+      "order_seed": 2808925065679269740,
+      "factory_seed": 5860793563408948457,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_normal-train-07",
+      "scenario": "low_normal",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "normal",
+      "order_seed": 660189845184378894,
+      "factory_seed": 182624151199758111,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_normal-train-08",
+      "scenario": "low_normal",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "normal",
+      "order_seed": 10006928820609414422,
+      "factory_seed": 15636483337337502184,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_normal-train-09",
+      "scenario": "low_normal",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "normal",
+      "order_seed": 16937762183184470979,
+      "factory_seed": 16215572372023288838,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_normal-train-10",
+      "scenario": "low_normal",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "normal",
+      "order_seed": 18227503058032281735,
+      "factory_seed": 759093060245336588,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_normal-train-11",
+      "scenario": "low_normal",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "normal",
+      "order_seed": 7477070475915960263,
+      "factory_seed": 8785655886526092827,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_normal-train-12",
+      "scenario": "low_normal",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "normal",
+      "order_seed": 12643256858475434111,
+      "factory_seed": 17793713078742549661,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_normal-train-13",
+      "scenario": "low_normal",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "normal",
+      "order_seed": 15936937603642959875,
+      "factory_seed": 13463916977221823976,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_normal-train-14",
+      "scenario": "low_normal",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "normal",
+      "order_seed": 18005150532597297866,
+      "factory_seed": 2566009850690128708,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_normal-validation-01",
+      "scenario": "low_normal",
+      "split": "validation",
+      "load": 0.7,
+      "disturbance": "normal",
+      "order_seed": 7402281122845888054,
+      "factory_seed": 9909505050264104358,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_normal-validation-02",
+      "scenario": "low_normal",
+      "split": "validation",
+      "load": 0.7,
+      "disturbance": "normal",
+      "order_seed": 2577394091868351200,
+      "factory_seed": 6269696917723544800,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_normal-validation-03",
+      "scenario": "low_normal",
+      "split": "validation",
+      "load": 0.7,
+      "disturbance": "normal",
+      "order_seed": 7989043026223565218,
+      "factory_seed": 14075432988162513976,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_normal-test-01",
+      "scenario": "low_normal",
+      "split": "test",
+      "load": 0.7,
+      "disturbance": "normal",
+      "order_seed": 6535279236724837109,
+      "factory_seed": 12584932185569158515,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_normal-test-02",
+      "scenario": "low_normal",
+      "split": "test",
+      "load": 0.7,
+      "disturbance": "normal",
+      "order_seed": 4827865421014475637,
+      "factory_seed": 5160453561822848491,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_normal-test-03",
+      "scenario": "low_normal",
+      "split": "test",
+      "load": 0.7,
+      "disturbance": "normal",
+      "order_seed": 5978678033378145401,
+      "factory_seed": 511142872216622120,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_high-train-01",
+      "scenario": "low_high",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "high",
+      "order_seed": 3490303415016318951,
+      "factory_seed": 18419229912867403370,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_high-train-02",
+      "scenario": "low_high",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "high",
+      "order_seed": 10045462000113907313,
+      "factory_seed": 9146214150982994202,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_high-train-03",
+      "scenario": "low_high",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "high",
+      "order_seed": 6175305483650533865,
+      "factory_seed": 14419758637445461733,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_high-train-04",
+      "scenario": "low_high",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "high",
+      "order_seed": 8271811034157368991,
+      "factory_seed": 2207830524610027540,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_high-train-05",
+      "scenario": "low_high",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "high",
+      "order_seed": 1522238449347273224,
+      "factory_seed": 15718864044108024300,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_high-train-06",
+      "scenario": "low_high",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "high",
+      "order_seed": 3768376458933425845,
+      "factory_seed": 9894426709348029360,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_high-train-07",
+      "scenario": "low_high",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "high",
+      "order_seed": 4248417702136673406,
+      "factory_seed": 2069364778867245985,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_high-train-08",
+      "scenario": "low_high",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "high",
+      "order_seed": 14546771246542903832,
+      "factory_seed": 1436914806136323144,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_high-train-09",
+      "scenario": "low_high",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "high",
+      "order_seed": 14769214978178993797,
+      "factory_seed": 2318382406026126150,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_high-train-10",
+      "scenario": "low_high",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "high",
+      "order_seed": 3576834135127279107,
+      "factory_seed": 15128374472595980721,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_high-train-11",
+      "scenario": "low_high",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "high",
+      "order_seed": 3169092735996942631,
+      "factory_seed": 16885032635519322624,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_high-train-12",
+      "scenario": "low_high",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "high",
+      "order_seed": 12277197768327607345,
+      "factory_seed": 13868182854327534120,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_high-train-13",
+      "scenario": "low_high",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "high",
+      "order_seed": 11011964503413087751,
+      "factory_seed": 7740828988732700202,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_high-train-14",
+      "scenario": "low_high",
+      "split": "train",
+      "load": 0.7,
+      "disturbance": "high",
+      "order_seed": 7291618844743821109,
+      "factory_seed": 12271360189150499555,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_high-validation-01",
+      "scenario": "low_high",
+      "split": "validation",
+      "load": 0.7,
+      "disturbance": "high",
+      "order_seed": 1815858115641254541,
+      "factory_seed": 3441730453046002179,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_high-validation-02",
+      "scenario": "low_high",
+      "split": "validation",
+      "load": 0.7,
+      "disturbance": "high",
+      "order_seed": 15839071618553804228,
+      "factory_seed": 15760169825788234618,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_high-validation-03",
+      "scenario": "low_high",
+      "split": "validation",
+      "load": 0.7,
+      "disturbance": "high",
+      "order_seed": 16650181663990394999,
+      "factory_seed": 16351779766873848499,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_high-test-01",
+      "scenario": "low_high",
+      "split": "test",
+      "load": 0.7,
+      "disturbance": "high",
+      "order_seed": 15001013330437616245,
+      "factory_seed": 251767698715593118,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_high-test-02",
+      "scenario": "low_high",
+      "split": "test",
+      "load": 0.7,
+      "disturbance": "high",
+      "order_seed": 4497996562831850410,
+      "factory_seed": 13511119385824493755,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "low_high-test-03",
+      "scenario": "low_high",
+      "split": "test",
+      "load": 0.7,
+      "disturbance": "high",
+      "order_seed": 15957587934625896605,
+      "factory_seed": 8021956320032906220,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_normal-train-01",
+      "scenario": "medium_normal",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "normal",
+      "order_seed": 2531152543714493956,
+      "factory_seed": 7784591293312228746,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_normal-train-02",
+      "scenario": "medium_normal",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "normal",
+      "order_seed": 13122788563761792399,
+      "factory_seed": 16564801736792015815,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_normal-train-03",
+      "scenario": "medium_normal",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "normal",
+      "order_seed": 3900796142393317041,
+      "factory_seed": 11030621945100047087,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_normal-train-04",
+      "scenario": "medium_normal",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "normal",
+      "order_seed": 5720501211454062239,
+      "factory_seed": 2936040843490658107,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_normal-train-05",
+      "scenario": "medium_normal",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "normal",
+      "order_seed": 16044714314692044034,
+      "factory_seed": 14336107515527946211,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_normal-train-06",
+      "scenario": "medium_normal",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "normal",
+      "order_seed": 1755364201621175144,
+      "factory_seed": 13806836687430183204,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_normal-train-07",
+      "scenario": "medium_normal",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "normal",
+      "order_seed": 979409900358208853,
+      "factory_seed": 3245338840449210539,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_normal-train-08",
+      "scenario": "medium_normal",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "normal",
+      "order_seed": 1566647349636096699,
+      "factory_seed": 5575486377665644258,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_normal-train-09",
+      "scenario": "medium_normal",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "normal",
+      "order_seed": 8029034814028726797,
+      "factory_seed": 16782885541491601386,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_normal-train-10",
+      "scenario": "medium_normal",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "normal",
+      "order_seed": 17766216371468582451,
+      "factory_seed": 2843200431084721279,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_normal-train-11",
+      "scenario": "medium_normal",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "normal",
+      "order_seed": 11688296256301298806,
+      "factory_seed": 9492234449301656375,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_normal-train-12",
+      "scenario": "medium_normal",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "normal",
+      "order_seed": 12985236158039331803,
+      "factory_seed": 12572277553489244714,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_normal-train-13",
+      "scenario": "medium_normal",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "normal",
+      "order_seed": 3260355004859228070,
+      "factory_seed": 1217005404484523089,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_normal-train-14",
+      "scenario": "medium_normal",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "normal",
+      "order_seed": 13030554096402859446,
+      "factory_seed": 5596585112662820511,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_normal-validation-01",
+      "scenario": "medium_normal",
+      "split": "validation",
+      "load": 0.85,
+      "disturbance": "normal",
+      "order_seed": 4626555990275005443,
+      "factory_seed": 3966341440129530942,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_normal-validation-02",
+      "scenario": "medium_normal",
+      "split": "validation",
+      "load": 0.85,
+      "disturbance": "normal",
+      "order_seed": 18094312424998776058,
+      "factory_seed": 4376914069572278659,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_normal-validation-03",
+      "scenario": "medium_normal",
+      "split": "validation",
+      "load": 0.85,
+      "disturbance": "normal",
+      "order_seed": 15751453551183117211,
+      "factory_seed": 8489567820236382017,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_normal-test-01",
+      "scenario": "medium_normal",
+      "split": "test",
+      "load": 0.85,
+      "disturbance": "normal",
+      "order_seed": 5176658894815110188,
+      "factory_seed": 545648978029727032,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_normal-test-02",
+      "scenario": "medium_normal",
+      "split": "test",
+      "load": 0.85,
+      "disturbance": "normal",
+      "order_seed": 16734470685203442324,
+      "factory_seed": 18173545480369189884,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_normal-test-03",
+      "scenario": "medium_normal",
+      "split": "test",
+      "load": 0.85,
+      "disturbance": "normal",
+      "order_seed": 4260830471607459440,
+      "factory_seed": 11520763256163614995,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_high-train-01",
+      "scenario": "medium_high",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "high",
+      "order_seed": 1749247772026299573,
+      "factory_seed": 12515861728049742386,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_high-train-02",
+      "scenario": "medium_high",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "high",
+      "order_seed": 3243644275498937669,
+      "factory_seed": 8747395631730164944,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_high-train-03",
+      "scenario": "medium_high",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "high",
+      "order_seed": 3001329913886478139,
+      "factory_seed": 8386074833994828642,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_high-train-04",
+      "scenario": "medium_high",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "high",
+      "order_seed": 7579058482381104483,
+      "factory_seed": 3302476195363434828,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_high-train-05",
+      "scenario": "medium_high",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "high",
+      "order_seed": 14080489538667789011,
+      "factory_seed": 8211456536329025216,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_high-train-06",
+      "scenario": "medium_high",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "high",
+      "order_seed": 6689146095331493809,
+      "factory_seed": 9283965816066279990,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_high-train-07",
+      "scenario": "medium_high",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "high",
+      "order_seed": 18046566099711542831,
+      "factory_seed": 10737279014875417315,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_high-train-08",
+      "scenario": "medium_high",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "high",
+      "order_seed": 11748118038437431006,
+      "factory_seed": 14705292238331896468,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_high-train-09",
+      "scenario": "medium_high",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "high",
+      "order_seed": 7668030763540049803,
+      "factory_seed": 4713669485393098842,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_high-train-10",
+      "scenario": "medium_high",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "high",
+      "order_seed": 8838304040022539199,
+      "factory_seed": 746584737823732127,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_high-train-11",
+      "scenario": "medium_high",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "high",
+      "order_seed": 12464649096562013183,
+      "factory_seed": 10872105355788809829,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_high-train-12",
+      "scenario": "medium_high",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "high",
+      "order_seed": 2215137013707274914,
+      "factory_seed": 12927768978138881925,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_high-train-13",
+      "scenario": "medium_high",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "high",
+      "order_seed": 16102805359554029638,
+      "factory_seed": 3050894146237729404,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_high-train-14",
+      "scenario": "medium_high",
+      "split": "train",
+      "load": 0.85,
+      "disturbance": "high",
+      "order_seed": 9148957151265868211,
+      "factory_seed": 8625574211704996740,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_high-validation-01",
+      "scenario": "medium_high",
+      "split": "validation",
+      "load": 0.85,
+      "disturbance": "high",
+      "order_seed": 13017522558374479499,
+      "factory_seed": 10076153972530470873,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_high-validation-02",
+      "scenario": "medium_high",
+      "split": "validation",
+      "load": 0.85,
+      "disturbance": "high",
+      "order_seed": 2305295584724984233,
+      "factory_seed": 6718923626965647670,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_high-validation-03",
+      "scenario": "medium_high",
+      "split": "validation",
+      "load": 0.85,
+      "disturbance": "high",
+      "order_seed": 1157863643419412538,
+      "factory_seed": 11093475380790170965,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_high-test-01",
+      "scenario": "medium_high",
+      "split": "test",
+      "load": 0.85,
+      "disturbance": "high",
+      "order_seed": 18235906402463366651,
+      "factory_seed": 18415699141289894294,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_high-test-02",
+      "scenario": "medium_high",
+      "split": "test",
+      "load": 0.85,
+      "disturbance": "high",
+      "order_seed": 4423697172871218872,
+      "factory_seed": 870457434940604225,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "medium_high-test-03",
+      "scenario": "medium_high",
+      "split": "test",
+      "load": 0.85,
+      "disturbance": "high",
+      "order_seed": 13704947964086863790,
+      "factory_seed": 3792043248171616073,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_normal-train-01",
+      "scenario": "high_normal",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "normal",
+      "order_seed": 16520445830320956191,
+      "factory_seed": 12588751013175354667,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_normal-train-02",
+      "scenario": "high_normal",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "normal",
+      "order_seed": 10287284236784933504,
+      "factory_seed": 979502833598255608,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_normal-train-03",
+      "scenario": "high_normal",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "normal",
+      "order_seed": 10031022767960568070,
+      "factory_seed": 5293793519439885231,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_normal-train-04",
+      "scenario": "high_normal",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "normal",
+      "order_seed": 5574519166147764261,
+      "factory_seed": 1786821997134447855,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_normal-train-05",
+      "scenario": "high_normal",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "normal",
+      "order_seed": 7347851302048154949,
+      "factory_seed": 1338800512779978749,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_normal-train-06",
+      "scenario": "high_normal",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "normal",
+      "order_seed": 13190401209668780410,
+      "factory_seed": 1528547328076652769,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_normal-train-07",
+      "scenario": "high_normal",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "normal",
+      "order_seed": 1723826669631805021,
+      "factory_seed": 2855292463104060024,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_normal-train-08",
+      "scenario": "high_normal",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "normal",
+      "order_seed": 3297729315530226443,
+      "factory_seed": 2021720473140172494,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_normal-train-09",
+      "scenario": "high_normal",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "normal",
+      "order_seed": 6818311068594521282,
+      "factory_seed": 9954778809129641207,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_normal-train-10",
+      "scenario": "high_normal",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "normal",
+      "order_seed": 16504068652017600677,
+      "factory_seed": 18277321585721387168,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_normal-train-11",
+      "scenario": "high_normal",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "normal",
+      "order_seed": 4556758477367903715,
+      "factory_seed": 15011171427683973333,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_normal-train-12",
+      "scenario": "high_normal",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "normal",
+      "order_seed": 16846750112952606347,
+      "factory_seed": 614058744004129295,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_normal-train-13",
+      "scenario": "high_normal",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "normal",
+      "order_seed": 527794632344494065,
+      "factory_seed": 16652812441392607213,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_normal-train-14",
+      "scenario": "high_normal",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "normal",
+      "order_seed": 16022335490095202391,
+      "factory_seed": 11808769687234890316,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_normal-validation-01",
+      "scenario": "high_normal",
+      "split": "validation",
+      "load": 0.95,
+      "disturbance": "normal",
+      "order_seed": 6326162344712064937,
+      "factory_seed": 10117445974992636827,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_normal-validation-02",
+      "scenario": "high_normal",
+      "split": "validation",
+      "load": 0.95,
+      "disturbance": "normal",
+      "order_seed": 13438152287754908111,
+      "factory_seed": 7189950705920514661,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_normal-validation-03",
+      "scenario": "high_normal",
+      "split": "validation",
+      "load": 0.95,
+      "disturbance": "normal",
+      "order_seed": 6998370343767641771,
+      "factory_seed": 16830217955519431658,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_normal-test-01",
+      "scenario": "high_normal",
+      "split": "test",
+      "load": 0.95,
+      "disturbance": "normal",
+      "order_seed": 10756298735476412694,
+      "factory_seed": 18271573365383842189,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_normal-test-02",
+      "scenario": "high_normal",
+      "split": "test",
+      "load": 0.95,
+      "disturbance": "normal",
+      "order_seed": 12019000071457086992,
+      "factory_seed": 18212175768059777201,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_normal-test-03",
+      "scenario": "high_normal",
+      "split": "test",
+      "load": 0.95,
+      "disturbance": "normal",
+      "order_seed": 3041240040773380582,
+      "factory_seed": 12390081077318886790,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_high-train-01",
+      "scenario": "high_high",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "high",
+      "order_seed": 1477919992549068229,
+      "factory_seed": 2916543974908506050,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_high-train-02",
+      "scenario": "high_high",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "high",
+      "order_seed": 12000618954116272953,
+      "factory_seed": 107561253448083779,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_high-train-03",
+      "scenario": "high_high",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "high",
+      "order_seed": 10542836322411616562,
+      "factory_seed": 5965888576895628633,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_high-train-04",
+      "scenario": "high_high",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "high",
+      "order_seed": 10070293730610061754,
+      "factory_seed": 11508162795946289109,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_high-train-05",
+      "scenario": "high_high",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "high",
+      "order_seed": 14605179878812201029,
+      "factory_seed": 6700323162131083164,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_high-train-06",
+      "scenario": "high_high",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "high",
+      "order_seed": 16382404049671788330,
+      "factory_seed": 3994917262830634368,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_high-train-07",
+      "scenario": "high_high",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "high",
+      "order_seed": 10097927965884646890,
+      "factory_seed": 12400906508597780864,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_high-train-08",
+      "scenario": "high_high",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "high",
+      "order_seed": 17015449085797365686,
+      "factory_seed": 4868197979132998320,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_high-train-09",
+      "scenario": "high_high",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "high",
+      "order_seed": 10370153078169538044,
+      "factory_seed": 17546993905692000921,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_high-train-10",
+      "scenario": "high_high",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "high",
+      "order_seed": 6199801294503624150,
+      "factory_seed": 17590286928150219575,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_high-train-11",
+      "scenario": "high_high",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "high",
+      "order_seed": 2461881582412226107,
+      "factory_seed": 18083998946325420229,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_high-train-12",
+      "scenario": "high_high",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "high",
+      "order_seed": 12687692877428529598,
+      "factory_seed": 2220248692426034127,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_high-train-13",
+      "scenario": "high_high",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "high",
+      "order_seed": 1760783780211029080,
+      "factory_seed": 3116702314534872277,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_high-train-14",
+      "scenario": "high_high",
+      "split": "train",
+      "load": 0.95,
+      "disturbance": "high",
+      "order_seed": 16532495217633542218,
+      "factory_seed": 12775664121297328424,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_high-validation-01",
+      "scenario": "high_high",
+      "split": "validation",
+      "load": 0.95,
+      "disturbance": "high",
+      "order_seed": 536270046173676624,
+      "factory_seed": 17249865149729488791,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_high-validation-02",
+      "scenario": "high_high",
+      "split": "validation",
+      "load": 0.95,
+      "disturbance": "high",
+      "order_seed": 3341338902127605423,
+      "factory_seed": 16854849323500978083,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_high-validation-03",
+      "scenario": "high_high",
+      "split": "validation",
+      "load": 0.95,
+      "disturbance": "high",
+      "order_seed": 5493730552496421894,
+      "factory_seed": 10944529322106423168,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_high-test-01",
+      "scenario": "high_high",
+      "split": "test",
+      "load": 0.95,
+      "disturbance": "high",
+      "order_seed": 38162852509378723,
+      "factory_seed": 11194078258150987008,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_high-test-02",
+      "scenario": "high_high",
+      "split": "test",
+      "load": 0.95,
+      "disturbance": "high",
+      "order_seed": 4407179119839413581,
+      "factory_seed": 9402506245552475893,
+      "capacity": 29.92207792207792
+    },
+    {
+      "group": "high_high-test-03",
+      "scenario": "high_high",
+      "split": "test",
+      "load": 0.95,
+      "disturbance": "high",
+      "order_seed": 3716135687733254240,
+      "factory_seed": 16111702010905476057,
+      "capacity": 29.92207792207792
+    }
+  ]
+}
