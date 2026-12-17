@@ -32,7 +32,7 @@ class OrderApiTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         if not os.environ.get("TEST_API_URL"):
-            raise RuntimeError("Set TEST_API_URL to the address of a running test instance.")
+            raise unittest.SkipTest("Set TEST_API_URL to the address of a running test instance with a disposable database.")
         cls.base_url = os.environ["TEST_API_URL"].rstrip("/")
 
     def request(self, method, path, body=None):

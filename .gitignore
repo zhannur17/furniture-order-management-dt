@@ -2,8 +2,24 @@ __pycache__/
 *.pyc
 .venv/
 .env
+.env.*
+!.env.example
+!.env.sample
 .idea/
 .vscode/
 node_modules/
+# Local orders, experiment history, locks, and runtime inventory are not source.
+*.sqlite*
+*.db
+*.db-*
+*.log
+*.pid
+*.bak
+*.backup
+*.dump
+factory-resources.json
+factory-resources.json.tmp
+state/
+.state/
 # Original manufacturing datasets
 data/raw/

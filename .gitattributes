@@ -1,0 +1,3 @@
+# Preserve hashes of reproducible ML artifacts and vendored libraries across Git checkouts.
+ml/** -text
+frontend/vendor/three/** -text
