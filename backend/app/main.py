@@ -178,7 +178,7 @@ def validate_committed_date(order, active, now, committed_date):
     )
     current, _ = build_estimate(payload, active, now)
     if current.most_likely is None:
-        raise OrderError(409,'capacity_data_missing','Дата не может быть обещана: в данных нет подтверждённых мощностей этого цеха.')
+        raise OrderError(409,'capacity_data_missing',"A date cannot be committed: the data do not establish this workshop's capacity.")
     if committed_date < current.most_likely:
         raise OrderError(409, "date_before_schedule",
                          f"The current production schedule finishes on {current.most_likely}. Re-estimate the order or choose a later date.")
@@ -208,7 +208,7 @@ def factory_resources():
     """Return documented inventory inputs, or unknown counts without numeric defaults."""
     try:return load_resources()
     except (ValueError,OSError) as exc:
-        raise OrderError(503,'factory_configuration_unavailable','Не удалось прочитать настройки ресурсов цеха.') from exc
+        raise OrderError(503,'factory_configuration_unavailable','Could not read workshop resource settings.') from exc
 
 
 @app.get('/factory/profiles',tags=['Factory'])
@@ -218,10 +218,10 @@ def published_factory_profiles():
 
 @app.post('/factory/profiles/{profile_id}/activate',tags=['Factory'])
 def activate_factory_profile(profile_id: str):
-    if profile_id!=PROFILE_ID:raise OrderError(404,'profile_not_found','Профиль не найден.')
+    if profile_id!=PROFILE_ID:raise OrderError(404,'profile_not_found','Profile not found.')
     try:return activate_reference()
     except OSError as exc:
-        raise OrderError(503,'factory_configuration_unavailable','Не удалось сохранить выбор профиля.') from exc
+        raise OrderError(503,'factory_configuration_unavailable','Could not save the profile selection.') from exc
 
 
 
@@ -234,7 +234,7 @@ def update_factory_resources(payload: FactoryResourcesInput):
     except ValueError as exc:
         raise OrderError(422,'factory_configuration_invalid',str(exc)) from exc
     except OSError as exc:
-        raise OrderError(503,'factory_configuration_unavailable','Не удалось сохранить настройки ресурсов цеха.') from exc
+        raise OrderError(503,'factory_configuration_unavailable','Could not save workshop resource settings.') from exc
 
 
 @app.post("/orders/estimate", tags=["Orders"], response_model=OrderDetail)

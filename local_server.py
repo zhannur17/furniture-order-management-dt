@@ -67,14 +67,14 @@ def info():
 @app.post('/ml/api/predict')
 def forecast(payload: MLRequest):
     if sum(i.units for i in payload.items)*payload.order_repetitions>5000:
-        raise HTTPException(422,'Для локального просмотра максимум 5000 предметов суммарно во всех заказах.')
+        raise HTTPException(422,'The local preview supports at most 5000 physical items across all orders.')
     try:
         request=payload.model_dump(mode='json')
         config=load_resources()
         if not is_documented(config):
-            raise HTTPException(409,'Календарная дата недоступна: нет подтверждённых мощностей цеха. Модель длительностей загружена; количества станков и сушильных мест не выдумываются.')
+            raise HTTPException(409,'A calendar forecast is unavailable without documented workshop capacity. The duration model is loaded; machine and drying-place counts are not invented.')
         if is_reference_profile(config):
-            raise HTTPException(409,'Профиль с партийным туннелем рассчитывается в основном приложении. Этот архивный инспектор использует другой экспериментальный планировщик; модели и метрики доступны для просмотра.')
+            raise HTTPException(409,'Use the main application for the batch-tunnel profile. This archived inspector uses a different experimental scheduler; fitted models and evaluation metrics remain available for inspection.')
         machines,workers=resource_capacities(config)
         defaults={s:(count if s=='drying' else min(count,workers[s])) for s,count in machines.items()}
         request['station_capacities']={**defaults,**request['station_capacities']}
@@ -96,7 +96,7 @@ def forecasts():
 def forecast_record(record_id: str):
     with sqlite3.connect(ROOT/'local-ml.sqlite3') as db:
         row=db.execute('SELECT id,created_at,request,result FROM forecasts WHERE id=?',(record_id,)).fetchone()
-    if not row: raise HTTPException(404,'Расчёт не найден')
+    if not row: raise HTTPException(404,'Forecast record not found')
     return {'id':row[0],'created_at':row[1],'request':json.loads(row[2]),'result':json.loads(row[3])}
 
 @app.get('/docs',include_in_schema=False)

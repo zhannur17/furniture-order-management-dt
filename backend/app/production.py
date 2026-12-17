@@ -15,9 +15,10 @@ from .reference_profile import is_reference_profile,profile_scope_issues
 
 ZONE = ZoneInfo('Asia/Almaty')
 ROUTE = ('cutting','assembly','puttying','sanding','painting','drying','packing')
-TITLES = {'cutting':'Раскрой','assembly':'Сборка','puttying':'Шпаклёвка',
-          'sanding':'Шлифовка','painting':'Покраска','drying':'Сушка','packing':'Упаковка'}
+TITLES = {'cutting':'Cutting','assembly':'Assembly','puttying':'Puttying',
+          'sanding':'Sanding','painting':'Painting','drying':'Drying','packing':'Packing'}
 COATING = {'painted':48.0,'veneer':24.0}
+TRACKING_NOTE = 'The manager confirms the stage for the whole order; data do not come from machine telemetry.'
 
 
 def _aware(value):
@@ -89,12 +90,12 @@ def drying_envelope(order):
         return {'drying_stage_min_elapsed_hours':None,'drying_stage_units':count,
                 'drying_stage_capacity':None,'drying_capacity_missing':True,
                 'drying_stage_basis':'No documented drying capacity; elapsed whole-order envelope not calculated',
-                'drying_stage_limitations':'Нужна документированная вместимость сушки; старые условные количества не используются.'}
+                'drying_stage_limitations':'Documented drying capacity is required; old illustrative counts are not used.'}
     if is_reference_profile(config):
         if profile_scope_issues(order.items or []):
             return {'drying_stage_min_elapsed_hours':None,'drying_stage_units':count,'drying_stage_capacity':None,
                     'drying_capacity_missing':True,'drying_stage_basis':'Unsupported product in the research chair tunnel',
-                    'drying_stage_limitations':'Для этой мебели вместимость эталонного туннеля не установлена.'}
+                    'drying_stage_limitations':'Reference tunnel capacity is not established for this furniture.'}
         stored=getattr(order,'production',None) or {}
         actual=next((row.get('started_at') for row in stored.get('stages',[]) if row.get('stage')=='drying' and row.get('started_at')),None)
         start=_aware(actual) if actual else datetime.now(ZONE)
@@ -111,7 +112,7 @@ def drying_envelope(order):
         return {'drying_stage_min_elapsed_hours':elapsed,'drying_stage_units':count,
                 'drying_stage_capacity':config['units_per_rack'],'drying_capacity_missing':False,
                 'drying_stage_basis':'Conditional reference: batch tunnel cycles in shift plus separate post-tunnel packing hold; all items assumed available at stage start',
-                'drying_stage_limitations':'Составной исследовательский цех; вместимость внешнего места выдержки неизвестна. Это отметки менеджера, не телеметрия.'}
+                'drying_stage_limitations':'Composite research workshop; external holding capacity is unknown. These are manager reports, not telemetry.'}
     capacity=capacities(config)[0]['drying']
     rack_finish=[0.0]*capacity
     count=0
@@ -149,7 +150,7 @@ def fresh_production(order):
                       for key in required_route(order.items or [])],
             'coating_min_drying_hours':coating_minimum(order.items or [],_resources_for_order(order)),**drying_envelope(order),
             'updated_at':None,'legacy_untracked':order.status=='completed',
-            'note':'Этап подтверждается менеджером для всего заказа; данные не поступают со станков.'}
+            'note':TRACKING_NOTE}
 
 
 def ensure_production(order):
@@ -183,6 +184,10 @@ def snapshot(order,now):
     value=ensure_production(order)
     value.update(drying_envelope(order))
     stages=value['stages']
+    # Re-render legacy saved labels without changing recorded execution times.
+    for stage in stages:
+        stage['title']=TITLES.get(stage['stage'],stage.get('title',stage['stage']))
+    value['note']=TRACKING_NOTE
     active=next((stage for stage in stages if stage['status']=='active'),None)
     pending=next((stage for stage in stages if stage['status']=='pending'),None)
     current=active or pending
@@ -198,13 +203,13 @@ def snapshot(order,now):
                 if hold is None:
                     current['not_before']=None
                     can_complete=False
-                    reason='Неизвестна вместимость сушки. Укажите фактические данные и источник; старые условные 2/8 зон не используются для проверки всего заказа.'
+                    reason='Drying capacity is unknown. Supply actual data and their source; old illustrative 2/8-zone counts are not used to validate the whole order.'
                 else:
                     deadline=_aware(current['started_at'])+timedelta(hours=hold)
                     current['not_before']=deadline.isoformat()
                     if now<deadline:
                         can_complete=False
-                        reason='Минимальное время сушки всех предметов с учётом вместимости ещё не истекло. Завершить этап можно не раньше '+deadline.strftime('%d.%m.%Y %H:%M')+' (Алматы).'
+                        reason='The minimum drying time for all items, considering capacity, has not elapsed. The stage can be completed no earlier than '+deadline.strftime('%d.%m.%Y %H:%M')+' (Almaty).'
         else:
             earliest=now
             material_ready=_material_ready(order)
@@ -215,17 +220,17 @@ def snapshot(order,now):
             current['not_before']=earliest.isoformat()
             can_start=now>=earliest
             if not can_start:
-                reason='Начало возможно не раньше '+earliest.strftime('%d.%m.%Y %H:%M')+' (Алматы): материалы или рабочая смена.'
+                reason='Work can start no earlier than '+earliest.strftime('%d.%m.%Y %H:%M')+' (Almaty): materials or working shift.'
     elif value.get('legacy_untracked'):
-        reason='Заказ завершён до включения поэтапного учёта. Фактические времена этапов не восстанавливались.'
+        reason='The order was completed before stage tracking was enabled. Actual stage times were not reconstructed.'
     elif order.status in ('draft','estimated'):
-        reason='Сначала подтвердите заказ. Пока показан план, а не фактическое исполнение.'
+        reason='Confirm the order first. The current view is a plan, not actual execution.'
     completed=sum(stage['status']=='completed' for stage in stages)
     value.update({'order_status':order.status,'current_stage':current['stage'] if current and order.status!='completed' else None,
                   'can_start':can_start,'can_complete':can_complete,'next_action':action,'blocked_reason':reason,
                   'completed_stage_count':completed,'total_stage_count':len(stages),
                   'percent_complete':round(100*completed/len(stages)) if stages else 0,
-                  'shift':'Пн–пт 09:00–17:00 Asia/Almaty; пассивная сушка 24/7',
+                  'shift':'Mon-Fri 09:00-17:00 Asia/Almaty; passive drying 24/7',
                   'as_of':now.isoformat()})
     return value
 
@@ -239,7 +244,7 @@ def refresh_snapshot(order,now):
 def mark_in_production(order,now):
     """Reserve the order for execution, without starting a fictional physical operation."""
     if order.status not in ('confirmed','in_production'):
-        raise OrderError(409,'invalid_transition','В производство можно передать только подтверждённый заказ.')
+        raise OrderError(409,'invalid_transition','Only a confirmed order can enter production.')
     ensure_production(order)
     order.status='in_production'
     return refresh_snapshot(order,now)
@@ -248,17 +253,17 @@ def mark_in_production(order,now):
 def require_all_completed(order):
     value=ensure_production(order)
     if value.get('legacy_untracked') or not value['stages'] or any(stage['status']!='completed' for stage in value['stages']):
-        raise OrderError(409,'production_incomplete','Нельзя завершить заказ, пока не подтверждены все этапы, включая сушку и упаковку.')
+        raise OrderError(409,'production_incomplete','The order cannot be completed until all stages, including drying and packing, are confirmed.')
 
 
 def apply_action(order,action,stage,now):
     now=_aware(now)
     view=snapshot(order,now)
     if order.status not in ('confirmed','in_production'):
-        raise OrderError(409,'invalid_transition','Изменять этапы можно только у подтверждённого заказа в производстве.')
+        raise OrderError(409,'invalid_transition','Stages can be changed only for a confirmed order in production.')
     current=view['next_action']
     if not current or current['stage']!=stage or current['action']!=action:
-        raise OrderError(409,'invalid_stage_transition','Этапы выполняются по порядку. Сначала завершите текущий этап.')
+        raise OrderError(409,'invalid_stage_transition','Stages must follow route order. Complete the current stage first.')
     if action=='start' and not view['can_start']:
         raise OrderError(409,'stage_not_ready',view['blocked_reason'])
     if action=='complete' and not view['can_complete']:

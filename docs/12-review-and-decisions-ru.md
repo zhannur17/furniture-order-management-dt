@@ -1,86 +1,59 @@
-# Проверка новой версии Sylva Twin
+# Review of the supplied Sylva Twin archive
 
-Проверен архив Sylva-Twin-Diploma.zip. Он отличается от ранее подготовленной версии:
-в исходном новом архиве отсутствовали SimPy, обученная ML-модель, файл весов,
-обучение модели и 3D-сцена. Расчёт дат выполнялся Python-формулами и случайными прогонами.
+English version; the legacy filename is retained for compatibility.
 
-## Исправлено в этой копии
+This is a **historical review of the original Sylva-Twin-Diploma.zip**, before the later implementation described in [README.md](../README.md) and [REFERENCE-FORECAST-RU.md](../REFERENCE-FORECAST-RU.md). Open issues and test counts below describe that review stage, not the current release.
 
-1. Случайные прогоны удалены из рабочего расчёта. Добавлен один детерминированный
-   запуск SimPy с общими ресурсами станций, выделенными работниками и очередями.
-2. Введён календарь будней 09:00–17:00 Asia/Almaty. Работы переносятся на следующую смену.
-3. Сушка выделена в пассивный процесс, занимающий отдельный стеллаж, а не рабочего
-   или покрасочный станок. 48 ч для краски и 24 ч для шпона — явные допущения прототипа,
-   не извлечённые из датасета нормативы. Для цеха нужны спецификации покрытия.
-4. Проценты вероятности и три разных даты убраны из рабочего интерфейса.
-   Для совместимости API earliest/most_likely/latest содержат одну плановую дату,
-   probability_on_requested_date=null, runs=1, seed=null. Есть detailed timeline и scheduled_completion.
-5. Сохранённые старые оценки отмечаются legacy, а не выдаются за новые расчёты.
-6. Перед подтверждением даты повторно проверяются текущие мощности; дата раньше
-   текущего графика отклоняется HTTP 409. Форма также ограничивает минимальную дату.
-7. Добавлены шесть проверок: смены, выходные, пассивная сушка, конкуренция ресурсов,
-   воспроизводимость без вероятностей, старые оценки, материалы и подтверждение срока.
+The supplied archive differed from the previously prepared version: it contained no SimPy integration, fitted ML model, model weights, training script or 3D scene. Dates were calculated with Python formulas and repeated random runs.
 
-## Главные открытые вопросы
+## Changes made at the initial review stage
 
-| Приоритет | Наблюдение | Требуемое решение |
+1. Removed repeated random runs from the active calculation. Added one deterministic SimPy run with shared station resources, allocated workers and queues.
+2. Introduced a weekday calendar, 09:00–17:00, Asia/Almaty. Unfinished work continues in the next shift.
+3. Represented drying as a passive process that occupies a separate rack rather than a worker or painting machine. The initial 48-hour paint hold and 24-hour veneer hold were explicit prototype assumptions, not dataset-derived standards. A real workshop requires specifications for its selected coating.
+4. Removed probability percentages and three competing dates from the manager interface. For API compatibility, `earliest`, `most_likely` and `latest` held the same planned date, `probability_on_requested_date=null`, `runs=1` and `seed=null`. The response included a detailed timeline and `scheduled_completion`.
+5. Marked saved old estimates as legacy rather than presenting them as new calculations.
+6. Rechecked current capacity before confirming a date. A date earlier than the current schedule was rejected with HTTP 409; the form also enforced a minimum date.
+7. Added checks covering shifts, weekends, passive drying, resource contention, reproducibility without probabilities, legacy estimates, materials and date confirmation.
+
+## Issues identified in the original archive
+
+| Priority | Finding at the time of review | Required response |
 |---|---|---|
-| Высокий | Обученной модели даты в этом архиве нет | Выбрать мебельные данные и цель обучения; не называть формулы обученным ИИ |
-| Высокий | В БД только общий статус in_production, без фактических этапов | Добавить журнал этапов с временами начала/завершения и оставшимися операциями |
-| Высокий | Заказ можно сразу перевести in_production → completed | Ввести этапы и контроль их выполнения; сейчас это не исправлено незаметным изменением жизненного цикла |
-| Высокий | Все операции активного заказа учитываются целиком | После добавления журнала рассчитывать только оставшуюся работу |
-| Высокий | Числа длительностей, склада, поставок и B1 заданы как демонстрационные | Калибровать по источникам; отделить данные от допущений |
-| Средний | В карточке есть только сохранённая оценка | Добавить отдельный текущий прогноз, сохраняя исходное обещание клиенту |
-| Средний | 3D-сцены нет | Связать визуальные станции с теми же ID и состояниями, что использует SimPy |
-| Средний | План исследований и материалы защиты описывают старый метод | Пересогласовать методику и обновить слайды/PDF после выбора ML и данных |
+| High | No fitted completion-date model | Select furniture data and a training target; do not call formulas trained AI |
+| High | The database had only a general `in_production` status, without actual stages | Add a stage log with start/completion times and remaining operations |
+| High | An order could move directly from `in_production` to `completed` | Introduce stages and completion guards; do not change the lifecycle silently |
+| High | All operations of an active order were counted in full | After adding the log, schedule only the remaining work |
+| High | Durations, stock, replenishment and B1 values were demonstration inputs | Calibrate against sources and separate evidence from assumptions |
+| Medium | An order card showed only a saved estimate | Add a current forecast while retaining the original customer commitment |
+| Medium | No 3D scene | Link visual stations to the same IDs and states used by SimPy |
+| Medium | Research and defense materials described the earlier method | Review the method and rebuild slides/PDFs after selecting ML and data |
 
-## Данные: что проверено и что не подходит
+Several of these issues were addressed subsequently. Use the current implementation reports to determine their present status.
 
-- Имеющиеся CSV Zenodo, Figshare, Mendeley не являются единой историей заказов.
-  Нельзя объединять их строки как наблюдения одной мебельной фабрики.
-- Mendeley «Improvement in the furniture manufacturing», DOI 10.17632/69wsz4p8n9.1,
-  имеет CC BY 4.0; в извлечённой части проекта есть нормативы/показатели процессов,
-  но нет достаточной истории поступления и завершения заказов.
-- SuXXES, DOI 10.5281/zenodo.17756035: журнал деревянных стульев содержит этапы
-  и временные метки, однако авторы прямо называют его полностью симулированным.
-  Пользователь не согласовал его как основное обучающее основание.
-- Найденный Garment Factory Orders содержит даты и цель lead time, но относится
-  к швейному производству. Отклонён как основной набор для мебельной модели.
-- Simulation Input Data, DOI 10.17632/mfw36tn9xy.2, описывает 18782 производственных
-  изделий и доступные человеко-часы; мебельная специализация и фактические даты
-  завершения заказов не подтверждены. Основным мебельным набором не выбран.
-- Найденные статьи про реальные мебельные заказы не считаются открытым датасетом,
-  пока нет доступного файла данных и разрешения на его распространение.
+## Data reviewed at that stage
 
-На момент этой проверки новый открытый набор, одновременно содержащий реальные
-мебельные заказы, признаки изделий, историю этапов, фактические завершения и явную
-лицензию на публикацию, не подтверждён. Обучение на чужой отрасли не начато.
+- The existing Zenodo, Figshare and Mendeley CSV files were not a single order history. Their rows must not be pooled as observations from one furniture factory.
+- Mendeley, *Improvement in the furniture manufacturing*, DOI 10.17632/69wsz4p8n9.1, is CC BY 4.0. The project extract contains process standards/indicators, but insufficient order-arrival and completion history.
+- SuXXES, DOI 10.5281/zenodo.17756035, contains stages and timestamps for wooden chairs, but its authors explicitly describe the log as fully simulated. It was not approved as the primary training basis.
+- Garment Factory Orders includes dates and a lead-time target, but concerns garment production. It was rejected as the primary source for a furniture model.
+- Simulation Input Data, DOI 10.17632/mfw36tn9xy.2, describes 18,782 manufactured products and available labor hours. Furniture specialization and actual order-completion dates were not confirmed, so it was not selected as the primary furniture dataset.
+- Papers discussing real furniture orders do not constitute an open dataset without an accessible data file and permission to redistribute it.
 
-## Предлагаемая формулировка исследовательского вклада — для согласования
+At this review stage, no new open dataset had been confirmed that simultaneously supplied real furniture orders, product features, stage history, actual completions and an explicit redistribution license. Training on another industry's data had not begun.
 
-Разработать и экспериментально оценить метод обновляемого прогноза срока мебельного
-заказа, объединяющий обучаемую модель оставшегося времени с производственными
-ограничениями SimPy и состоянием конкретного заказа. 3D-интерфейс отображает это
-состояние и причины изменения срока, а не создаёт отдельную несвязанную анимацию.
+## Proposed research contribution
 
-Само наличие ML или 3D не доказывает научную новизну. Нужен эксперимент на одной
-и той же тестовой выборке: простой исторический метод, только SimPy, только ML,
-гибрид. Метрики: MAE срока, смещение, доля нарушенных обещаний и время ответа.
-Обучение и тест разделяются по заказам и времени; будущие фактические значения
-и окончательные задержки не попадают в признаки раннего прогноза.
+Develop and experimentally evaluate an updated furniture-order completion forecast that combines a trained remaining-time model, SimPy production constraints and the state of each order. The 3D interface displays that state and the reasons for forecast changes through the same production model.
 
-RandomForestRegressor остаётся кандидатом, а не уже внедрённой моделью в этой копии.
-Если появятся реальные журналы мебельного цеха, цель — часы до фактического завершения
-по доступным на момент прогноза признакам. По таблицам длительности отдельных операций
-можно обучать только соответствующую оценку операций, с отдельной проверкой качества.
+The presence of ML or 3D alone does not establish scientific novelty. A comparison must use the same test cases for a simple historical method, SimPy alone, ML alone and the hybrid. Relevant metrics include completion-date MAE, bias, missed commitments and response time.
 
-## Ограничения проверки
+Split training and test data by order and time. Future actual values and final delays must not enter features available to an earlier forecast.
 
-Шесть тестов прошли локально; синтаксис изменённых JS и Python проверен.
-HTTP-интеграционные тесты с PostgreSQL пропущены без TEST_API_URL. Docker в среде
-не обнаружен; сборка контейнеров, миграции и полный пользовательский сценарий
-в работающем приложении не проверялись. Новые данные/ML и 3D не объявляются готовыми.
+At the initial review, `RandomForestRegressor` was a candidate rather than an integrated model. With actual workshop logs, an appropriate target is hours until actual completion, using only information available at forecast time. Operation-duration tables support an operation-duration model and require their own evaluation.
 
-Исходные PDF, изображения экранов, SQL с учебными примерами и обзор литературы
-сохранены как исторические материалы; они могут описывать старый расчёт. Перед защитой
-их необходимо пересобрать, а не выдавать за доказательство текущего поведения.
+## Limits of the initial verification
+
+Six tests passed locally and the modified JavaScript/Python syntax was checked. HTTP integration tests requiring PostgreSQL were skipped without `TEST_API_URL`. Docker was not available at that review stage; container builds, migrations and a complete running user journey were not verified then. New ML and 3D work were not claimed complete at that time.
+
+Original PDFs, screenshots, SQL teaching examples and the literature review were retained as historical materials. They may describe the earlier calculation and need rebuilding before use as evidence of current behavior.

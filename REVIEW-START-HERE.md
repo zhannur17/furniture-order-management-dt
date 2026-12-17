@@ -1,25 +1,29 @@
-Актуальное продолжение: [работающий составной исследовательский профиль](REFERENCE-FORECAST-RU.md). Даты выдаются в его явно указанных условиях; неизвестная инвентаризация фактического цеха по-прежнему не заменяется предположениями. Ниже сохранён предыдущий аудит.
+# Review entry point
 
-# Актуальная проверка мощностей
+The current implementation and launch instructions are in [README.md](README.md). The working forecast is documented in [REFERENCE-FORECAST-RU.md](REFERENCE-FORECAST-RU.md).
 
-Проверка 17.12.2026: [аудит источников](CAPACITY-SOURCE-AUDIT-RU.md), [точные ячейки и хэши](CAPACITY-RAW-AUDIT.json). Неподтверждённые мощности и автоподбор 4/8 удалены из текущего прогноза. Без документированной инвентаризации дата не вычисляется.
+One fitted Random Forest operation-duration model and one deterministic SimPy schedule produce the manager's completion date. Monte Carlo and probability percentages have been removed from the active forecast. The WebGL scene and order-stage log are implemented.
 
-3D-сцена и обученные модели сохранены. Их наличие не подтверждает точность полного срока. Другие нормы прототипа требуют отдельной калибровки.
+## Capacity and applicability
 
----
+The [source audit](CAPACITY-SOURCE-AUDIT-RU.md) and [raw cells/hashes](CAPACITY-RAW-AUDIT.json) explain why the former automatic choice of four identical machines and eight drying zones was removed.
 
-Архив первичного ревью (описание до последующих доработок):
+A manually documented actual-workshop profile still requires explicit inventory before it can return a date. Separately, the user can activate the published **composite wooden-chair research profile**, whose sources and selected conditions are stated explicitly. It does not establish the inventory of the user's factory or prove full-order accuracy.
 
-# Результат проверки
+The [initial archive review](docs/12-review-and-decisions-ru.md) is retained as a historical record. Its earlier list of missing ML, 3D and stage tracking describes the supplied archive before later implementation.
 
-Рабочий расчёт переведён на один детерминированный запуск SimPy.
-Монте-Карло не используется, проценты вероятности в интерфейсе удалены.
-Полный разбор, исправления, оставшиеся проблемы и решения для согласования:
-[docs/12-review-and-decisions-ru.md](docs/12-review-and-decisions-ru.md).
+## Run and check
 
-Запуск остаётся прежним: `docker compose up --build -d --wait`.
-Локальные тесты из backend: `python -m unittest discover -s tests -v`.
-Для интеграционных HTTP-тестов нужна отдельная запущенная тестовая БД и TEST_API_URL.
+Use the complete repository and follow README for the Windows preview or:
 
-В этой копии не заявляются готовыми ML-прогноз даты, 3D-сцена и журнал всех фактических этапов.
-Их реализация требует согласования данных и архитектуры, согласно запросу пользователя.
+```sh
+docker compose up --build -d --wait
+```
+
+From `backend/`, run:
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+External HTTP integration tests need a separate disposable test database and `TEST_API_URL`. Program tests and source attribution do not replace an independent evaluation of completion-date error on real factory orders.

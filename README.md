@@ -44,7 +44,7 @@ curl -X POST http://127.0.0.1:8080/api/factory/profiles/wooden-chair-reference-v
 
 Refresh the interface after activation. The archived `/ml/` inspector is specific to `local_server.py` in the Windows preview; Compose serves the manager application, order-level model explanations and WebGL twin, not that separate inspector. PostgreSQL orders persist in `order_data`; factory-profile selection and documented inventory persist separately in `factory_state`. The API runs as a non-root user with a writable state directory. Images contain the fitted models, reference evidence and local Three.js modules; user SQLite files are not copied. `WEB_PORT` and `API_PORT` override the loopback ports. `docker compose stop` keeps both volumes for the next start.
 
-The Docker configuration and image file layout were reviewed, but a container build was not executed on the preparation machine because Docker was not installed. The Windows preview and the Python tests were exercised. These are different verification claims.
+Docker Desktop and WSL were installed during preparation, and Docker Compose configuration validation passed. Windows requires a manual restart to apply the enabled virtualization features; the Docker engine is not ready, so no container build or run is claimed. The Windows preview and Python tests were exercised separately.
 
 ## What is implemented
 

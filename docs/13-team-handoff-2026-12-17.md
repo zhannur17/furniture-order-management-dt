@@ -1,33 +1,33 @@
-# Разделение публикации изменений — 17 декабря 2026
+# Publication handoff — 17 December 2026
 
-Распределение следует списку обязанностей, который передала команда. Публикующий файл участник не объявляется единственным автором совместной работы.
+The allocation follows the team's supplied responsibilities. Publishing a file does not imply sole authorship of shared work.
 
-| Кто публикует | Что входит в текущую передачу |
+| Publisher | Scope of this handoff |
 |---|---|
-| Zhannur Meirambek | `frontend/` кроме Dockerfile: менеджерский интерфейс, 3D, отображение прогноза и этапов; `catalog.py`, `schemas.py`, `technology.py`; `factory_twin.py`, `reference_twin.py`, `reference_profile.py`, `factory_resources.py`, `estimation.py`; соответствующие тесты; требования и архитектурные изменения |
-| Ayazhan Orynbasar | `main.py`, `db.py`, `errors.py`, `production.py`: API, хранение и журнал этапов; API/DB-тесты; `local_server.py`, запуск; Docker/Compose и зависимости; инструкции интеграции и план управления проектом |
-| Совместный ML/исследовательский блок, передаётся с частью Жаннур | `ml/`, `ml-ui/`, `ml_duration.py`, справочные данные мощностей, источники и отчёты проверки: это зависимости двойника и материалы оценки, без утверждения исключительного авторства |
+| Zhannur Meirambek | `frontend/` except its Dockerfile: manager interface, 3D, forecast and stage display; `catalog.py`, `schemas.py`, `technology.py`; `factory_twin.py`, `reference_twin.py`, `reference_profile.py`, `factory_resources.py`, `estimation.py`; related tests; requirements and architecture changes |
+| Ayazhan Orynbasar | `main.py`, `db.py`, `errors.py`, `production.py`: API, persistence and stage log; API/database tests; `local_server.py` and launch support; Docker/Compose and dependencies; integration instructions and project management plan |
+| Shared ML/research work, included with Zhannur's package | `ml/`, `ml-ui/`, `ml_duration.py`, reference capacity data, source records and verification reports: dependencies of the twin and evaluation materials, without a claim of exclusive authorship |
 
-Файлы цифрового двойника сейчас физически находятся в `backend/app/`. Расположение в папке backend не меняет ответственность за SimPy, предметную модель и схему заказа. В `estimation.py` сохранены старые демонстрационные B1/B2; эти строки проверяет Аяжан, но параллельно заменять весь файл обеим участницам не нужно.
+Digital-twin files currently reside in `backend/app/`. That directory does not change responsibility for SimPy, the domain model or the order schema. `estimation.py` retains legacy demonstration B1/B2 formulas. Ayazhan reviews those lines; both participants should avoid replacing the entire file independently.
 
-## Ветки и порядок передачи
+## Branches and handoff sequence
 
-1. Ветка `ayazhan/backend-release-2026-12-17` содержит только пакет API/DB/интеграции Аяжан и общие инструкции запуска. Это черновая зависимая ветка, её нельзя отдельно объединять с `main` как готовый релиз.
-2. Жаннур получает отдельный архив, создаёт свою ветку `zhannur/twin-ui-2026-12-17` **от ветки Аяжан**, применяет только свои файлы, проверяет их и создаёт коммит из собственного аккаунта. В её ветке после этого находятся обе взаимозависимые части.
-3. Жаннур пушит свою ветку. Команда проверяет полный diff и результаты. Проверяющий участник объединяет PR согласно принятому в проекте правилу; автоматического merge или force-push в `main` не выполняется.
+1. `ayazhan/backend-release-2026-12-17` contains only Ayazhan's API/database/integration package and shared launch instructions. It is a draft dependency branch and must not be merged into `main` alone as a complete release.
+2. Zhannur receives a separate archive, creates `zhannur/twin-ui-2026-12-17` **from Ayazhan's branch**, applies only her package, checks it and commits through her own account. Her branch then contains both dependent parts.
+3. Zhannur pushes her branch. The team reviews the complete diff and verification results. The reviewer merges the PR according to project policy; no automatic merge or force push to `main` is performed.
 
-Номер YouTrack для новой передачи не придуман. Префикс `DIP-N` можно поставить в название PR/коммита после привязки к существующей задаче. Структура веток этой передачи явно описана здесь, чтобы сохранить отдельные коммиты участниц.
+No YouTrack issue number has been invented for this handoff. A `DIP-N` prefix can be added to the PR/commit title after linking an existing issue. These date-based handoff branches preserve separate participant commits.
 
-## Состояние работы на сегодня
+## Current implementation status
 
-Работают локальный менеджерский интерфейс, API/хранение заказов, обученная RF длительностей, детерминированная SimPy, отдельные партии сушки/выдержка и 3D. Источники, выбранные условия составного исследовательского профиля и предел применимости описаны в `REFERENCE-FORECAST-RU.md`. Даты условны, точность на полной истории действующей фабрики не доказана.
+The local manager interface, order API/persistence, fitted RF operation-duration model, deterministic SimPy, drying batches/package-dry hold and 3D scene work together. Sources, selected conditions of the composite research profile and applicability limits are documented in [REFERENCE-FORECAST-RU.md](../REFERENCE-FORECAST-RU.md). Dates are conditional; accuracy on a complete operating-factory history has not been established.
 
-Отдельные Factory Emulator, Synthetic Order Generator и Experiment Runner ещё не реализованы; соответствующие папки содержат заготовки. B1/B2 — демонстрационные формулы, не завершённый независимый эксперимент. Есть holdout-метрики ML; окончательные H1/H2, Wilcoxon/Holm и статья с результатами экспериментов не объявляются готовыми. Это задачи соответствующих участниц на дальнейшие этапы.
+The separate Factory Emulator, Synthetic Order Generator and Experiment Runner remain unimplemented; their directories contain placeholders. B1/B2 are demonstration formulas, not a completed independent experiment. ML holdout metrics are available. Final H1/H2 tests, Wilcoxon/Holm analysis and a research article reporting the final experiments are not claimed complete. These remain tasks for the responsible participants.
 
-Monte Carlo в активном прогнозе удалён. Синтетические сценарии будущего генератора нельзя выдавать за реальные обучающие наблюдения. Общие требования, архитектура, проверка, отчёт, статья, защита, review, обратная связь руководителя и YouTrack остаются совместными.
+Monte Carlo has been removed from the active forecast. Future generated scenarios must not be presented as real training observations. Requirements, architecture, verification, report, article, defense, review, supervisor feedback and YouTrack remain shared responsibilities.
 
-## Содержимое Git
+## Git contents
 
-Передаются код, небольшие воспроизводимые веса моделей, метрики, разрешённые обработанные данные и источники. В архивы/коммиты не входят личные SQLite с заказами, копии БД, логи, PID, `.env`, выбранная локальная инвентаризация, виртуальное окружение и полные исследовательские PDF без права распространения. Лицензия и происхождение Three.js сохранены рядом с библиотекой.
+The handoff includes code, small reproducible fitted model artifacts, metrics, permitted processed data and source records. Archives/commits exclude personal order SQLite databases, database backups, logs, process IDs, `.env`, selected local inventory, virtual environments and full research PDFs without redistribution permission. The Three.js license and provenance are retained beside the library.
 
-Docker-файлы включают модели/справочные данные/Three.js и отдельный volume конфигурации. Факт сборки и запуска контейнеров записывается по результату проверки, а не подразумевается из наличия Dockerfile. Windows-инспектор `/ml/` относится к локальному `local_server.py`; основная контейнерная версия показывает прогноз и модель в карточке заказа.
+Docker files include the models, reference data and Three.js, with a separate configuration volume. Container build/run status must be recorded from actual verification rather than inferred from a Dockerfile. The Windows `/ml/` inspector belongs to `local_server.py`; the main container application displays forecasts and model explanations in each order card.

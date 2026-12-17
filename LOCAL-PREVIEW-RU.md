@@ -1,45 +1,61 @@
-> **Текущая версия, 17.12.2026:** используйте [README.md](README.md) для запуска и [REFERENCE-FORECAST-RU.md](REFERENCE-FORECAST-RU.md) для источников и ограничений. Активный исследовательский профиль применяет общий туннель до 50 деревянных стульев с циклом 25 минут и отдельную выдержку до упаковки. Число туннелей и календарь явно являются условиями сценария. Ниже сохранён архив прежних локальных проверок, включая пример 2029 года и независимый `/ml/`; они не являются текущей рекомендацией мощности или срока. В чистой копии профиль выбирается отдельно через API, пользовательские SQLite-файлы и активная конфигурация не поставляются.
+# Sylva Twin local preview
 
-> **Последнее обновление:** настоящий WebGL-цех и исправленная проверка желаемого срока описаны в [3D-AND-DEADLINE-RU.md](3D-AND-DEADLINE-RU.md). Описания 2D-схемы и двух одиночных сушильных мест ниже относятся к предыдущей версии.
+English version; the legacy filename is retained for compatibility. Updated 17 December 2026.
 
-> **Обновление каталога и этапов:** актуальное поведение и ограничения описаны в [UPDATE-PRODUCTS-AND-STAGES-RU.md](UPDATE-PRODUCTS-AND-STAGES-RU.md). Ранее приведённые ограничения по отсутствию поэтапного учёта и формам каталога ниже относятся к предыдущей версии.
+Use [README.md](README.md) for the current launch instructions and [REFERENCE-FORECAST-RU.md](REFERENCE-FORECAST-RU.md) for the active research profile, sources and limits.
 
-# Локальный запуск Sylva Twin
+## Windows preview
 
-Адрес ML: http://127.0.0.1:8010/ml/
+From the repository root, run:
 
-Исходное приложение: http://127.0.0.1:8010/
+```powershell
+powershell -ExecutionPolicy Bypass -File .\START-LOCAL.ps1
+```
 
-API: http://127.0.0.1:8010/api/docs
+Open:
 
-Запуск в PowerShell: `powershell -ExecutionPolicy Bypass -File .\START-LOCAL.ps1`.
+- [Manager application](http://127.0.0.1:8010/)
+- [API documentation](http://127.0.0.1:8010/api/docs)
+- [Historical ML inspector](http://127.0.0.1:8010/ml/)
 
-Сервер слушает только 127.0.0.1. Для этого просмотра подготовлена отдельная копия проекта. Содержимое GitHub не изменялось.
+The server binds to `127.0.0.1`. On a fresh copy, no personal order database or active inventory configuration is supplied. Explicitly activate the documented research workshop through the API as described in README, then refresh the interface.
 
-## Что подключено
+## Current forecast
 
-Основное приложение теперь использует единую цепочку: обученная Random Forest предсказывает времена семи операций каждого предмета, SimPy учитывает активные заказы из БД, рабочие смены, ресурсы и сушку, затем возвращается дата последней упаковки всего заказа. В карточке менеджера одна дата готовности; подробности модели и маршрута раскрываются отдельно. Прогнозы и сведения о модели сохраняются вместе с заказом.
+The manager receives one calculated completion date. A fitted Random Forest predicts operation durations; SimPy schedules physical items against the selected profile's shared resources, confirmed-order queue, shifts, drying tunnel, package-dry hold and final packing.
 
-Полное объяснение, ограничения и статус требований диплома — в HYBRID-FORECAST-RU.md. Тип изделия, размеры и материал не были признаками обучения длительностей: перенос на текущий каталог экспериментальный. Гарантия даты и точность ≤5 дней не заявляются.
+The published working configuration is a **composite research workshop for wooden chairs**. Its tunnel accepts up to 50 chairs per batch for a 25-minute cycle. A full package-dry hold follows outside the tunnel: at least 24 hours at 20°C, or the order's explicitly configured longer minimum. One tunnel, a weekday 09:00–17:00 calendar and separate worker pools are selected scenario conditions. External holding capacity is unknown; the forecast reports the required peak occupancy.
 
-Отдельный `/ml/` остаётся исследовательским экраном для настройки вместимости и массовой загрузки. Он тоже использует окончание маршрута с обученными длительностями, без максимума независимых дат. Ранее сохранённые результаты старого метода помечены как старые и требуют пересчёта. Этот исследовательский сценарий не импортирует очередь основной БД; у основного приложения очередь общая с подтверждёнными заказами.
+This is not a measured inventory of one factory. The chair-tunnel capacity does not apply to kitchens, wardrobes or sofas. Existing legacy orders stay in their own workshop queue; they are not silently moved into the reference profile. End-to-end factory accuracy and an error of five days or less have not been demonstrated.
 
-Визуальная схема исследовательского экрана — 2D-просмотр рассчитанной занятости станций, не фактическая телеметрия и не 3D. ML-расчёты исследования хранятся в local-ml.sqlite3. Основные заказы и гибридные оценки — в local-orders.sqlite3. Пробные прогнозы не добавляются к фактическим меткам обучения.
+Product geometry and material effects remain prototype engineering coefficients, not features learned by the operation-duration model. See [ml/README-RU.md](ml/README-RU.md) for training data and holdout results.
 
-## SQLite и PostgreSQL
+## Orders and 3D
 
-SQLite используется по умолчанию только для локального просмотра. Адаптер PostgreSQL сохранён в backend/app/db.py, JSONB и sequence выбираются для PostgreSQL; для SQLite используются JSON и таблица счётчика. Проверена именно локальная SQLite-версия. Производственный режим PostgreSQL здесь не запускался.
+Each order card shows its own forecast, production-stage state and WebGL factory scene. Planned activity is distinguished from manager-reported stage events. Calculation results do not create actual production measurements.
 
-Для перехода исходного API: установить `psycopg[binary]`, подготовить PostgreSQL и задать DATABASE_URL до запуска, например `postgresql+psycopg://USER:PASSWORD@127.0.0.1:5432/furniture`. Схема создаётся при старте. Существующие записи из SQLite автоматически не переносятся. История отдельного ML-экрана сейчас использует SQLite напрямую; для единой PostgreSQL-базы её тоже нужно перенести в общую модель хранения.
+Local manager orders and hybrid estimates use `local-orders.sqlite3`. The separate historical ML inspector uses `local-ml.sqlite3` and does not import the manager application's live order queue. Trial forecasts are not appended to actual training labels.
 
-Локальный адаптер не заменяет PostgreSQL-блокировки при конкурентной работе нескольких менеджеров. Этот запуск предназначен для просмотра одним пользователем.
+## SQLite and PostgreSQL
 
-## Проверка
+SQLite is the default for this single-user local preview. The PostgreSQL adapter remains in `backend/app/db.py`: PostgreSQL uses JSONB and a sequence; SQLite uses JSON and a counter table. A local SQLite run does not verify PostgreSQL concurrency or locking.
 
-19 проверок прошли: 12 основной цепочки и календаря, 7 исследовательского экрана. Среди них — влияние обученной модели, влияние очереди, независимость от желаемой даты, 1001 предмет, вместимость сушки и восьмичасовые смены. HTTP-проверка: главная страница, ML-страница, каталог, health, список заказов; создание оценки, подтверждение, переход в производство и завершение; создание и чтение сохранённого ML-расчёта. Проверочные записи явно созданы для проверки программы, не являются реальными данными фабрики.
+To run the API against PostgreSQL, install `psycopg[binary]`, prepare a database and set `DATABASE_URL` before starting, for example:
 
-## Большая очередь
+```text
+postgresql+psycopg://USER:PASSWORD@127.0.0.1:5432/furniture
+```
 
-Поле «Одинаковых заказов в общей очереди» поддерживает 1–5000 повторений; максимум 5000 физических предметов суммарно. Все повторения поступают одновременно, используют общие ресурсы и обслуживаются по порядку заказов. Это проверочный сценарий загрузки, не искусственное расширение обучения. Заказы могут содержать несколько разных изученных позиций, но повторения имеют одинаковый состав. Произвольный портфель разных заказов и их поток прибытия пока не импортируются.
+The schema is created at startup. Existing SQLite records are not migrated automatically. The historical ML inspector currently accesses SQLite directly; using a single PostgreSQL database for that inspector also requires a storage migration.
 
-Проверенный пример: 1001 заказ по одному креслу, две сушильные позиции, 48 часов выдержки, остальные станции по одному месту, начало 17.12.2026 09:00 Алматы. Первый заказ по SimPy — 21.12.2026, последний — 14.09.2029 (1002,1 календарных дня). Это следствие выбранной вместимости, не оценка производительности реальной фабрики. Увеличение сушильных мест уменьшает очередь; ML-прогноз отдельного изделия при этом не меняется, поскольку модель не изучала текущую загрузку.
+Docker Compose serves the manager application with PostgreSQL. The separate `/ml/` inspector is specific to the local Python server. See README for Compose ports, volumes and verification status.
+
+## Quantity and verification
+
+Quantity is scheduled as physical work through shared resources. The requested customer date is a feasibility constraint; it does not increase factory capacity or replace the calculated completion date.
+
+The existing local 1000-chair case, requested for 3 February 2027 and retaining its 48-hour coating floor, produced 1 February 2027 under the selected reference conditions. Its calculated external holding requirement was 69 chairs at peak. This is a requirement of that schedule, not a measured 69-place holding area. The date was not automatically promised to the customer.
+
+Current checks and evidence are recorded in [REFERENCE-FORECAST-RU.md](REFERENCE-FORECAST-RU.md), [REFERENCE-API-VERIFICATION.json](REFERENCE-API-VERIFICATION.json) and [REFERENCE-LIVE-VERIFICATION.json](REFERENCE-LIVE-VERIFICATION.json). They verify program behavior, not physical factory accuracy.
+
+Earlier reports using two single drying places, demonstration racks or an example finishing in 2029 describe superseded configurations. Their dates must not be used as current recommendations or evidence of a real factory's capacity. The standalone inspector also retains historical experimental methods; the main order application is the current reference-profile entry point.

@@ -1,75 +1,118 @@
-Sylva Twin — локальный запуск дипломного проекта
+Sylva Twin — diploma project quick start
 
-Для Windows и macOS запустите Docker Desktop. Для Linux подойдут Docker Engine
-и плагин Docker Compose v2. Используйте современную версию Compose с поддержкой
-include (2.20.0 или новее). На Windows нужны Linux-контейнеры.
+The project interface and publication documentation use English.
+See README.md for full instructions and REFERENCE-FORECAST-RU.md for the
+current forecast's sources, selected research conditions and limits.
+Some documentation filenames retain -RU for link compatibility.
 
-ПЕРВЫЙ ЗАПУСК
+WINDOWS PREVIEW — SQLITE
 
-1. Распакуйте ZIP полностью. Внутри папки Sylva-Twin откройте терминал
-   рядом с файлами compose.yaml и compose.override.yaml. В VS Code удобно
-   открыть эту папку через File → Open Folder, затем Terminal → New Terminal.
-2. Выполните команду. При первой сборке нужен интернет для образов и Python-пакетов.
+1. Extract the complete repository. Keep backend/, frontend/vendor/,
+   ml/models/ and data/reference/ together.
+2. With Python 3.12 installed, open PowerShell in the repository root:
+
+   powershell -ExecutionPolicy Bypass -File .\START-LOCAL.ps1
+
+3. Open the manager application:
+
+   http://127.0.0.1:8010/
+
+   API documentation:
+   http://127.0.0.1:8010/api/docs
+
+4. A fresh copy has no active factory inventory. Explicitly select the
+   documented wooden-chair research profile once, then refresh the page:
+
+   Invoke-RestMethod -Method Post 'http://127.0.0.1:8010/api/factory/profiles/wooden-chair-reference-v1/activate'
+
+The launcher uses a neighboring development environment if present, or
+creates a local .venv and installs requirements-local.txt. Personal order
+databases, logs and active factory selection are not supplied in Git.
+
+DOCKER COMPOSE — POSTGRESQL
+
+Use Docker Desktop on Windows/macOS, or Docker Engine and the Compose
+plugin on Linux. Compose 2.20 or newer is required. On Windows, use Linux
+containers. Complete any restart required by the Docker/WSL installation.
+
+From the repository root:
 
    docker compose up --build -d --wait
 
-3. Откройте в браузере
+The first build needs internet access for images and Python dependencies.
 
-   http://127.0.0.1:8080/           приложение салона
-   http://127.0.0.1:8080/defense/   слайды, сценарий защиты и примеры
-   http://127.0.0.1:8080/docs       Swagger UI (загружает оформление из интернета)
-   http://127.0.0.1:8080/health     проверка соединения API с PostgreSQL
+Manager application: http://127.0.0.1:8080/
+Swagger UI:          http://127.0.0.1:8000/docs
 
-   Фронтенд, FastAPI и PostgreSQL запускаются в Docker. Если нужна копия
-   с готовыми примерами, выполните следующую команду сразу после запуска
-   на пустой базе.
+Activate the reference profile through Swagger:
+POST /factory/profiles/wooden-chair-reference-v1/activate
 
-   docker compose --profile demo run --rm sample-orders
+Or run:
 
-   В Orders появятся два учебных заказа за декабрь 2026 года. В карточке
-   ORD-2026-0001 сохранён результат расчёта для двух шкафов. В ORD-2026-0002
-   записан второй расчёт при занятой мощности. Старые даты относятся к
-   сохранённым примерам. В новой заявке выберите будущую дату.
+   curl -X POST http://127.0.0.1:8080/api/factory/profiles/wooden-chair-reference-v1/activate
 
-СОЗДАТЬ СВОЙ ЗАКАЗ
+Refresh the manager interface. The separate historical /ml/ inspector is
+available only in the Windows preview, not the Compose application.
+Current container verification status is recorded in README.md.
 
-New order → введите имя клиента и будущую дату → выберите Wardrobe.
-Для примера введите количество 2, размеры 1800 × 2200 × 600 мм, материал
-Laminated chipboard и отделку Painted. Нажмите Estimate delivery, затем
-выберите согласованную дату и нажмите Confirm order. Карточку можно открыть
-в Orders после перезагрузки страницы.
+CREATE AN ORDER
 
-ОСТАНОВКА И ПОВТОРНЫЙ ЗАПУСК
+Choose New order, enter the customer and requested date, and select the
+product-specific parameters. The active reference profile supports
+solid-wood chairs with its documented coating technology. It does not
+apply chair-tunnel capacity to wardrobes, kitchens or sofas.
 
-   docker compose stop            остановить сервисы и сохранить заказы
-   docker compose up -d --wait    запустить их снова
-   docker compose ps              посмотреть состояние сервисов
-   docker compose logs api        посмотреть журнал API
+Estimate the order to obtain one completion date from fitted operation
+durations and the shared-resource SimPy schedule. The requested date is
+checked for feasibility; it does not create extra capacity. Review the
+conditions and then explicitly confirm an agreed date. Estimates do not
+automatically create customer commitments or actual production events.
 
-Заказы сохраняются в локальном томе PostgreSQL. Для сохранения заказов
-при остановке используйте команду stop выше.
+The order card displays the forecast, stage log and WebGL factory twin.
 
-ЕСЛИ ПОРТЫ ЗАНЯТЫ
+STOP AND RESTART
 
-Создайте рядом с compose.yaml файл с именем .env и запишите в него две строки.
+   docker compose stop
+   docker compose up -d --wait
+   docker compose ps
+   docker compose logs api
+
+Orders persist in the PostgreSQL order_data volume. The selected factory
+profile/documented inventory persists in factory_state. The stop command
+keeps these volumes.
+
+IF PORTS ARE OCCUPIED
+
+Create .env beside compose.yaml:
 
    WEB_PORT=18080
    API_PORT=18000
 
-Повторите команду запуска и откройте http://127.0.0.1:18080/.
-Материалы доступны по /defense/, Swagger по /docs на том же порту.
-Локальные ссылки внутри PDF рассчитаны на стандартный порт 8080.
+Restart Compose and open http://127.0.0.1:18080/.
+Swagger is available at http://127.0.0.1:18000/docs.
 
-ЧТО ОТКРЫТЬ В КОДЕ
+CODE ENTRY POINTS
 
-frontend/new-order.js          формирование заявки из полей формы
-backend/app/schemas.py         правила проверки входных данных
-backend/app/main.py            расчёт, сохранение и подтверждение заказа
-backend/app/estimation.py      расчёт диапазона дат и вероятности
-backend/app/db.py              таблица furniture_orders в PostgreSQL
-frontend/order-confirmation.js подтверждение даты из формы или карточки
-backend/tests/                 интеграционные HTTP-тесты
-docs/, diagrams/, data/        материалы диплома, схемы и данные исследований
+frontend/new-order.js          product-specific order form
+frontend/workshop-3d.js        WebGL workshop and order state
+backend/app/schemas.py        input validation and order schema
+backend/app/main.py           API and order confirmation
+backend/app/production.py     actual stage workflow
+backend/app/reference_twin.py chair research-profile schedule
+backend/app/factory_twin.py   manual-profile schedule
+backend/app/db.py             order persistence
+ml/README-RU.md               fitted models, data and evaluation
+backend/tests/                backend verification
+docs/13-team-handoff-2026-12-17.md  publication responsibilities
 
-Для просмотра без запуска приложения откройте PDF презентации в docs/
-или иллюстрированный пример в defense/materials/order-walkthrough.pdf.
+IMPORTANT LIMITS
+
+The working chair profile combines separately attributed published
+measurements with explicit scenario choices. It is not one observed
+factory. External coating-hold capacity is unknown; the schedule reports
+the required peak space. End-to-end completion-date accuracy is not yet
+established on real factory orders.
+
+The independent factory emulator, synthetic order generator and complete
+experiment runner remain planned. Historical defense/mockup files may
+describe an earlier method; use README and the current reference report.
