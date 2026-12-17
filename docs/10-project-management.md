@@ -16,7 +16,7 @@ This document outlines who will be doing work for various tasks on a project, ho
 | Documents | folder `docs/` in the repository |
 | Interface mockups | folder `docs/mockups/` (the Figma link is in its README) |
 
-Current publication split and implementation limits (17 December 2026): [team handoff](13-team-handoff-2026-12-17.md). Shared ML is packaged with the twin dependency; individual publishing does not imply sole authorship. Independent emulator/generator/experiment automation remain planned.
+Current publication split and implementation limits (17 December 2026): [team handoff](13-team-handoff-2026-12-17.md). Shared ML is packaged with the twin dependency; individual publishing does not imply sole authorship. The [study report](14-experiment-results.md) records the emulator, synthetic generator, two baselines, completed runs, separate ML dataset and release checks.
 
 ## 3. Team and Responsibilities
 
@@ -25,7 +25,7 @@ There are two of us in the team. Every task in YouTrack has one person who does 
 | Member | What she is responsible for | What she has done so far | What she will do next |
 |---|---|---|---|
 | Zhannur Meirambek | Requirements, architecture, digital twin, frontend, statistics | Literature review of original articles, proposal, technology comparison, requirements, architecture with component diagram, interface mockups | Digital twin in SimPy, deterministic scheduling, manager web interface, statistical analysis (Monte Carlo removed by the team) |
-| Ayazhan Orynbasar | Backend, emulator, experiments, project plan | Literature review of review articles, comparison of existing systems, context and use case diagrams, API examples, verification plan, this plan | Backend and database, factory emulator, order generator, baselines B1 and B2, experiment runner, Docker Compose |
+| Ayazhan Orynbasar | Backend, emulator, experiments, project plan | Literature review of review articles, comparison of existing systems, context and use case diagrams, API examples, verification plan, this plan | Review the packaged API, database, emulator, generator, B1/B2, experiments and DIP-24 dataset with the team. Verify container startup after restart. |
 
 Some things we do together:
 
@@ -87,10 +87,10 @@ Likelihood and impact are Low, Medium or High.
 
 | # | Risk | Likelihood | Impact | What we will do | Who |
 |---|---|---|---|---|---|
-| R1 | **No real factory data.** We do not have data from a real furniture factory, so processing times and breakdowns are assumptions | High | High | Write the assumptions down in the model and in the report, take values from the literature, test several values, and say clearly that the result is for a simulated factory | Both |
+| R1 | **Missing full-order observations.** Published stage measurements exist. Independent arrival-to-packing logs and local breakdown records are missing. | High | High | Write the assumptions down in the model and in the report, take values from the literature, test several values, and say clearly that the result is for a simulated factory | Both |
 | R2 | **Gap between twin and reality.** The emulator is not a real factory, so results may be different in real life | High | Medium | Make the emulator separate from the twin, with more detail and its own random numbers. Write this in the limitations and do not claim results for real factories | Zhannur |
-| R3 | **Too much work.** We are two people with little time, and we need both documents and a working system | High | High | Keep the project small (one product family, six stations, five screens), do the main chain first, keep the interface simple and check the plan every week | Both |
-| R4 | **The twin is too slow.** About 200 runs may take more than 10 seconds (NFR-01) | Medium | Medium | Measure it on the first version, make the model simpler or use fewer runs, run replications in parallel | Zhannur |
+| R3 | **Too much work.** We are two people with little time, and we need both documents and a working system | High | High | Keep the project small (one reference family, seven stages, five screens), do the main chain first, keep the interface simple and check the plan every week | Both |
+| R4 | **Slow estimates.** The response-time target may be missed under high load. | Medium | Medium | Measure request latency with realistic queues. Keep repeated experiments offline. | Zhannur |
 | R5 | **The twin is not better than the baselines.** H1 and H2 may not be confirmed | Medium | Medium | Report the result as it is and look at where and why the twin helps or does not. The metrics and tests are fixed in advance, so we cannot change them after seeing the results | Both |
 | R6 | **Someone is ill or not available** | Medium | High | Everything is in the repository, so the other person can continue. The tasks in YouTrack have acceptance criteria | Both |
 | R7 | **Parts do not work together** (backend, twin, emulator, interface) | Medium | Medium | Use one order format, agree on the API examples early, and run everything with Docker Compose from the first working version | Ayazhan |

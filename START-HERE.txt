@@ -113,6 +113,9 @@ factory. External coating-hold capacity is unknown; the schedule reports
 the required peak space. End-to-end completion-date accuracy is not yet
 established on real factory orders.
 
-The independent factory emulator, synthetic order generator and complete
-experiment runner remain planned. Historical defense/mockup files may
-describe an earlier method; use README and the current reference report.
+OFFLINE RESEARCH
+
+Run python -m experiments.runner --quick --output results/smoke
+and python -m experiments.audit results/smoke from the combined root.
+The full commands, dataset and limitations are in experiments/README.md.
+The evaluation and DIP-24 records are synthetic. See docs/14-experiment-results.md.

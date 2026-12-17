@@ -1,0 +1,49 @@
+{
+  "status": "passed",
+  "full_design": true,
+  "scenarios": 6,
+  "replications_per_scenario": 30,
+  "history_orders": 600,
+  "evaluated_orders": 36000,
+  "paired_quotes": 108000,
+  "demand": {
+    "low_normal": {
+      "evaluated_chairs": 21078,
+      "offered_chairs_per_workday": 21.069452334224174,
+      "mean_unfinished_before_last_arrival": 9.733333333333333,
+      "max_unfinished_before_last_arrival": 24
+    },
+    "low_high": {
+      "evaluated_chairs": 21078,
+      "offered_chairs_per_workday": 21.069452334224174,
+      "mean_unfinished_before_last_arrival": 12.666666666666666,
+      "max_unfinished_before_last_arrival": 40
+    },
+    "medium_normal": {
+      "evaluated_chairs": 21118,
+      "offered_chairs_per_workday": 25.881932122567544,
+      "mean_unfinished_before_last_arrival": 21.0,
+      "max_unfinished_before_last_arrival": 55
+    },
+    "medium_high": {
+      "evaluated_chairs": 21118,
+      "offered_chairs_per_workday": 25.881932122567544,
+      "mean_unfinished_before_last_arrival": 26.766666666666666,
+      "max_unfinished_before_last_arrival": 54
+    },
+    "high_normal": {
+      "evaluated_chairs": 20969,
+      "offered_chairs_per_workday": 28.319395997109144,
+      "mean_unfinished_before_last_arrival": 40.3,
+      "max_unfinished_before_last_arrival": 82
+    },
+    "high_high": {
+      "evaluated_chairs": 20969,
+      "offered_chairs_per_workday": 28.319395997109144,
+      "mean_unfinished_before_last_arrival": 49.266666666666666,
+      "max_unfinished_before_last_arrival": 99
+    }
+  },
+  "scope": "Generated inputs, independent emulator replay, B1, B2 pairing and exported metrics.",
+  "limits": "Uses recorded twin quotes and timings. No field validation or latency remeasurement."
+}

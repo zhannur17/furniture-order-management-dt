@@ -24,7 +24,7 @@ curl -X POST http://127.0.0.1:8000/factory/profiles/wooden-chair-reference-v1/ac
 
 This selects a published **composite wooden-chair scenario**; it does not attest to the resources of an actual factory. Its queue includes only orders confirmed in that profile. The date depends on the stated coating and external holding-space conditions. A wardrobe or kitchen cannot use the 50-chair tunnel capacity.
 
-The Docker configuration and COPY paths were reviewed; no container build was run on the preparation machine because Docker was unavailable.
+Compose configuration was validated. A Windows restart was pending on the preparation machine, so image builds and container startup remain unverified.
 
 ## Python setup
 
@@ -58,4 +58,6 @@ Legacy earliest/most_likely/latest fields can contain one identical calculated d
 python -m unittest discover -s tests -v
 ```
 
-The preparation run passed 69 backend tests. The separate HTTP class needs `TEST_API_URL` and writes orders; use only a disposable database. It is skipped otherwise. The independent emulator and complete baseline experiment runner are still planned; illustrative legacy B1/B2 fixture results are not validation evidence.
+Run `python tests/run_http.py` from this directory to start a separate loopback API, create a disposable SQLite database and apply a test inventory. For PostgreSQL use `python tests/run_http.py --postgres` with an empty test database in `TEST_DATABASE_URL` using the `postgresql+psycopg://` scheme. The HTTP tests write synthetic orders, exercise concurrent confirmations and switch the temporary research profile. The harness shuts down the test server when finished. Use `--benchmark` separately for latency.
+
+The [research runner](../experiments/README.md) compares three forecasts against shared emulator outcomes. The opt-in showroom demo comparison still uses the historical illustration from the initial prototype.

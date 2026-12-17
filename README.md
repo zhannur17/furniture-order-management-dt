@@ -53,7 +53,16 @@ Docker Desktop and WSL were installed during preparation, and Docker Compose con
 - Fitted operation-duration regression, shift-constrained resources, heterogeneous equipment and a finite batch tunnel followed by a separate package-dry hold.
 - Source attribution, model evaluation artifacts, and tests for queues, coating holds, batch size, quantity and product scope.
 
-The independent factory emulator, synthetic order generator and complete research experiment runner remain planned components. The legacy illustrative B1/B2 comparison is not a validated independent experiment. Historical defense/mockup files may describe an earlier stochastic design; use the current reference report for the implemented forecast.
+## Reproduce the study
+
+The [experiment guide](experiments/README.md) covers the independent factory emulator, generated orders, the historical and static baselines, statistical analysis and the separate [DIP-24 dataset](experiments/DATASET.md). The complete checkout requires the twin and model files from the companion handoff. See [integration order](docs/13-team-handoff-2026-12-17.md).
+
+```sh
+python -m experiments.runner --quick --output results/smoke
+python -m experiments.audit results/smoke
+```
+
+The [study report](docs/14-experiment-results.md) gives both successful and unsuccessful comparisons. Its simulated outcomes are separate from showroom orders and model training. The research baselines live in `experiments/baselines.py`. The optional legacy demo comparison in the showroom has a different purpose and supplies no evidence for the study.
 
 ## Verification
 
@@ -69,7 +78,7 @@ The external HTTP suite is skipped unless `TEST_API_URL` targets a disposable te
 python -m unittest discover -s ml/tests -v
 ```
 
-The preparation run passed 69 backend tests, with the external HTTP class skipped, plus targeted isolated API and interface checks documented in [REFERENCE-API-VERIFICATION.json](REFERENCE-API-VERIFICATION.json). Program tests do not establish forecast accuracy on a factory.
+From the repository root, `python backend/tests/run_http.py` runs the external HTTP suite on a temporary SQLite database. For an empty disposable PostgreSQL database, set `TEST_DATABASE_URL` and add `--postgres`. Run `python backend/tests/run_http.py --benchmark` to measure the latency of 200 separate requests plus a 1,000-chair stress request. See the [verification plan](docs/09-verification-plan.md) for test scope and limitations.
 
 ## Data, models and licenses
 
