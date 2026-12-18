@@ -42,9 +42,11 @@ Open [the manager interface](http://127.0.0.1:8080/) or [Swagger](http://127.0.0
 curl -X POST http://127.0.0.1:8080/api/factory/profiles/wooden-chair-reference-v1/activate
 ```
 
-Refresh the interface after activation. The archived `/ml/` inspector is specific to `local_server.py` in the Windows preview; Compose serves the manager application, order-level model explanations and WebGL twin, not that separate inspector. PostgreSQL orders persist in `order_data`; factory-profile selection and documented inventory persist separately in `factory_state`. The API runs as a non-root user with a writable state directory. Images contain the fitted models, reference evidence and local Three.js modules; user SQLite files are not copied. `WEB_PORT` and `API_PORT` override the loopback ports. `docker compose stop` keeps both volumes for the next start.
+Refresh the interface after activation. [Model research](http://127.0.0.1:8080/ml/) shows a read-only evaluation built from `ml/models/metrics.json`. The experimental scenario archive remains specific to the Windows preview. The order form uses the deployed model and the SimPy schedule.
 
-Docker Desktop and WSL were installed during preparation, and Docker Compose configuration validation passed. Windows requires a manual restart to apply the enabled virtualization features; the Docker engine is not ready, so no container build or run is claimed. The Windows preview and Python tests were exercised separately.
+PostgreSQL orders persist in `order_data`. The selected workshop and documented inventory persist in `factory_state`. The API runs as a non-root user. No SQLite orders are imported. The default credentials and loopback ports are intended for local development. Set `WEB_PORT` and `API_PORT` to change the ports. Use `docker compose stop` to keep both volumes for the next start.
+
+The [Docker verification](docs/15-docker-verification.md) covers a clean build, an order for 1,000 painted chairs, persistence across container recreation, seven HTTP checks and a complete run of the six research scenarios. The checks used the combined source with the companion changes applied.
 
 ## What is implemented
 

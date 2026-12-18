@@ -32,4 +32,4 @@ Monte Carlo has been removed from the active forecast. Future generated scenario
 
 The handoff includes code, small reproducible fitted model artifacts, metrics, permitted processed data and source records. Archives/commits exclude personal order SQLite databases, database backups, logs, process IDs, `.env`, selected local inventory, virtual environments and full research PDFs without redistribution permission. The Three.js license and provenance are retained beside the library.
 
-Docker files include the models, reference data and Three.js, with a separate configuration volume. Container build/run status must be recorded from actual verification rather than inferred from a Dockerfile. The Windows `/ml/` inspector belongs to `local_server.py`; the main container application displays forecasts and model explanations in each order card.
+The [Docker verification](15-docker-verification.md) covers the combined source, including the models, reference data, Three.js and separate configuration volume. In Compose, `/ml/` shows the operation model evaluation. The Windows inspector retains its local scenario archive.
