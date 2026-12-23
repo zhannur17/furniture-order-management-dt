@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "kind": "source_evidence_not_executable_factory_configuration",
+  "retrieved_date": "2026-12-17",
+  "source": {
+    "id": "zenodo:18778397",
+    "title": "Raw data for replication / Data - Hypothesis Test/ Simulation/ VSM",
+    "attribution": "Cabrejo Velazco, A. A.; Hurtado Erazo, A. P.; Juarez Huiza, L. (2026)",
+    "doi": "https://doi.org/10.5281/zenodo.18778397",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "raw_workbook_url": "https://zenodo.org/api/records/18778397/files/Raw_Data_for_Replication.xlsx/content",
+    "raw_workbook_sha256": "f6f789971a4ce21de0283e31192f4d6465664dbce72ec6707cc74f3ed5fde1a4",
+    "csv_sha256": "07a00d525829bfd77ead121c1d053fc4149d4cd884dcff14b78cf0fa5f92c1ff",
+    "article_url": "https://doi.org/10.1080/23311916.2026.2698337"
+  },
+  "factory_identity": "Published Peruvian make-to-order wood furniture SME; not the user's observed factory",
+  "equipment": {
+    "cutting": {
+      "topology": "alternative_parallel_heterogeneous_resources",
+      "physical_device_count": 4,
+      "source_count_cell": "Simulation_Input_Data!A3",
+      "branch_dispatch_rule": null,
+      "mean_of_branch_means_minutes": 31.782894736842106,
+      "branch_normalization_basis": "Arithmetic mean of source sample means, equal weighting chosen only to normalize relative speed; NOT measured dispatch frequencies or a fitted relation to RF stage lead time.",
+      "devices": [
+        {
+          "id": "band_saw",
+          "source_label": "Cutting Machine - Band SAW",
+          "source_row": "Simulation_Input_Data!A11",
+          "samples_range": "Simulation_Input_Data!C11:AN11",
+          "sample_count": 38,
+          "mean_minutes": 25.94736842105263,
+          "minimum_minutes": 23.0,
+          "maximum_minutes": 28.0,
+          "unit": "minute per source machine service observation",
+          "source_model_resource_name": "Maquina 4",
+          "model_resource_capacity": 1,
+          "capacity_evidence": "Model.txt first replication NumberScheduled=1; label match uses corresponding NumberSeized/queue-observation count",
+          "relative_duration_factor_derived": 0.8163941212999378
+        },
+        {
+          "id": "table_saw",
+          "source_label": "Cutting Machine - Table SAW",
+          "source_row": "Simulation_Input_Data!A12",
+          "samples_range": "Simulation_Input_Data!C12:AN12",
+          "sample_count": 38,
+          "mean_minutes": 29.36842105263158,
+          "minimum_minutes": 27.0,
+          "maximum_minutes": 32.0,
+          "unit": "minute per source machine service observation",
+          "source_model_resource_name": "Maquina 1",
+          "model_resource_capacity": 1,
+          "capacity_evidence": "Model.txt first replication NumberScheduled=1; label match uses corresponding NumberSeized/queue-observation count",
+          "relative_duration_factor_derived": 0.9240322914510453
+        },
+        {
+          "id": "miter_saw",
+          "source_label": "Cutting Machine - Milter SAW",
+          "source_row": "Simulation_Input_Data!A13",
+          "samples_range": "Simulation_Input_Data!C13:AN13",
+          "sample_count": 38,
+          "mean_minutes": 32.28947368421053,
+          "minimum_minutes": 30.0,
+          "maximum_minutes": 35.0,
+          "unit": "minute per source machine service observation",
+          "source_model_resource_name": "Maquina 3",
+          "model_resource_capacity": 1,
+          "capacity_evidence": "Model.txt first replication NumberScheduled=1; label match uses corresponding NumberSeized/queue-observation count",
+          "relative_duration_factor_derived": 1.0159387290416062
+        },
+        {
+          "id": "planer",
+          "source_label": "Cutting Machine: Planner",
+          "source_row": "Simulation_Input_Data!A14",
+          "samples_range": "Simulation_Input_Data!C14:AN14",
+          "sample_count": 38,
+          "mean_minutes": 39.526315789473685,
+          "minimum_minutes": 36.0,
+          "maximum_minutes": 42.0,
+          "unit": "minute per source machine service observation",
+          "source_model_resource_name": "Maquina 2",
+          "model_resource_capacity": 1,
+          "capacity_evidence": "Model.txt first replication NumberScheduled=1; label match uses corresponding NumberSeized/queue-observation count",
+          "relative_duration_factor_derived": 1.2436348582074104
+        }
+      ]
+    },
+    "assembly": {
+      "topology": "alternative_parallel_heterogeneous_resources",
+      "physical_device_count": 2,
+      "source_count_cell": "Simulation_Input_Data!A4",
+      "branch_dispatch_rule": null,
+      "mean_of_branch_means_minutes": 20.315789473684212,
+      "branch_normalization_basis": "Arithmetic mean of source sample means, equal weighting chosen only to normalize relative speed; NOT measured dispatch frequencies or a fitted relation to RF stage lead time.",
+      "devices": [
+        {
+          "id": "nail_gun_1",
+          "source_label": "Assembly Machine: Nail Gun 1",
+          "source_row": "Simulation_Input_Data!A16",
+          "samples_range": "Simulation_Input_Data!C16:AN16",
+          "sample_count": 38,
+          "mean_minutes": 18.289473684210527,
+          "minimum_minutes": 16.0,
+          "maximum_minutes": 21.0,
+          "unit": "minute per source machine service observation",
+          "source_model_resource_name": "Maquina 5",
+          "model_resource_capacity": 1,
+          "capacity_evidence": "Model.txt first replication NumberScheduled=1; label match uses corresponding NumberSeized/queue-observation count",
+          "relative_duration_factor_derived": 0.9002590673575129
+        },
+        {
+          "id": "nail_gun_2",
+          "source_label": "Assembly Machine: Nail Gun 2",
+          "source_row": "Simulation_Input_Data!A17",
+          "samples_range": "Simulation_Input_Data!C17:AN17",
+          "sample_count": 38,
+          "mean_minutes": 22.342105263157894,
+          "minimum_minutes": 20.0,
+          "maximum_minutes": 25.0,
+          "unit": "minute per source machine service observation",
+          "source_model_resource_name": "Maquina 6",
+          "model_resource_capacity": 1,
+          "capacity_evidence": "Model.txt first replication NumberScheduled=1; label match uses corresponding NumberSeized/queue-observation count",
+          "relative_duration_factor_derived": 1.099740932642487
+        }
+      ]
+    },
+    "painting": {
+      "topology": "alternative_parallel_heterogeneous_resources",
+      "physical_device_count": 3,
+      "source_count_cell": "Simulation_Input_Data!A5",
+      "branch_dispatch_rule": null,
+      "mean_of_branch_means_minutes": 46.3421052631579,
+      "branch_normalization_basis": "Arithmetic mean of source sample means, equal weighting chosen only to normalize relative speed; NOT measured dispatch frequencies or a fitted relation to RF stage lead time.",
+      "devices": [
+        {
+          "id": "spray_gun_1",
+          "source_label": "Painting Machine: Spray Gun 1",
+          "source_row": "Simulation_Input_Data!A18",
+          "samples_range": "Simulation_Input_Data!C18:AN18",
+          "sample_count": 38,
+          "mean_minutes": 44.60526315789474,
+          "minimum_minutes": 40.0,
+          "maximum_minutes": 50.0,
+          "unit": "minute per source machine service observation",
+          "source_model_resource_name": "Maquina 7",
+          "model_resource_capacity": 1,
+          "capacity_evidence": "Model.txt first replication NumberScheduled=1; label match uses corresponding NumberSeized/queue-observation count",
+          "relative_duration_factor_derived": 0.9625212947189097
+        },
+        {
+          "id": "spray_gun_2",
+          "source_label": "Painting Machine: Spray Gun 2",
+          "source_row": "Simulation_Input_Data!A19",
+          "samples_range": "Simulation_Input_Data!C19:AN19",
+          "sample_count": 38,
+          "mean_minutes": 47.73684210526316,
+          "minimum_minutes": 44.0,
+          "maximum_minutes": 52.0,
+          "unit": "minute per source machine service observation",
+          "source_model_resource_name": "Maquina 8",
+          "model_resource_capacity": 1,
+          "capacity_evidence": "Model.txt first replication NumberScheduled=1; label match uses corresponding NumberSeized/queue-observation count",
+          "relative_duration_factor_derived": 1.0300965360590573
+        },
+        {
+          "id": "spray_gun_3",
+          "source_label": "Painting Machine: Spray Gun 3",
+          "source_row": "Simulation_Input_Data!A20",
+          "samples_range": "Simulation_Input_Data!C20:AN20",
+          "sample_count": 38,
+          "mean_minutes": 46.68421052631579,
+          "minimum_minutes": 41.0,
+          "maximum_minutes": 54.0,
+          "unit": "minute per source machine service observation",
+          "source_model_resource_name": "Maquina 9",
+          "model_resource_capacity": 1,
+          "capacity_evidence": "Model.txt first replication NumberScheduled=1; label match uses corresponding NumberSeized/queue-observation count",
+          "relative_duration_factor_derived": 1.0073821692220328
+        }
+      ]
+    }
+  },
+  "planer_setup": {
+    "source_label": "Cutting Machine: Planner 2",
+    "source_range": "Simulation_Input_Data!C15:AN15",
+    "mean_minutes": 25.13157894736842,
+    "sample_count": 38,
+    "is_second_planer": false,
+    "interpretation_basis": "Diagram xl/media/image7.jpeg labels TSUP4 UNIF(20,30) under Planer, matching the row range. Table7 article calls it setup/preparation, not an extra machine.",
+    "trigger_frequency": null,
+    "do_not_add_to_every_unit_without_setup_policy": true
+  },
+  "operator_allocations": {
+    "cutting": {
+      "positions": 2,
+      "source_cell": "Figure_Data!C27",
+      "source_label": "Operators"
+    },
+    "assembly": {
+      "positions": 2,
+      "source_cell": "Figure_Data!G27",
+      "source_label": "Operators"
+    },
+    "puttying": {
+      "positions": 2,
+      "source_cell": "Figure_Data!K27",
+      "source_label": "Operators"
+    },
+    "sanding": {
+      "positions": 2,
+      "source_cell": "Figure_Data!O27",
+      "source_label": "Operators"
+    },
+    "painting": {
+      "positions": 2,
+      "source_cell": "Figure_Data!S27",
+      "source_label": "Operators"
+    },
+    "drying": {
+      "positions": 0,
+      "source_cell": "Figure_Data!W27",
+      "source_label": "Operators"
+    },
+    "packing": {
+      "positions": 1,
+      "source_cell": "Figure_Data!AA27",
+      "source_label": "Operators"
+    }
+  },
+  "operator_allocation_limits": [
+    "11 source positions summed across stages; does not prove11 distinct persons or resource-sharing policy.",
+    "PaperTable1 says12 total operators. No silent allocation of the12th operator.",
+    "Zero operators at drying is not zero drying capacity.",
+    "No verified physical machine/bench count for puttying, sanding or packing. For a reference model these may use explicitly declared manual-worker resources; do not label worker count as measured machines."
+  ],
+  "calendar_evidence": {
+    "workbook": {
+      "shifts_per_day": {
+        "value": 1,
+        "cell": "Figure_Data!B9"
+      },
+      "hours_per_shift": {
+        "value": 10,
+        "cell": "Figure_Data!C10"
+      },
+      "break_minutes_per_day": {
+        "value": 50,
+        "cell": "Figure_Data!C11"
+      },
+      "available_minutes_per_day": {
+        "value": 550,
+        "cell": "Figure_Data!C12"
+      },
+      "days_per_month": {
+        "value": 24,
+        "cell": "Figure_Data!B4"
+      }
+    },
+    "paper": {
+      "shifts_per_day": 1,
+      "hours_per_shift": 8,
+      "total_operators": 12,
+      "location": "Table1 p6"
+    },
+    "conflict_unresolved": true,
+    "user_max_8_hours_is_separate_constraint": true,
+    "weekdays_starttime_and_break_schedule": null
+  },
+  "drying_evidence": {
+    "cycle_time_minutes_per_unit": 240,
+    "source_cell": "Figure_Data!W23",
+    "operator_positions": 0,
+    "operator_cell": "Figure_Data!W27",
+    "zone_count": null,
+    "pieces_per_zone": null,
+    "source_model_topology": "Drying not depicted in recovered3-stage Arena diagram; absence does not establish unlimited capacity.",
+    "coating_chemistry_temperature_humidity": null,
+    "end_use_handling_or_full_cure_definition": null
+  },
+  "recovered_topology": {
+    "source_member": "Raw_Data_for_Replication.xlsx/xl/media/image7.jpeg",
+    "local_inspected_image": "work/zenodo-model-recovery/embedded/image7.jpeg",
+    "edges": [
+      [
+        "Cedar",
+        "Queue1"
+      ],
+      [
+        "Queue1",
+        "cutting alternatives"
+      ],
+      [
+        "cutting alternatives",
+        "Queue2"
+      ],
+      [
+        "Queue2",
+        "assembly alternatives"
+      ],
+      [
+        "assembly alternatives",
+        "Queue3"
+      ],
+      [
+        "Queue3",
+        "painting alternatives"
+      ],
+      [
+        "painting alternatives",
+        "Exit"
+      ]
+    ],
+    "not_depicted": [
+      "puttying",
+      "sanding",
+      "drying",
+      "packing"
+    ],
+    "source_year_on_Model_txt": "4/22/2021",
+    "source_report_replication_minutes": 14400
+  },
+  "modeling_limits": [
+    "Machine service means and RF stage lead times are different constructs. Stage lead times may include waiting; multiplying them by relative machine factors is a declared normalization assumption, not another empirical measurement.",
+    "Alternative branches are pictured, but allowed product-device compatibility and dispatch rule are not supplied.",
+    "Observed max WIP and queue lengths do not establish maximum physical capacity.",
+    "No8 drying zones or20 pieces/rack established.",
+    "This evidence is partial. Do not convert it directly into a fully verified factory config or merge with an unrelated facility without labeling the reference design."
+  ]
+}

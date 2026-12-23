@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-17",
+  "purpose": "Published reference equipment and coating facts for an explicitly composed diploma scenario; not an inventory or calibrated observation of the Zenodo factory.",
+  "sources": [
+    {
+      "source_id": "pids_fprdi_drying_tunnel_2003",
+      "title": "Gender and Technology",
+      "author": "Amelia C. Ancog",
+      "publisher": "Philippine Institute for Development Studies / Philippine APEC Study Center Network",
+      "series": "Research Paper Series No. 2002-07",
+      "copyright_year": 2003,
+      "isbn": "971-564-056-7",
+      "url": "https://pidswebs.pids.gov.ph/CDN/PUBLICATIONS/pidsrp0207.pdf",
+      "locator": {
+        "printed_page": 50,
+        "pdf_page_one_based": 67,
+        "section": "Forest Products Technology — Technology Development"
+      },
+      "facts": {
+        "equipment": "FPRDI finishing drying tunnel with heat source, centrifugal blower and ducting",
+        "product": "dining chair",
+        "coating": "nitrocellulose lacquer; another reported catalyzed lacquer family has OCR ambiguity",
+        "charge_capacity_chairs_min": 50,
+        "charge_capacity_chairs_max": 55,
+        "reported_mean_tunnel_drying_minutes_per_charge": 25,
+        "operators_reported_for_facility": 1,
+        "standard_tunnel_length_m_min": 6,
+        "standard_tunnel_length_m_max": 12,
+        "batch_or_conveyorized_operation_reported": true,
+        "temperature_c": null,
+        "relative_humidity_percent": null,
+        "chair_dimensions_mm": null,
+        "loading_unloading_minutes": null,
+        "pack_ready_at_tunnel_exit": null,
+        "number_installed_in_zenodo_factory": null
+      },
+      "evidence_kind": "Published technology capability, supported by interviews and adoption case descriptions; not raw observations per cycle.",
+      "rights": {
+        "status": "All rights reserved in PDF copyright page; no open dataset license established",
+        "full_pdf_redistribution_in_project": "not included",
+        "project_use": "Small factual parameter extraction and original summary with attribution and source link; do not present this as a CC-licensed dataset."
+      },
+      "limitations": [
+        "The reported charge is for dining chairs; it does not establish space for wardrobes, sofas or kitchens.",
+        "The 25-minute tunnel interval is not stated to be ready-to-pack or full chemical cure.",
+        "Temperature, loading time and product dimensions are not supplied; do not derive them from arbitrary defaults."
+      ]
+    },
+    {
+      "source_id": "unido_furniture_joinery_1989",
+      "title": "Furniture and Joinery Industries for Developing Countries",
+      "publisher": "United Nations Industrial Development Organization",
+      "place": "Vienna",
+      "year": 1989,
+      "publication_id": "ID/108/Rev.2",
+      "isbn": "92-1-106227-6",
+      "url": "https://downloads.unido.org/ot/48/20/4820340/15001-20000_17525.pdf",
+      "locator": {
+        "printed_page": 213,
+        "pdf_page_one_based": 211,
+        "section": "Drying techniques"
+      },
+      "facts": {
+        "coating_families": [
+          "cellulose_lacquer",
+          "catalyst_lacquer"
+        ],
+        "ambient_temperature_c": 20,
+        "approximate_touch_dry_minutes": 10,
+        "approximate_handling_dry_hours": 1,
+        "approximate_package_dry_hours": 24,
+        "higher_temperature_may_accelerate_drying": true,
+        "application_and_total_film_thickness_affect_drying": true,
+        "drying_space_capacity": null,
+        "relative_humidity_percent": null
+      },
+      "evidence_kind": "Published general furniture-finishing technical guidance, not an individual plant or product-specific TDS.",
+      "rights": {
+        "status": "Educational/research quotation and referencing allowed with credit; original publication also permits quotation/reprint with acknowledgment",
+        "locators": [
+          "PDF page 1: UNIDO Fair Use Policy",
+          "PDF page 4: original acknowledgment/reprint notice"
+        ],
+        "full_pdf_redistribution_in_project": "not included",
+        "not_a_claim": "This is not a CC license for any unrelated source."
+      },
+      "local_review_copy": {
+        "path": "work/drying-sources/unido-furniture.pdf",
+        "sha256": "d8cb8ac625d6c8af3165b1a2422b34bf6ab4bb05535dec5af7711487b93917fd"
+      },
+      "limitations": [
+        "Package-dry is a handling/packing endpoint, not an assertion that every coating has reached final chemical resistance.",
+        "This 1989 guidance applies to the named lacquer families at the stated ambient temperature; not all paints or veneer finishes.",
+        "The source does not specify storage rack/chamber counts or occupancy after leaving an active dryer."
+      ]
+    }
+  ],
+  "reference_scenario_choices": {
+    "label": "Composite literature-based wooden dining-chair reference scenario",
+    "tunnel_units": {
+      "value": 1,
+      "status": "explicit_model_configuration_choice",
+      "not_observed_factory_count": true
+    },
+    "chairs_per_charge": {
+      "value": 50,
+      "status": "lower_end_of_published_50_to_55_range",
+      "source_id": "pids_fprdi_drying_tunnel_2003"
+    },
+    "tunnel_cycle_minutes": {
+      "value": 25,
+      "status": "reported_mean_not_guaranteed_maximum",
+      "source_id": "pids_fprdi_drying_tunnel_2003"
+    },
+    "package_dry_elapsed_hours_after_final_coat": {
+      "value": 24,
+      "temperature_c": 20,
+      "status": "generic_published_guidance_not_factory_validation",
+      "source_id": "unido_furniture_joinery_1989"
+    },
+    "batch_resource_semantics": "A charge occupies the configured tunnel together for one cycle. Do not simulate 25 minutes separately and serially for all 50 chairs.",
+    "packing_gate_semantics": "No packing before both the tunnel process has finished and the final-coat packing-age threshold is reached.",
+    "post_tunnel_hold": "Keep active tunnel occupancy separate from the subsequent packing-age hold; external holding-space capacity remains unknown and must be explicitly labeled if modeled as unbounded.",
+    "worker_semantics": "One facility operator is reported, but staffing of loading/unloading versus the whole cycle is not separately measured.",
+    "other_missing_parameters": [
+      "loading_unloading_minutes",
+      "chair_dimensions_for_capacity_transfer",
+      "tunnel_temperature",
+      "external_holding_space_capacity",
+      "actual shift calendar",
+      "inventory of other production stations"
+    ],
+    "not_permitted_inference": "These sources do not establish that the actual Zenodo or user factory owns one tunnel or has 50 drying places.",
+    "accuracy_verified": false
+  }
+}

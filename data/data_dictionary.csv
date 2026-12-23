@@ -19,12 +19,12 @@ processed/zenodo/defect_counts.csv,difference_units_year,integer,Reported differ
 processed/zenodo/simulation_results.csv,metric,category,Arena output metric,
 processed/zenodo/simulation_results.csv,before_value,float,Reported before value,metric-specific
 processed/zenodo/simulation_results.csv,after_value,float,Reported after value,metric-specific
-processed/figshare/capacityproduction.csv,period,integer,Period identifier,
-processed/figshare/capacityproduction.csv,workers,integer,Worker count,workers
-processed/figshare/capacityproduction.csv,parts,integer,Parts produced,parts
-processed/figshare/capacityproduction.csv,capacity_production,float,Parts per worker per period,parts/worker/period
-processed/figshare/demand.csv,period,integer,Period identifier,
-processed/figshare/demand.csv,demand,integer,Reported demand,not confirmed
+processed/figshare/capacityproduction.csv,period,integer,Monthly period identifier (calendar dates not established),month
+processed/figshare/capacityproduction.csv,workers,integer,Reported aggregate worker count; observed versus plan origin unresolved,workers
+processed/figshare/capacityproduction.csv,parts,integer,Reported monthly production (source column Parts; article product is rustic chair),source units/month
+processed/figshare/capacityproduction.csv,capacity_production,float,Derived monthly production per worker,source units/worker/month
+processed/figshare/demand.csv,period,integer,Monthly period identifier (calendar dates not established),month
+processed/figshare/demand.csv,demand,integer,Reported demand in monthly product planning,source product units/month
 processed/mendeley/current_cycle.csv,operation_id,integer,Operation number,
 processed/mendeley/current_cycle.csv,description,category,Original operation label,
 processed/mendeley/current_cycle.csv,minimum_time,float,Reported minimum operation time,min (context: sheet 3)

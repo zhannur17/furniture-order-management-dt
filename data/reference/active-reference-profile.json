@@ -1,0 +1,167 @@
+{
+  "profile_id": "wooden-chair-reference-v1",
+  "basis_kind": "published_reference_composite",
+  "label_ru": "Wooden-chair research workshop",
+  "status": "reference_profile",
+  "source": "composite_published_reference",
+  "not_actual_factory": true,
+  "confirmed_by_manager": false,
+  "requires_validation": false,
+  "accuracy_verified": false,
+  "evidence_note": "Composite reference: Zenodo 18778397; PIDS/FPRDI p.50; UNIDO ID/108/Rev.2 p.213. These are separate sources, not one factory's inventory.",
+  "stations": {
+    "cutting": {
+      "machines": 4,
+      "workers": 2,
+      "kind": "heterogeneous_machines"
+    },
+    "assembly": {
+      "machines": 2,
+      "workers": 2,
+      "kind": "heterogeneous_machines"
+    },
+    "puttying": {
+      "machines": null,
+      "workers": 2,
+      "kind": "manual_worker_pool"
+    },
+    "sanding": {
+      "machines": null,
+      "workers": 2,
+      "kind": "manual_worker_pool"
+    },
+    "painting": {
+      "machines": 3,
+      "workers": 2,
+      "kind": "heterogeneous_machines"
+    },
+    "packing": {
+      "machines": null,
+      "workers": 1,
+      "kind": "manual_worker_pool"
+    }
+  },
+  "machine_groups": {
+    "cutting": [
+      {
+        "id": "band_saw",
+        "name": "Cutting Machine - Band SAW",
+        "duration_factor": 0.8163941212999378,
+        "source_mean_minutes": 25.94736842105263,
+        "source_cell": "Simulation_Input_Data!A11"
+      },
+      {
+        "id": "table_saw",
+        "name": "Cutting Machine - Table SAW",
+        "duration_factor": 0.9240322914510453,
+        "source_mean_minutes": 29.36842105263158,
+        "source_cell": "Simulation_Input_Data!A12"
+      },
+      {
+        "id": "miter_saw",
+        "name": "Cutting Machine - Milter SAW",
+        "duration_factor": 1.0159387290416062,
+        "source_mean_minutes": 32.28947368421053,
+        "source_cell": "Simulation_Input_Data!A13"
+      },
+      {
+        "id": "planer",
+        "name": "Cutting Machine: Planner",
+        "duration_factor": 1.2436348582074104,
+        "source_mean_minutes": 39.526315789473685,
+        "source_cell": "Simulation_Input_Data!A14"
+      }
+    ],
+    "assembly": [
+      {
+        "id": "nail_gun_1",
+        "name": "Assembly Machine: Nail Gun 1",
+        "duration_factor": 0.9002590673575129,
+        "source_mean_minutes": 18.289473684210527,
+        "source_cell": "Simulation_Input_Data!A16"
+      },
+      {
+        "id": "nail_gun_2",
+        "name": "Assembly Machine: Nail Gun 2",
+        "duration_factor": 1.099740932642487,
+        "source_mean_minutes": 22.342105263157894,
+        "source_cell": "Simulation_Input_Data!A17"
+      }
+    ],
+    "painting": [
+      {
+        "id": "spray_gun_1",
+        "name": "Painting Machine: Spray Gun 1",
+        "duration_factor": 0.9625212947189097,
+        "source_mean_minutes": 44.60526315789474,
+        "source_cell": "Simulation_Input_Data!A18"
+      },
+      {
+        "id": "spray_gun_2",
+        "name": "Painting Machine: Spray Gun 2",
+        "duration_factor": 1.0300965360590573,
+        "source_mean_minutes": 47.73684210526316,
+        "source_cell": "Simulation_Input_Data!A19"
+      },
+      {
+        "id": "spray_gun_3",
+        "name": "Painting Machine: Spray Gun 3",
+        "duration_factor": 1.0073821692220328,
+        "source_mean_minutes": 46.68421052631579,
+        "source_cell": "Simulation_Input_Data!A20"
+      }
+    ]
+  },
+  "drying_racks": 1,
+  "units_per_rack": 50,
+  "drying_capacity": 50,
+  "drying_mode": "batch_tunnel",
+  "drying_cycle_minutes": 25,
+  "drying_workers": 1,
+  "packing_min_hours": 24,
+  "coating_family": "cellulose_lacquer",
+  "post_cure_temperature_c": 20,
+  "holding_capacity": null,
+  "capacity_unit": "50 dining chairs in a shared tunnel load; these are not 50 independent dryers",
+  "shift": "Mon-Fri 09:00-17:00 Asia/Almaty is the selected eight-hour calendar; coating hold continues 24/7",
+  "queue_scope": "Separate reference-workshop queue: only confirmed orders with this profile_id",
+  "materials_basis": "The estimate starts when materials are available; stock and supply lead times were not measured for this profile",
+  "sources": [
+    {
+      "title": "Zenodo: machines, worker positions and measurements",
+      "url": "https://zenodo.org/records/18778397",
+      "license": "CC BY 4.0",
+      "locator": "Simulation_Input_Data A3:A5; Figure_Data row27; embedded Figure4"
+    },
+    {
+      "title": "PIDS/FPRDI: drying tunnel",
+      "url": "https://pidswebs.pids.gov.ph/CDN/PUBLICATIONS/pidsrp0207.pdf",
+      "license": "All rights reserved; only factual parameters and attribution included",
+      "locator": "Printed p.50 / PDF p.67"
+    },
+    {
+      "title": "UNIDO: package-dry hold",
+      "url": "https://downloads.unido.org/ot/48/20/4820340/15001-20000_17525.pdf",
+      "license": "Quotation/reprint with acknowledgment permitted",
+      "locator": "Printed p.213 / PDF p.211"
+    }
+  ],
+  "assumptions_ru": [
+    "One tunnel is the selected research configuration; the number installed at the Zenodo factory is unknown.",
+    "Fifty chairs is the lower end of the published 50-55 range; the 25-minute cycle is a mean, not a guarantee.",
+    "The eight-hour Mon-Fri calendar follows the user's constraint; holidays and leave are not added without a workshop calendar. The source's conflicting eight-/ten-hour shifts remain unresolved.",
+    "Stage worker positions are treated as separate pools; individual employee assignments are not published.",
+    "Different machines remain separate resources. An available machine is selected in profile order; relative speeds normalise source means and do not represent measured dispatching.",
+    "An external holding area at 20°C is required after the tunnel. Its capacity is unmeasured: the estimate is conditional on the reported space requirement, not an assumed number of racks.",
+    "Materials are assumed ready at the start. Actual supply, setups, breakdowns and additional tunnel-loading times were not measured and are not assigned arbitrary durations."
+  ],
+  "limitations_ru": [
+    "Combining sources does not create observations of one factory or new training labels.",
+    "The profile covers wooden chairs with the selected cellulose-lacquer technology; capacity for wardrobes, kitchens and sofas is not established.",
+    "Chair dimensions and tunnel temperature are not published by FPRDI; capacity for a specific design requires verification.",
+    "UNIDO's 24-hour value is a package-dry guide at 20°C for the stated lacquer family, not a universal chemical-curing time for all paints.",
+    "RF was fitted to published measurements from another factory; construction factors and transferred durations remain experimental. Final-date accuracy is not established."
+  ],
+  "missing_data": [],
+  "profile_digest": "482802ed422fc52eb1c4a3d792643220ff4c943ccd5ea8810b1a9580e545ec2f"
+}

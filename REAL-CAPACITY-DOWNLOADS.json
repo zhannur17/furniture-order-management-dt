@@ -1,0 +1,16 @@
+[
+  {
+    "local_file": "ucuenca-TESIS.pdf",
+    "source_url": "https://dspace.ucuenca.edu.ec/server/api/core/bitstreams/3a0b1f49-5379-4e06-a68b-0d3cd4e51a7b/content",
+    "bytes": 2689947,
+    "sha256": "d890373aac9e6bcd3c1525f23b35ad1906b9ba3c8cdf1c1b20b8900dab2e9395",
+    "license": "CC BY-NC-SA 3.0 Ecuador (officialitemmetadata)"
+  },
+  {
+    "local_file": "UPC-Bazán_RK.pdf",
+    "source_url": "https://repositorioacademico.upc.edu.pe/server/api/core/bitstreams/8e8fb253-e760-5750-8246-f78ca3437d34/content",
+    "bytes": 653292,
+    "sha256": "9f6640fcbcada7f7e0c895f0dd036f58a3ba4afc2f9f1eef25f30ba8aaf05d1b",
+    "license": "CC BY-NC-SA 4.0 (officialitemmetadata)"
+  }
+]
