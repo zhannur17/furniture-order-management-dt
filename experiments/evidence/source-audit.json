@@ -1,0 +1,617 @@
+{
+  "status": "passed",
+  "scope": "Processed CSV structure and selected consistency checks only. No customer orders.",
+  "rows": 797,
+  "rows_by_source": {
+    "zenodo": 695,
+    "figshare": 80,
+    "mendeley": 22
+  },
+  "source_dois": {
+    "zenodo": "10.5281/zenodo.18778397",
+    "figshare": "10.6084/m9.figshare.14444609.v1",
+    "mendeley": "10.17632/69wsz4p8n9.1"
+  },
+  "license_per_source": "CC BY 4.0 per data/processed/ATTRIBUTION.md",
+  "checks": {
+    "figshare_periods_1_to_40": true,
+    "locker_cycles_aligned": true,
+    "simulation_inputs_coverage": true,
+    "lead_time_pairs_coverage": true,
+    "file_checks": true
+  },
+  "tables": {
+    "processed/zenodo/simulation_inputs.csv": {
+      "sha256_utf8_lf": "07a00d525829bfd77ead121c1d053fc4149d4cd884dcff14b78cf0fa5f92c1ff",
+      "worksheet": "Simulation_Input_Data",
+      "cells": "A10:AN20",
+      "rows": 418,
+      "columns": 3,
+      "matches_manifest_and_header": true,
+      "blank_cells": 0,
+      "placeholders": {},
+      "invalid_rows": {},
+      "duplicate_rows": [],
+      "key": [
+        "workstation",
+        "sample_id"
+      ],
+      "duplicate_keys": [],
+      "units": {
+        "time_minutes": "min"
+      },
+      "statistics": {
+        "Cedar Arrival": {
+          "time_minutes": {
+            "n": 38,
+            "min": 8.0,
+            "max": 14.0,
+            "mean": 11.026316,
+            "sample_sd": 2.187024
+          }
+        },
+        "Cutting Machine - Band SAW": {
+          "time_minutes": {
+            "n": 38,
+            "min": 23.0,
+            "max": 28.0,
+            "mean": 25.947368,
+            "sample_sd": 1.626593
+          }
+        },
+        "Cutting Machine - Table SAW": {
+          "time_minutes": {
+            "n": 38,
+            "min": 27.0,
+            "max": 32.0,
+            "mean": 29.368421,
+            "sample_sd": 1.807209
+          }
+        },
+        "Cutting Machine - Milter SAW": {
+          "time_minutes": {
+            "n": 38,
+            "min": 30.0,
+            "max": 35.0,
+            "mean": 32.289474,
+            "sample_sd": 1.753882
+          }
+        },
+        "Cutting Machine: Planner": {
+          "time_minutes": {
+            "n": 38,
+            "min": 36.0,
+            "max": 42.0,
+            "mean": 39.526316,
+            "sample_sd": 2.101953
+          }
+        },
+        "Cutting Machine: Planner 2": {
+          "time_minutes": {
+            "n": 38,
+            "min": 20.0,
+            "max": 30.0,
+            "mean": 25.131579,
+            "sample_sd": 3.085897
+          }
+        },
+        "Assembly Machine: Nail Gun 1": {
+          "time_minutes": {
+            "n": 38,
+            "min": 16.0,
+            "max": 21.0,
+            "mean": 18.289474,
+            "sample_sd": 1.722787
+          }
+        },
+        "Assembly Machine: Nail Gun 2": {
+          "time_minutes": {
+            "n": 38,
+            "min": 20.0,
+            "max": 25.0,
+            "mean": 22.342105,
+            "sample_sd": 1.71285
+          }
+        },
+        "Painting Machine: Spray Gun 1": {
+          "time_minutes": {
+            "n": 38,
+            "min": 40.0,
+            "max": 50.0,
+            "mean": 44.605263,
+            "sample_sd": 3.062762
+          }
+        },
+        "Painting Machine: Spray Gun 2": {
+          "time_minutes": {
+            "n": 38,
+            "min": 44.0,
+            "max": 52.0,
+            "mean": 47.736842,
+            "sample_sd": 2.678081
+          }
+        },
+        "Painting Machine: Spray Gun 3": {
+          "time_minutes": {
+            "n": 38,
+            "min": 41.0,
+            "max": 54.0,
+            "mean": 46.684211,
+            "sample_sd": 3.764021
+          }
+        }
+      }
+    },
+    "processed/zenodo/lead_time_pairs.csv": {
+      "sha256_utf8_lf": "615e24c7983cdb4c7448c815874402fceedb10f7b6ccf1f2d5a1a7953d561efb",
+      "worksheet": "Lead_Time_Paired Data",
+      "cells": "A21:AH27; A31:AH37",
+      "rows": 231,
+      "columns": 4,
+      "matches_manifest_and_header": true,
+      "blank_cells": 0,
+      "placeholders": {},
+      "invalid_rows": {},
+      "duplicate_rows": [],
+      "key": [
+        "operation",
+        "sample_id"
+      ],
+      "duplicate_keys": [],
+      "units": {
+        "before_minutes_per_unit": "min/unit",
+        "after_minutes_per_unit": "min/unit"
+      },
+      "statistics": {
+        "cutting": {
+          "before_minutes_per_unit": {
+            "n": 33,
+            "min": 84.13,
+            "max": 85.57,
+            "mean": 84.859394,
+            "sample_sd": 0.462601
+          },
+          "after_minutes_per_unit": {
+            "n": 33,
+            "min": 47.24,
+            "max": 78.35,
+            "mean": 63.970909,
+            "sample_sd": 9.551683
+          }
+        },
+        "assembly": {
+          "before_minutes_per_unit": {
+            "n": 33,
+            "min": 34.2,
+            "max": 35.49,
+            "mean": 34.800909,
+            "sample_sd": 0.40682
+          },
+          "after_minutes_per_unit": {
+            "n": 33,
+            "min": 20.09,
+            "max": 22.07,
+            "mean": 20.884242,
+            "sample_sd": 0.602127
+          }
+        },
+        "puttying": {
+          "before_minutes_per_unit": {
+            "n": 33,
+            "min": 3.3,
+            "max": 4.29,
+            "mean": 3.826364,
+            "sample_sd": 0.364836
+          },
+          "after_minutes_per_unit": {
+            "n": 33,
+            "min": 1.39,
+            "max": 2.16,
+            "mean": 1.886061,
+            "sample_sd": 0.258117
+          }
+        },
+        "sanding": {
+          "before_minutes_per_unit": {
+            "n": 33,
+            "min": 11.25,
+            "max": 12.58,
+            "mean": 11.888485,
+            "sample_sd": 0.421457
+          },
+          "after_minutes_per_unit": {
+            "n": 33,
+            "min": 6.04,
+            "max": 10.05,
+            "mean": 7.916061,
+            "sample_sd": 1.141652
+          }
+        },
+        "painting": {
+          "before_minutes_per_unit": {
+            "n": 33,
+            "min": 25.39,
+            "max": 28.56,
+            "mean": 26.733939,
+            "sample_sd": 0.849264
+          },
+          "after_minutes_per_unit": {
+            "n": 33,
+            "min": 18.43,
+            "max": 21.45,
+            "mean": 19.888182,
+            "sample_sd": 0.915875
+          }
+        },
+        "drying": {
+          "before_minutes_per_unit": {
+            "n": 33,
+            "min": 205.46,
+            "max": 279.22,
+            "mean": 240.26303,
+            "sample_sd": 23.31233
+          },
+          "after_minutes_per_unit": {
+            "n": 33,
+            "min": 175.43,
+            "max": 303.21,
+            "mean": 236.654545,
+            "sample_sd": 33.878748
+          }
+        },
+        "packing": {
+          "before_minutes_per_unit": {
+            "n": 33,
+            "min": 9.4,
+            "max": 10.34,
+            "mean": 9.84,
+            "sample_sd": 0.341422
+          },
+          "after_minutes_per_unit": {
+            "n": 33,
+            "min": 7.28,
+            "max": 8.59,
+            "mean": 7.88303,
+            "sample_sd": 0.451252
+          }
+        }
+      }
+    },
+    "processed/zenodo/setup_tasks.csv": {
+      "sha256_utf8_lf": "425a03ef35fd75de7abec8b37c50318b3c168ae4fb46f810cb4b3da5ff2f66ee",
+      "worksheet": "Setup_Time_Data",
+      "cells": "B3:G32",
+      "rows": 30,
+      "columns": 6,
+      "matches_manifest_and_header": true,
+      "blank_cells": 0,
+      "placeholders": {
+        "method_before": 6,
+        "method_after": 6
+      },
+      "invalid_rows": {},
+      "duplicate_rows": [],
+      "key": [],
+      "duplicate_keys": [],
+      "units": {
+        "minutes_before": "min",
+        "minutes_after": "min"
+      },
+      "statistics": {
+        "minutes_before": {
+          "n": 30,
+          "min": 1.01,
+          "max": 5.26,
+          "mean": 2.137,
+          "sample_sd": 1.12653,
+          "sum": 64.11
+        },
+        "minutes_after": {
+          "n": 30,
+          "min": 0.46,
+          "max": 2.53,
+          "mean": 0.914667,
+          "sample_sd": 0.544488,
+          "sum": 27.44
+        }
+      }
+    },
+    "processed/zenodo/defect_counts.csv": {
+      "sha256_utf8_lf": "aec6367ec58abb4b06aa551df1bb5a75f8350875400a2feca719e8ba3adc1db0",
+      "worksheet": "Defect_Data",
+      "cells": "B3:E4",
+      "rows": 2,
+      "columns": 4,
+      "matches_manifest_and_header": true,
+      "blank_cells": 0,
+      "placeholders": {},
+      "invalid_rows": {},
+      "duplicate_rows": [],
+      "key": [
+        "cause"
+      ],
+      "duplicate_keys": [],
+      "units": {
+        "before_units_year": "units/year",
+        "after_units_year": "units/year",
+        "difference_units_year": "units/year"
+      },
+      "statistics": {
+        "before_units_year": 269,
+        "after_units_year": 139,
+        "difference_units_year": 130
+      }
+    },
+    "processed/zenodo/simulation_results.csv": {
+      "sha256_utf8_lf": "e31d595a98682f9e5bf4eaed2eae54326b197e7cccac5f44bd009c3cf5018a90",
+      "worksheet": "Simulation_Results_Data",
+      "cells": "A18:C31",
+      "rows": 14,
+      "columns": 3,
+      "matches_manifest_and_header": true,
+      "blank_cells": 0,
+      "placeholders": {},
+      "invalid_rows": {},
+      "duplicate_rows": [],
+      "key": [
+        "metric"
+      ],
+      "duplicate_keys": [],
+      "units": {
+        "before_value": "metric-specific",
+        "after_value": "metric-specific"
+      },
+      "statistics": {
+        "TSystem": {
+          "before_value": 109.84,
+          "after_value": 73.733
+        },
+        "Queue 1 Size": {
+          "before_value": 0.0,
+          "after_value": 0.0
+        },
+        "Queue 2 Size": {
+          "before_value": 0.01325,
+          "after_value": 0.0
+        },
+        "Queue 3 Size": {
+          "before_value": 0.03269,
+          "after_value": 0.0236
+        },
+        "Cedar.WIP": {
+          "before_value": 4.5746,
+          "after_value": 1.917
+        },
+        "Cutting Machine: Saw Bench.Utilization": {
+          "before_value": 0.74314,
+          "after_value": 0.59695
+        },
+        "Cutting Machine: Planer.Utilization": {
+          "before_value": 0.56998,
+          "after_value": 0.03256
+        },
+        "Cutting Machine: Mitre Saw.Utilization": {
+          "before_value": 0.42793,
+          "after_value": 0.03256
+        },
+        "Cutting Machine: Band Saw.Utilization": {
+          "before_value": 0.16395,
+          "after_value": 0.0
+        },
+        "Assembly Machine: Nail Gun 1.Utilization": {
+          "before_value": 0.42053,
+          "after_value": 0.2043
+        },
+        "Assembly Machine: Nail Gun 2.Utilization": {
+          "before_value": 0.65107,
+          "after_value": 0.03127
+        },
+        "Painting Machine: Pressure Spray Gun 1.Utilization": {
+          "before_value": 0.54216,
+          "after_value": 0.42397
+        },
+        "Painting Machine: Pressure Spray Gun 2.Utilization": {
+          "before_value": 0.98472,
+          "after_value": 0.20489
+        },
+        "Painting Machine: Pressure Spray Gun 3.Utilization": {
+          "before_value": 0.31503,
+          "after_value": 0.03206
+        }
+      }
+    },
+    "processed/figshare/capacityproduction.csv": {
+      "sha256_utf8_lf": "6eeb3924e2dea96886bad4487982f37b333daf2bd58275723cf1a4ddb7d6b4ea",
+      "worksheet": "Data",
+      "cells": "A3:D42",
+      "rows": 40,
+      "columns": 4,
+      "matches_manifest_and_header": true,
+      "blank_cells": 0,
+      "placeholders": {},
+      "invalid_rows": {},
+      "duplicate_rows": [],
+      "key": [
+        "period"
+      ],
+      "duplicate_keys": [],
+      "units": {
+        "period": "month identifier",
+        "workers": "aggregate workers",
+        "parts": "source units/month",
+        "capacity_production": "source units/worker/month"
+      },
+      "statistics": {
+        "workers": {
+          "n": 40,
+          "min": 28,
+          "max": 35,
+          "mean": 31.625,
+          "sample_sd": 2.382495
+        },
+        "parts": {
+          "n": 40,
+          "min": 204,
+          "max": 551,
+          "mean": 379.725,
+          "sample_sd": 70.516406
+        },
+        "capacity_production": {
+          "n": 40,
+          "min": 7.285714285714286,
+          "max": 16.272727272727273,
+          "mean": 12.006624,
+          "sample_sd": 2.033436
+        }
+      }
+    },
+    "processed/figshare/demand.csv": {
+      "sha256_utf8_lf": "be2babf354e5ec5e8d0e9c6c6b3e44e081284a520c462c8aba4327e67108e640",
+      "worksheet": "Data",
+      "cells": "A3:B42",
+      "rows": 40,
+      "columns": 2,
+      "matches_manifest_and_header": true,
+      "blank_cells": 0,
+      "placeholders": {},
+      "invalid_rows": {},
+      "duplicate_rows": [],
+      "key": [
+        "period"
+      ],
+      "duplicate_keys": [],
+      "units": {
+        "period": "month identifier",
+        "demand": "source product units/month"
+      },
+      "statistics": {
+        "demand": {
+          "n": 40,
+          "min": 290,
+          "max": 441,
+          "mean": 353.0,
+          "sample_sd": 29.365076
+        }
+      }
+    },
+    "processed/mendeley/current_cycle.csv": {
+      "sha256_utf8_lf": "22120021d5f7dbe99dbbb9db4cb05393c43a06ebe9c1377827ca6cc36129fa83",
+      "worksheet": "1",
+      "cells": "B5:E12",
+      "rows": 8,
+      "columns": 4,
+      "matches_manifest_and_header": true,
+      "blank_cells": 0,
+      "placeholders": {},
+      "invalid_rows": {},
+      "duplicate_rows": [],
+      "key": [
+        "operation_id"
+      ],
+      "duplicate_keys": [],
+      "units": {
+        "minimum_time": "min (context: sheet 3)",
+        "takt": "unit not explicit"
+      },
+      "statistics": {
+        "minimum_time": {
+          "n": 8,
+          "min": 7.87,
+          "max": 145.67,
+          "mean": 65.21875,
+          "sample_sd": 43.633927,
+          "sum": 521.75
+        },
+        "takt": {
+          "n": 8,
+          "min": 512.0,
+          "max": 512.0,
+          "mean": 512.0,
+          "sample_sd": 0.0
+        }
+      }
+    },
+    "processed/mendeley/proposed_cycle.csv": {
+      "sha256_utf8_lf": "fb523b9e4f22a9de87d341325321e5bef69f804b4348203eb2a422bc656c4e75",
+      "worksheet": "2",
+      "cells": "C4:F11",
+      "rows": 8,
+      "columns": 4,
+      "matches_manifest_and_header": true,
+      "blank_cells": 0,
+      "placeholders": {},
+      "invalid_rows": {},
+      "duplicate_rows": [],
+      "key": [
+        "operation_id"
+      ],
+      "duplicate_keys": [],
+      "units": {
+        "minimum_time": "min (context: sheet 3)",
+        "takt": "unit not explicit"
+      },
+      "statistics": {
+        "minimum_time": {
+          "n": 8,
+          "min": 7.46,
+          "max": 126.17,
+          "mean": 47.03875,
+          "sample_sd": 38.929401,
+          "sum": 376.31
+        },
+        "takt": {
+          "n": 8,
+          "min": 512.0,
+          "max": 512.0,
+          "mean": 512.0,
+          "sample_sd": 0.0
+        }
+      }
+    },
+    "processed/mendeley/oee_summary.csv": {
+      "sha256_utf8_lf": "2016aa1d358c9fc505dcff4b5fbffefb1836852015d8d917b9c7b055d4218c9f",
+      "worksheet": "5",
+      "cells": "I5:K10",
+      "rows": 6,
+      "columns": 3,
+      "matches_manifest_and_header": true,
+      "blank_cells": 0,
+      "placeholders": {},
+      "invalid_rows": {},
+      "duplicate_rows": [],
+      "key": [
+        "metric"
+      ],
+      "duplicate_keys": [],
+      "units": {
+        "value": "metric-specific"
+      },
+      "statistics": {
+        "Total time": {
+          "value": 144.0,
+          "unit": "hours"
+        },
+        "Available time": {
+          "value": 136.44,
+          "unit": "hours"
+        },
+        "Availability": {
+          "value": 94.8,
+          "unit": "%"
+        },
+        "Efficiency": {
+          "value": 80.0,
+          "unit": "%"
+        },
+        "Quality": {
+          "value": 100.0,
+          "unit": "%"
+        },
+        "OEE": {
+          "value": 76.0,
+          "unit": "%"
+        }
+      }
+    }
+  }
+}
