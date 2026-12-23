@@ -1,0 +1,16 @@
+{
+  "name": "three",
+  "version": "0.180.0",
+  "license": "MIT",
+  "source": "https://registry.npmjs.org/three/-/three-0.180.0.tgz",
+  "npm_integrity_verified": "sha512-o+qycAMZrh+TsE01GqWUxUIKR1AL0S8pq7zDkYOQw8GqfX8b8VoCKYUoHbhiX5j+7hr8XsuHDVU6+gkQJQKg9w==",
+  "modifications": [
+    "Renamed minified module files and adjusted local ES-module import paths; OrbitControls bare import resolved to local module."
+  ],
+  "files": {
+    "three.module.js": "d8dc2d4e3a727f293241453b01fc924c400d2eb053ed302aae994b747d6ea144",
+    "three.core.js": "4183cee05f0aa093682fdf551363a16bb20bd92b68e14f7576905f45c461ba82",
+    "OrbitControls.js": "8857d3a90d674b92e5557187f44a568f9c102824720fb04e8a118e28ae53668a",
+    "LICENSE": "df2a91696186fe58c92518a25d48bc59c8ee2edc7cac9ca6d19a5a0d599a2a05"
+  }
+}
