@@ -1,61 +1,34 @@
-# Furniture order API
+# Sylva Twin backend
 
-The DIP-19 backend stores showroom orders and their delivery estimates in PostgreSQL. A manager can estimate an order, choose a commitment date, and follow the order through production.
+FastAPI stores structured orders, stage events and forecasts. PostgreSQL runs in Compose and the Windows preview uses SQLite. Random Forest estimates operation durations. The [200-trial SimPy forecast](../docs/17-catalog-planning.md) returns one P80 recommendation for the entire order.
 
-The initial estimator uses synthetic station times. This version has no dependency on the later digital twin or trained models. The schema reserves an optional JSONB document for future production records. On startup, existing rows without a document retain SQL NULL.
+## Required source layout
 
-To start the showroom interface with the API, use the [full-stack instructions](../README.md#run-the-showroom-locally) from the repository root.
+Keep the repository together: `app/ml_duration.py` loads `../ml/models/` relative to the backend, and `app/reference_profile.py` loads `../data/reference/`. A backend-only ZIP without those directories cannot produce the current forecast. The Docker build context is the repository root and the Dockerfile is `backend/Dockerfile`.
 
-## Run with Docker Compose
+## PostgreSQL and Docker
 
-Run this command from the directory containing `compose.yaml` (the repository's `backend/` directory or the extracted backend ZIP).
+From this directory, with Docker Compose 2.20 or newer:
 
 ```sh
 docker compose up --build -d --wait
 ```
 
-Open [Swagger UI](http://127.0.0.1:8000/docs) to try the endpoints. [OpenAPI JSON](http://127.0.0.1:8000/openapi.json) describes their request and response models. [Health](http://127.0.0.1:8000/health) checks the connection to PostgreSQL. To use a different local port, set `API_PORT` before running Compose.
+From the repository root the same command also starts the frontend on port 8080. The backend is exposed at [127.0.0.1:8000](http://127.0.0.1:8000/docs). PostgreSQL stays on the internal network; named volumes retain orders and the active factory configuration separately. The sample database credentials are for the local development stack.
 
-The development stack exposes the API on the loopback interface and keeps PostgreSQL on its internal network. Order data lives in a named volume. Stop the stack with `docker compose down` and use the same project name and directory when starting it again to reuse that volume.
+The image includes the fitted models, their attribution and the capacity evidence. It runs as UID 10001; `SYLVA_FACTORY_RESOURCES_FILE=/srv/state/factory-resources.json` points to its writable persisted state directory. A fresh state has unknown factory counts. Explicitly activate the research profile in Swagger or run:
 
-## Try one order in Swagger
+```sh
+curl -X POST http://127.0.0.1:8000/factory/profiles/wooden-chair-reference-v1/activate
+```
 
-1. Open `POST /orders/estimate`, select **Try it out**, and use the example wardrobe. Set `requested_date` to a future date. Set `compare` to `true` to include the two baseline dates. Execute the request and copy the returned `order_id`.
-2. Open `POST /orders` and send the following confirmation. Replace the ID with the one you just copied and choose the date you can promise.
+This selects a composite research workshop. Its queue contains confirmed orders from that profile. All ten types use the shared workstations. Only compatible solid-wood chairs use the tunnel. Other coated products require free ambient space through packing.
 
-   ```json
-   {
-     "order_id": "ORD-2027-0001",
-     "committed_date": "2099-01-15"
-   }
-   ```
+The [Docker verification](../docs/15-docker-verification.md) covers a clean build, three healthy services and preservation of the order and profile after container recreation.
 
-3. Open `GET /orders/{order_id}` with the same ID to read the saved estimate and commitment. `GET /orders?status=confirmed` lists confirmed orders.
-4. Send `{"status": "in_production"}` to `PATCH /orders/{order_id}/status` to start production. Send `{"status": "completed"}` when the work finishes.
+## Python setup
 
-## Endpoints
-
-| Method | Path | Behavior |
-| --- | --- | --- |
-| GET | `/catalog/products` | List supported furniture types, dimensions, materials, finishes and options. |
-| POST | `/orders/estimate` | Validate the order, compute a delivery range and store it with status `estimated`. |
-| POST | `/orders` | Confirm an estimate with `order_id` and `committed_date`, or save a draft with the order fields and `"status": "draft"`. |
-| GET | `/orders` | List summaries. Supports `status`, `sort`, `offset` and `limit`. |
-| GET | `/orders/{order_id}` | Retrieve the customer, items, stored estimate and order dates. |
-| PUT | `/orders/{order_id}` | Replace the editable order fields and generate a fresh estimate. A previously confirmed order needs a new confirmation. |
-| PATCH | `/orders/{order_id}/status` | Move a confirmed order into production, then to completion. |
-| GET | `/factory/status` | Show workload across the six stations using confirmed and in-production orders. |
-| GET | `/health` | Check that the API can query its database. |
-
-New requested and committed dates must be later than the current UTC date. A material shortage returns HTTP 409 with the shortage details. Set `allow_backorder` on an estimate to include the simulated delivery wait. Editing an in-production or completed order also returns 409. Invalid order fields return 422 with field-level messages.
-
-The prototype uses 200 simulation runs with seed 42. The three dates are the 5th, 50th and 95th percentiles of simulated completion dates. The probability is the share of runs finishing by the requested date. Each of the six stations has an eight-hour working day. The workload and material reservations come from open production commitments. Completing an order releases its reservations in the demo stock pool.
-
-The comparison uses synthetic inputs from the showroom prototype. B1 uses a sample of lead times plus a two-day buffer. B2 assumes 70% planned utilization over ten working days. These figures support demonstrations. The independent factory emulator and research experiments are separate project components. The browser mockup in the main repository uses its own in-memory data.
-
-## Run with Python and PostgreSQL
-
-Use Python 3.12 and a PostgreSQL database owned by the application user. Replace the sample connection URL with your database details. The application creates its tables on first start.
+With Python 3.12 and an application-owned PostgreSQL database, from this directory:
 
 ```sh
 python3.12 -m venv .venv
@@ -65,12 +38,26 @@ export DATABASE_URL='postgresql+psycopg://furniture:furniture@127.0.0.1:5432/fur
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-## Run the integration tests
+The schema is created at startup. Real credentials belong in the environment, never in committed files. The [root guide](../README.md#run-the-showroom-locally) describes the Windows SQLite preview on port 8010.
 
-The tests exercise a running server over HTTP and write sample orders. The commands below use a separate Compose project, database volume and port. Run them here with Python 3.12 available on the host.
+## Workflow and endpoints
+
+1. Select a documented factory configuration or the named research profile.
+2. `POST /orders/estimate` validates product-specific parameters and stores the result. A missing inventory or inactive profile produces a capacity explanation. The advisor launcher selects the research profile in an empty installation.
+3. `POST /orders` confirms an estimated order using `order_id` and `committed_date`; feasibility is rechecked. Confirmation in the research profile is explicitly conditional.
+4. Start production with `PATCH /orders/{order_id}/status`; report ordered stage starts/completions through `POST /orders/{order_id}/production`. A direct status change cannot bypass the stage/drying guards.
+5. `GET /orders/{order_id}` reads the estimate and stage snapshot. `GET /orders` returns paginated summaries. `PUT /orders/{order_id}` re-estimates an editable order. In-production or completed orders are locked.
+
+`GET /catalog/products` describes the catalog, `/factory/resources` reads inventory/profile data, `/factory/profiles` lists available published profiles, `/factory/status` reads the scoped queue, and `/health` checks the database. Timestamps include zones; the scenario's working calendar is 09:00–17:00 Asia/Almaty on weekdays. Passive package-dry holds continue outside shifts.
+
+`estimate.p80` and `deadline_plan.recommended_commitment` identify the manager date. `earliest`, `most_likely` and `latest` are P05, P50 and P95. `simulation.completion_counts` records the number of trials by day. `probability_on_requested_date` includes completions on the requested day. The selected timeline ends at the 160th packing time. Previously saved one-run estimates retain their history and require recalculation before confirmation.
+
+## Tests
 
 ```sh
-API_PORT=18019 docker compose -p dip19-test up --build -d --wait
-TEST_API_URL=http://127.0.0.1:18019 python3.12 -m unittest discover -s tests -v
-docker compose -p dip19-test down
+python -m unittest discover -s tests -v
 ```
+
+Run `python tests/run_http.py` from this directory to start a separate loopback API, create a disposable SQLite database and apply a test inventory. For PostgreSQL use `python tests/run_http.py --postgres` with an empty test database in `TEST_DATABASE_URL` using the `postgresql+psycopg://` scheme. The HTTP tests write synthetic orders, exercise concurrent confirmations and switch the temporary research profile. The harness shuts down the test server when finished. Use `--benchmark` separately for latency.
+
+The [research runner](../experiments/README.md) compares three forecasts against shared emulator outcomes. The opt-in showroom demo comparison still uses the historical illustration from the initial prototype.

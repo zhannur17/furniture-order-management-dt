@@ -1,0 +1,15 @@
+{
+  "scope": "Local loopback HTTP, temporary SQLite, empty confirmed queue, includes JSON and persistence",
+  "command": "python backend/tests/run_http.py --benchmark",
+  "requests": 200,
+  "units_per_order": "1 to 6",
+  "simulations_per_request": 200,
+  "first_seconds": 0.9831989000012982,
+  "mean_seconds": 0.06876272349985811,
+  "p95_seconds": 0.09492039999895496,
+  "max_seconds": 0.9831989000012982,
+  "http_total_seconds": 13.752544699971622,
+  "reported_estimator_total_seconds": 10.45666,
+  "share_within_ten_seconds": 1.0,
+  "separate_1000_painted_chairs_seconds": 6.830949100003636
+}
