@@ -1,0 +1,50 @@
+{
+  "checked_on": "2026-12-23",
+  "primary_dataset": {
+    "name": "Sylva furniture photo references",
+    "provider": "Wikimedia Commons",
+    "manifest": "frontend/catalog-photos.json",
+    "catalog_type_count": 10,
+    "source_records": 10,
+    "license_scope": "Per-photo license, source page and credit recorded for each entry",
+    "method": "Author descriptions and file metadata reviewed for one example per category",
+    "media_downloaded": false,
+    "used_to_train_deadline_model": false
+  },
+  "alternate_dataset": {
+    "checked_on": "2026-12-17",
+    "name": "Amazon Berkeley Objects (ABO)",
+    "official_page": "https://amazon-berkeley-objects.s3.amazonaws.com/index.html",
+    "registry": "https://registry.opendata.aws/amazon-berkeley-objects/",
+    "license_file": "https://amazon-berkeley-objects.s3.amazonaws.com/LICENSE-CC-BY-4.0.txt",
+    "license": "CC-BY-4.0",
+    "license_scope": "Data, catalog images and 3D models; registry states all assets changed from CC BY-NC to CC BY in 2023",
+    "credit_data": "Amazon.com",
+    "credit_dataset": "Use author credits in official ABO Attribution section and cite Collins et al., CVPR 2022",
+    "catalog_images_entire_dataset": 398212,
+    "furniture_image_count": null,
+    "wardrobe_and_full_kitchen_coverage_verified": false,
+    "known_furniture_example": {
+      "item_id": "B075X4QMX3",
+      "product_type": "SOFA",
+      "main_image_id": "814aS-KaUBL",
+      "source": "Official ABO page product metadata example",
+      "downloaded": false
+    },
+    "media_downloaded": false,
+    "uploaded_to_github": false,
+    "used_to_train_deadline_model": false
+  },
+  "reserve_dataset": {
+    "name": "Open Images V7",
+    "official_page": "https://storage.googleapis.com/openimages/web/index.html",
+    "license_statement": "https://storage.googleapis.com/openimages/web/factsfigures_v7.html",
+    "metadata_documentation": "https://storage.googleapis.com/openimages/web/download_v7.html",
+    "annotation_license": "CC-BY-4.0",
+    "image_license_listed_by_publisher": "CC-BY-2.0",
+    "individual_image_license_verification_required": true,
+    "ready_for_bulk_redistribution_without_image_review": false
+  },
+  "visual_role": "Furniture catalog illustrations or a separately evaluated visual classifier, not factual factory timings or live machine telemetry",
+  "not_implemented": ["Bundled photo files", "Image classifier", "Machine 3D reconstruction from photos"]
+}
