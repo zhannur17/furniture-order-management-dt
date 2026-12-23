@@ -1,0 +1,234 @@
+{
+  "source": "independent_emulator",
+  "synthetic": true,
+  "split": "replications 1-15 for calibration and 16-30 for evaluation in all six scenarios",
+  "orders_per_stream": 200,
+  "eligible_for_customer_promises": false,
+  "input_sha256": "414a6d807dac25eb92de0a6aa5b0bebfdabc57059d0ea1e29738474c86042120",
+  "training": false,
+  "deployment_changed": false,
+  "purpose": "Exploratory check of calendar-day cutoffs only. No coverage guarantee.",
+  "calibration_rows": 18000,
+  "evaluation_rows": 18000,
+  "rank": 14400,
+  "buffer_calendar_days": 3,
+  "holdout_only": {
+    "overall": {
+      "mean": {
+        "n": 18000,
+        "on_time_share": 0.5091666666666667,
+        "mae_calendar_days": 2.2094444444444443,
+        "signed_lateness_days": 1.2702222222222221
+      },
+      "p80": {
+        "n": 18000,
+        "on_time_share": 0.5118333333333334,
+        "mae_calendar_days": 2.207777777777778,
+        "signed_lateness_days": 1.292,
+        "coverage_minus_nominal": -0.2881666666666667,
+        "pinball_loss_80": 1.491488888888889
+      },
+      "p90": {
+        "n": 18000,
+        "on_time_share": 0.5329444444444444,
+        "mae_calendar_days": 2.161277777777778,
+        "signed_lateness_days": 1.109611111111111,
+        "coverage_minus_nominal": -0.3670555555555556
+      },
+      "p80_plus_buffer": {
+        "n": 18000,
+        "on_time_share": 0.8115555555555556,
+        "mae_calendar_days": 3.029,
+        "signed_lateness_days": -1.708,
+        "coverage_minus_nominal": 0.011555555555555541,
+        "pinball_loss_80": 1.0021000000000002
+      }
+    },
+    "high_high": {
+      "mean": {
+        "n": 3000,
+        "on_time_share": 0.409,
+        "mae_calendar_days": 3.6526666666666667,
+        "signed_lateness_days": 2.474
+      },
+      "p80": {
+        "n": 3000,
+        "on_time_share": 0.414,
+        "mae_calendar_days": 3.65,
+        "signed_lateness_days": 2.464,
+        "coverage_minus_nominal": -0.38600000000000007,
+        "pinball_loss_80": 2.5642
+      },
+      "p90": {
+        "n": 3000,
+        "on_time_share": 0.43833333333333335,
+        "mae_calendar_days": 3.5403333333333333,
+        "signed_lateness_days": 2.187666666666667,
+        "coverage_minus_nominal": -0.46166666666666667
+      },
+      "p80_plus_buffer": {
+        "n": 3000,
+        "on_time_share": 0.6636666666666666,
+        "mae_calendar_days": 3.698,
+        "signed_lateness_days": -0.536,
+        "coverage_minus_nominal": -0.13633333333333342,
+        "pinball_loss_80": 1.6882000000000001
+      }
+    },
+    "high_normal": {
+      "mean": {
+        "n": 3000,
+        "on_time_share": 0.443,
+        "mae_calendar_days": 3.0516666666666667,
+        "signed_lateness_days": 1.8483333333333334
+      },
+      "p80": {
+        "n": 3000,
+        "on_time_share": 0.45166666666666666,
+        "mae_calendar_days": 3.0493333333333332,
+        "signed_lateness_days": 1.8513333333333333,
+        "coverage_minus_nominal": -0.3483333333333334,
+        "pinball_loss_80": 2.0800666666666667
+      },
+      "p90": {
+        "n": 3000,
+        "on_time_share": 0.48133333333333334,
+        "mae_calendar_days": 2.9553333333333334,
+        "signed_lateness_days": 1.5873333333333333,
+        "coverage_minus_nominal": -0.4186666666666667
+      },
+      "p80_plus_buffer": {
+        "n": 3000,
+        "on_time_share": 0.7173333333333334,
+        "mae_calendar_days": 3.3906666666666667,
+        "signed_lateness_days": -1.1486666666666667,
+        "coverage_minus_nominal": -0.08266666666666667,
+        "pinball_loss_80": 1.3507333333333333
+      }
+    },
+    "low_high": {
+      "mean": {
+        "n": 3000,
+        "on_time_share": 0.5673333333333334,
+        "mae_calendar_days": 1.4793333333333334,
+        "signed_lateness_days": 0.7766666666666666
+      },
+      "p80": {
+        "n": 3000,
+        "on_time_share": 0.5666666666666667,
+        "mae_calendar_days": 1.4673333333333334,
+        "signed_lateness_days": 0.8066666666666666,
+        "coverage_minus_nominal": -0.2333333333333334,
+        "pinball_loss_80": 0.9756666666666668
+      },
+      "p90": {
+        "n": 3000,
+        "on_time_share": 0.582,
+        "mae_calendar_days": 1.459,
+        "signed_lateness_days": 0.7083333333333334,
+        "coverage_minus_nominal": -0.31800000000000006
+      },
+      "p80_plus_buffer": {
+        "n": 3000,
+        "on_time_share": 0.8886666666666667,
+        "mae_calendar_days": 2.731333333333333,
+        "signed_lateness_days": -2.1933333333333334,
+        "coverage_minus_nominal": 0.08866666666666667,
+        "pinball_loss_80": 0.7076666666666667
+      }
+    },
+    "low_normal": {
+      "mean": {
+        "n": 3000,
+        "on_time_share": 0.5886666666666667,
+        "mae_calendar_days": 1.3286666666666667,
+        "signed_lateness_days": 0.6113333333333333
+      },
+      "p80": {
+        "n": 3000,
+        "on_time_share": 0.5903333333333334,
+        "mae_calendar_days": 1.3233333333333333,
+        "signed_lateness_days": 0.6446666666666667,
+        "coverage_minus_nominal": -0.20966666666666667,
+        "pinball_loss_80": 0.8550666666666668
+      },
+      "p90": {
+        "n": 3000,
+        "on_time_share": 0.6023333333333334,
+        "mae_calendar_days": 1.329,
+        "signed_lateness_days": 0.541,
+        "coverage_minus_nominal": -0.29766666666666663
+      },
+      "p80_plus_buffer": {
+        "n": 3000,
+        "on_time_share": 0.916,
+        "mae_calendar_days": 2.7493333333333334,
+        "signed_lateness_days": -2.3553333333333333,
+        "coverage_minus_nominal": 0.11599999999999999,
+        "pinball_loss_80": 0.6680666666666668
+      }
+    },
+    "medium_high": {
+      "mean": {
+        "n": 3000,
+        "on_time_share": 0.499,
+        "mae_calendar_days": 2.042666666666667,
+        "signed_lateness_days": 1.1106666666666667
+      },
+      "p80": {
+        "n": 3000,
+        "on_time_share": 0.49933333333333335,
+        "mae_calendar_days": 2.057,
+        "signed_lateness_days": 1.1503333333333334,
+        "coverage_minus_nominal": -0.3006666666666667,
+        "pinball_loss_80": 1.3736000000000002
+      },
+      "p90": {
+        "n": 3000,
+        "on_time_share": 0.5226666666666666,
+        "mae_calendar_days": 2.005333333333333,
+        "signed_lateness_days": 0.968,
+        "coverage_minus_nominal": -0.3773333333333334
+      },
+      "p80_plus_buffer": {
+        "n": 3000,
+        "on_time_share": 0.8183333333333334,
+        "mae_calendar_days": 2.8196666666666665,
+        "signed_lateness_days": -1.8496666666666666,
+        "coverage_minus_nominal": 0.018333333333333313,
+        "pinball_loss_80": 0.8549333333333334
+      }
+    },
+    "medium_normal": {
+      "mean": {
+        "n": 3000,
+        "on_time_share": 0.548,
+        "mae_calendar_days": 1.7016666666666667,
+        "signed_lateness_days": 0.8003333333333333
+      },
+      "p80": {
+        "n": 3000,
+        "on_time_share": 0.549,
+        "mae_calendar_days": 1.6996666666666667,
+        "signed_lateness_days": 0.835,
+        "coverage_minus_nominal": -0.251,
+        "pinball_loss_80": 1.1003333333333334
+      },
+      "p90": {
+        "n": 3000,
+        "on_time_share": 0.571,
+        "mae_calendar_days": 1.6786666666666668,
+        "signed_lateness_days": 0.6653333333333333,
+        "coverage_minus_nominal": -0.32900000000000007
+      },
+      "p80_plus_buffer": {
+        "n": 3000,
+        "on_time_share": 0.8653333333333333,
+        "mae_calendar_days": 2.785,
+        "signed_lateness_days": -2.165,
+        "coverage_minus_nominal": 0.06533333333333324,
+        "pinball_loss_80": 0.743
+      }
+    }
+  }
+}
