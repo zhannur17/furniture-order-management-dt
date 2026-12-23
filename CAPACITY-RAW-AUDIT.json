@@ -1,0 +1,699 @@
+{
+  "schema_version": 1,
+  "audited_at_utc": "2026-12-17T12:40:14.807648+00:00",
+  "purpose_ru": "Audit of the source of the proposed four machines per stage and eight drying zones. Counts were not inferred merely from workstation names or codes.",
+  "inspection_method": "ZIP/XML read only for XLSX/XLSM; cached cell values; no macro execution, no Excel automation. Arena text files read as output reports, not executed. Raw source workbooks absent from original project archives; Zenodo files reobtained from official public record.",
+  "source_separation": "Zenodo cedar furniture, Figshare furniture planning, Mendeley locker production and Production Timing are independent factory cases. Their capacities/calendars cannot be combined into a single measured factory.",
+  "claim_verdicts": [
+    {
+      "claim": "4 interchangeable parallel machines at every operation",
+      "verdict": "unsupported",
+      "reason": "Zenodo explicitly enumerates 4 cutting machines, 2 assembly machines and 3 painting machines; not 4 for every operation. Cutting labels denote distinct machine types; mapping them to interchangeable parallel cutters is not established."
+    },
+    {
+      "claim": "8 drying zones",
+      "verdict": "not_found_in_inspected_evidence",
+      "reason": "No source cell or inspected Arena resource supports 8 drying zones. Figure_Data W27=0 refers to operators only; W23=240 is drying time in min/unit, not rack capacity."
+    },
+    {
+      "claim": "drying racks hold 20 pieces each",
+      "verdict": "not_found_in_inspected_evidence",
+      "reason": "No documented drying zone count, rack capacity, occupancy unit or batch limit found in inspected original Zenodo workbook/text reports or processed current datasets."
+    },
+    {
+      "claim": "source uses an 8-hour working shift",
+      "verdict": "false_for_zenodo_workbook_case",
+      "reason": "Figure_Data C10 and C41 explicitly state 10 hours/shift with 50 min/day breaks. User requested maximum 8h can be a configured scenario, but must not be presented as this source measurement."
+    }
+  ],
+  "zenodo_18778397": {
+    "url": "https://doi.org/10.5281/zenodo.18778397",
+    "attribution": "Cabrejo Velazco, A. A. (2026). Data - Hypothesis Test/ Simulation/ VSM.",
+    "license": "CC BY 4.0",
+    "files": [
+      {
+        "original_filename": "Raw_Data_for_Replication.xlsx",
+        "local_path": "work/capacity-audit-raw/zenodo-workbook.xlsx",
+        "url": "https://zenodo.org/records/18778397/files/Raw_Data_for_Replication.xlsx?download=1",
+        "bytes": 162726,
+        "sha256": "f6f789971a4ce21de0283e31192f4d6465664dbce72ec6707cc74f3ed5fde1a4"
+      },
+      {
+        "original_filename": "Hyphotesis Test.xlsm",
+        "local_path": "work/capacity-audit-raw/zenodo-test.xlsm",
+        "url": "https://zenodo.org/records/18778397/files/Hyphotesis%20Test.xlsm?download=1",
+        "bytes": 108577,
+        "sha256": "66b0b9db26c194f468dd8e205afd4b7f05b207f676c669e20b2234489f5dee17"
+      }
+    ],
+    "parsed_cells_path": "work/capacity-audit-raw/zenodo-workbook-cells.json",
+    "explicit_model_inventory": [
+      {
+        "stage": "cutting",
+        "count": 4,
+        "evidence": {
+          "sheet": "Simulation_Input_Data",
+          "cell": "A3",
+          "value": "Cutting machine i (i=1,2,3,4)(manual entity)"
+        },
+        "limit": "Count of indexed distinct source model machines; not proven 4 equivalent parallel units in an aggregated cutting process."
+      },
+      {
+        "stage": "assembly",
+        "count": 2,
+        "evidence": {
+          "sheet": "Simulation_Input_Data",
+          "cell": "A4",
+          "value": "Assembly machine j (j=1,2)(manual entity)"
+        },
+        "limit": "Count of indexed source model machines; operator, routing and interchangeable-equipment mapping still required."
+      },
+      {
+        "stage": "painting",
+        "count": 3,
+        "evidence": {
+          "sheet": "Simulation_Input_Data",
+          "cell": "A5",
+          "value": "Painting machine p (p=1,2,3)(manual entity)"
+        },
+        "limit": "Count of indexed source model machines; not paint booth or drying rack capacity."
+      }
+    ],
+    "source_activity_description": {
+      "sheet": "Simulation_Input_Data",
+      "cell": "C2",
+      "value": "Arrival at the system\nLeave system due to defect\nWait in queue 1\nOccupy Cutting Machine i (i=1,2,3,4)Wait in queue 2\nOccupy Assembly Machine j (j=1,2)Wait in queue 3\nOccupy Painting Machine p (p=1,2,3)Leave system due to bad production\nExit the system"
+    },
+    "workstation_observation_labels": [
+      {
+        "sheet": "Simulation_Input_Data",
+        "cell": "A10",
+        "value": "Cedar Arrival "
+      },
+      {
+        "sheet": "Simulation_Input_Data",
+        "cell": "A11",
+        "value": "Cutting Machine - Band SAW"
+      },
+      {
+        "sheet": "Simulation_Input_Data",
+        "cell": "A12",
+        "value": "Cutting Machine - Table SAW"
+      },
+      {
+        "sheet": "Simulation_Input_Data",
+        "cell": "A13",
+        "value": "Cutting Machine - Milter SAW "
+      },
+      {
+        "sheet": "Simulation_Input_Data",
+        "cell": "A14",
+        "value": "Cutting Machine: Planner"
+      },
+      {
+        "sheet": "Simulation_Input_Data",
+        "cell": "A15",
+        "value": "Cutting Machine: Planner 2"
+      },
+      {
+        "sheet": "Simulation_Input_Data",
+        "cell": "A16",
+        "value": "Assembly Machine: Nail Gun 1"
+      },
+      {
+        "sheet": "Simulation_Input_Data",
+        "cell": "A17",
+        "value": "Assembly Machine: Nail Gun 2"
+      },
+      {
+        "sheet": "Simulation_Input_Data",
+        "cell": "A18",
+        "value": "Painting Machine: Spray Gun 1"
+      },
+      {
+        "sheet": "Simulation_Input_Data",
+        "cell": "A19",
+        "value": "Painting Machine: Spray Gun 2"
+      },
+      {
+        "sheet": "Simulation_Input_Data",
+        "cell": "A20",
+        "value": "Painting Machine: Spray Gun 3"
+      }
+    ],
+    "sample_count_warning": {
+      "cell": "Simulation_Input_Data!B9",
+      "value": "Sample Size",
+      "B10_to_B20": 38,
+      "meaning": "38 time observations per row, never 38 machines."
+    },
+    "calendar": [
+      {
+        "sheet": "Figure_Data",
+        "cell": "B9",
+        "value": "1 work shift per day",
+        "unit": "shifts/day"
+      },
+      {
+        "sheet": "Figure_Data",
+        "cell": "C10",
+        "value": "10",
+        "unit": "hours/shift"
+      },
+      {
+        "sheet": "Figure_Data",
+        "cell": "C11",
+        "value": "50",
+        "unit": "min/day breaks"
+      },
+      {
+        "sheet": "Figure_Data",
+        "cell": "C12",
+        "value": "550",
+        "unit": "min/day available"
+      },
+      {
+        "sheet": "Figure_Data",
+        "cell": "B4",
+        "value": "24 days per month",
+        "unit": "working days/month",
+        "interpretation_limit": "Month-level count does not define named weekdays, holidays, shift start time, overtime or weekend routing."
+      }
+    ],
+    "stage_operator_positions": [
+      {
+        "stage": "Cutting",
+        "stage_header": {
+          "sheet": "Figure_Data",
+          "cell": "B21",
+          "value": "Cutting"
+        },
+        "operators": {
+          "sheet": "Figure_Data",
+          "cell": "C27",
+          "value": "2",
+          "unit": "operator positions in source VSM",
+          "interpretation_limit": "Assignment positions, not confirmed distinct factory employees. Drying zero means no operator assigned, not unlimited space."
+        },
+        "future_operators": {
+          "sheet": "Figure_Data",
+          "cell": "C58",
+          "value": "2"
+        }
+      },
+      {
+        "stage": "Assembly",
+        "stage_header": {
+          "sheet": "Figure_Data",
+          "cell": "F21",
+          "value": "Assembly"
+        },
+        "operators": {
+          "sheet": "Figure_Data",
+          "cell": "G27",
+          "value": "2",
+          "unit": "operator positions in source VSM",
+          "interpretation_limit": "Assignment positions, not confirmed distinct factory employees. Drying zero means no operator assigned, not unlimited space."
+        },
+        "future_operators": {
+          "sheet": "Figure_Data",
+          "cell": "G58",
+          "value": "2"
+        }
+      },
+      {
+        "stage": "Puttying",
+        "stage_header": {
+          "sheet": "Figure_Data",
+          "cell": "J21",
+          "value": "Puttying"
+        },
+        "operators": {
+          "sheet": "Figure_Data",
+          "cell": "K27",
+          "value": "2",
+          "unit": "operator positions in source VSM",
+          "interpretation_limit": "Assignment positions, not confirmed distinct factory employees. Drying zero means no operator assigned, not unlimited space."
+        },
+        "future_operators": {
+          "sheet": "Figure_Data",
+          "cell": "K58",
+          "value": "2"
+        }
+      },
+      {
+        "stage": "Sanding",
+        "stage_header": {
+          "sheet": "Figure_Data",
+          "cell": "N21",
+          "value": "Sanding"
+        },
+        "operators": {
+          "sheet": "Figure_Data",
+          "cell": "O27",
+          "value": "2",
+          "unit": "operator positions in source VSM",
+          "interpretation_limit": "Assignment positions, not confirmed distinct factory employees. Drying zero means no operator assigned, not unlimited space."
+        },
+        "future_operators": {
+          "sheet": "Figure_Data",
+          "cell": "O58",
+          "value": "2"
+        }
+      },
+      {
+        "stage": "Painting",
+        "stage_header": {
+          "sheet": "Figure_Data",
+          "cell": "R21",
+          "value": "Painting"
+        },
+        "operators": {
+          "sheet": "Figure_Data",
+          "cell": "S27",
+          "value": "2",
+          "unit": "operator positions in source VSM",
+          "interpretation_limit": "Assignment positions, not confirmed distinct factory employees. Drying zero means no operator assigned, not unlimited space."
+        },
+        "future_operators": {
+          "sheet": "Figure_Data",
+          "cell": "S58",
+          "value": "2"
+        }
+      },
+      {
+        "stage": "Drying",
+        "stage_header": {
+          "sheet": "Figure_Data",
+          "cell": "V21",
+          "value": "Drying"
+        },
+        "operators": {
+          "sheet": "Figure_Data",
+          "cell": "W27",
+          "value": "0",
+          "unit": "operator positions in source VSM",
+          "interpretation_limit": "Assignment positions, not confirmed distinct factory employees. Drying zero means no operator assigned, not unlimited space."
+        },
+        "future_operators": {
+          "sheet": "Figure_Data",
+          "cell": "W58",
+          "value": "0"
+        }
+      },
+      {
+        "stage": "Packing",
+        "stage_header": {
+          "sheet": "Figure_Data",
+          "cell": "Z21",
+          "value": "Packing"
+        },
+        "operators": {
+          "sheet": "Figure_Data",
+          "cell": "AA27",
+          "value": "1",
+          "unit": "operator positions in source VSM",
+          "interpretation_limit": "Assignment positions, not confirmed distinct factory employees. Drying zero means no operator assigned, not unlimited space."
+        },
+        "future_operators": {
+          "sheet": "Figure_Data",
+          "cell": "AA58",
+          "value": "1"
+        }
+      }
+    ],
+    "operator_position_sum": 11,
+    "operator_position_sum_limit": "Sum of named stage assignments, not proven distinct employee headcount.",
+    "drying": {
+      "duration": {
+        "sheet": "Figure_Data",
+        "cell": "W23",
+        "value": "240",
+        "unit": "min/unit"
+      },
+      "future_duration": {
+        "sheet": "Figure_Data",
+        "cell": "W54",
+        "value": "240",
+        "unit": "min/unit"
+      },
+      "operator_count": {
+        "sheet": "Figure_Data",
+        "cell": "W27",
+        "value": "0"
+      },
+      "zone_count": null,
+      "pieces_per_zone": null,
+      "continuous_overnight_operation": null,
+      "batching_rule": null
+    },
+    "reported_source_throughput": {
+      "current": {
+        "sheet": "Figure_Data",
+        "cell": "C19",
+        "value": "126.16",
+        "unit": "Units/week",
+        "interpretation_limit": "Reported current-state capacity of this case; not transferable to all furniture or different calendars."
+      },
+      "current_label": {
+        "sheet": "Figure_Data",
+        "cell": "B19",
+        "value": "Current Capacity"
+      },
+      "current_unit": {
+        "sheet": "Figure_Data",
+        "cell": "D19",
+        "value": "Units/week"
+      },
+      "future": {
+        "sheet": "Figure_Data",
+        "cell": "C50",
+        "value": "143.18",
+        "unit": "Units/week",
+        "interpretation_limit": "Future-state planned/improved capacity; not an independent actual measurement."
+      }
+    },
+    "arena_reports": [
+      {
+        "file": "work/capacity-audit-raw/Model.txt",
+        "sha256": "5ce9ba20a939c18e50628aba938b560d688f6715f369003850a6d44b561cf6ab",
+        "bytes": 15534752,
+        "type": "Arena output report; not a model routing definition",
+        "first_replication_capacity_rows": [
+          {
+            "line": 49,
+            "value": "Maquina 1.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 52,
+            "value": "Maquina 3.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 55,
+            "value": "Maquina 2.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 58,
+            "value": "Maquina 5.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 61,
+            "value": "Maquina 4.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 64,
+            "value": "Maquina 7.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 67,
+            "value": "Maquina 6.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 70,
+            "value": "Maquina 9.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 73,
+            "value": "Maquina 8.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 76,
+            "value": "TiempoSetup.NumberScheduled                 1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          }
+        ],
+        "drying_keywords_found": false
+      },
+      {
+        "file": "work/capacity-audit-raw/Model.out",
+        "sha256": "a2d88d05c1b3cb61da5a0f24c6367311126f5d20700e2450263ca4c5c54f3222",
+        "bytes": 15534752,
+        "type": "Arena output report; not a model routing definition",
+        "first_replication_capacity_rows": [
+          {
+            "line": 49,
+            "value": "Maquina 1.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 52,
+            "value": "Maquina 3.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 55,
+            "value": "Maquina 2.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 58,
+            "value": "Maquina 5.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 61,
+            "value": "Maquina 4.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 64,
+            "value": "Maquina 7.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 67,
+            "value": "Maquina 6.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 70,
+            "value": "Maquina 9.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 73,
+            "value": "Maquina 8.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 76,
+            "value": "TiempoSetup.NumberScheduled                 1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          }
+        ],
+        "drying_keywords_found": false
+      },
+      {
+        "file": "work/capacity-audit-raw/Improved Model.txt",
+        "sha256": "da5375b7ea9a02da1db557faad210f707ac9286a919ac22a7caf38235d772e78",
+        "bytes": 21819105,
+        "type": "Arena output report; not a model routing definition",
+        "first_replication_capacity_rows": [
+          {
+            "line": 49,
+            "value": "Maquina 1.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 52,
+            "value": "Maquina 3.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 55,
+            "value": "Maquina 2.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 58,
+            "value": "Maquina 5.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 61,
+            "value": "Maquina 4.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 64,
+            "value": "Maquina 7.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 67,
+            "value": "Maquina 6.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 70,
+            "value": "Maquina 9.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 73,
+            "value": "Maquina 8.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 76,
+            "value": "TiempoSetup.NumberScheduled                 1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          }
+        ],
+        "drying_keywords_found": false
+      },
+      {
+        "file": "work/capacity-audit-raw/Improved Model.out",
+        "sha256": "2b980c1253b194db7ab9a9e4dd60aa21466a9fea0a38da4388e2fe576296841c",
+        "bytes": 15528172,
+        "type": "Arena output report; not a model routing definition",
+        "first_replication_capacity_rows": [
+          {
+            "line": 49,
+            "value": "Maquina 1.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 52,
+            "value": "Maquina 3.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 55,
+            "value": "Maquina 2.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 58,
+            "value": "Maquina 5.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 61,
+            "value": "Maquina 4.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 64,
+            "value": "Maquina 7.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 67,
+            "value": "Maquina 6.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 70,
+            "value": "Maquina 9.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 73,
+            "value": "Maquina 8.NumberScheduled                   1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          },
+          {
+            "line": 76,
+            "value": "TiempoSetup.NumberScheduled                 1.0000     (Insuf)    1.0000     1.0000     1.0000"
+          }
+        ],
+        "drying_keywords_found": false
+      }
+    ],
+    "arena_interpretation": "First-replication NumberScheduled=1 for each Maquina1..9 and TiempoSetup. These are source simulation resource units, not factory physical audit. Outputs do not prove routing, substitutability or drying capacity. Run horizon 14400 minutes/120 hours is not a working-shift calendar.",
+    "important_consistency_limits": [
+      "Simulation_Input_Data enumerates four cutters but includes five cutting-related time rows (Planner and Planner2); do not count those row labels as five machine units. Setup task data and original routing must be resolved before transferring per-machine model.",
+      "Simulation output reports contain differing replicate counts and horizons compared with processed summary; do not reinterpret replication counts as resource capacities.",
+      "Figure_Data VSM stage coverage includes drying; source Arena output reports do not show a drying resource. It does not validate drying-space constraints."
+    ]
+  },
+  "mendeley_69wsz4p8n9": {
+    "url": "https://doi.org/10.17632/69wsz4p8n9.1",
+    "attribution": "Patricia Acosta-Vargas (2020), (Dataset) Improvement in the furniture manufacturing",
+    "license": "CC BY 4.0",
+    "official_metadata_path": "work/capacity-audit-raw/mendeley-dataset.html",
+    "original_workbook": {
+      "filename": "Dataset DEMAIC 21062020.xlsx",
+      "id": "1c1f29ae-403c-4f97-b3be-bd243c8dbfec",
+      "content_details": {
+        "id": "6e119d68-6798-4372-a969-7783a4e1fff4",
+        "sha256_hash": "d63e5ca0af263f9254749d0a687cbae1012c0e078d7693a5b153a37a25f22847",
+        "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "size": 212642,
+        "created_date": "2020-06-22T03:57:02.537Z",
+        "download_url": "https://data.mendeley.com/public-files/datasets/69wsz4p8n9/files/1c1f29ae-403c-4f97-b3be-bd243c8dbfec/file_downloaded",
+        "view_url": "https://data.mendeley.com/public-files/datasets/69wsz4p8n9/files/1c1f29ae-403c-4f97-b3be-bd243c8dbfec/file_viewed",
+        "download_expiry_time": "2126-12-17T13:38:43.675479513Z"
+      },
+      "metrics": {
+        "downloads": 0,
+        "previews": 0
+      },
+      "size": 212642,
+      "status": "COMPLETED"
+    },
+    "raw_inspection_status": "original workbook absent locally; official metadata fetched; official download and view file endpoints returned HTTP403 on 2026-12-17. Raw cells not re-inspected, so absence of all resource parameters in original workbook is not asserted.",
+    "processed_evidence": {
+      "current_cycle": "outputs/Sylva-Twin-local/data/processed/mendeley/current_cycle.csv",
+      "proposed_cycle": "outputs/Sylva-Twin-local/data/processed/mendeley/proposed_cycle.csv",
+      "oee_summary": "outputs/Sylva-Twin-local/data/processed/mendeley/oee_summary.csv"
+    },
+    "original_extraction_ranges": {
+      "current_cycle": "1!B5:E12",
+      "proposed_cycle": "2!C4:F11",
+      "oee_summary": "5!I5:K10"
+    },
+    "oee_warning": "Total time144h and Available time136.44h are aggregate OEE measures; no confirmed machine count, simultaneous worker count, drying capacity or shift calendar follows from them.",
+    "usable_complete_factory_capacity": false,
+    "missing": [
+      "employee headcount and shared assignments",
+      "per-machine stage inventory and routing",
+      "drying zone count and pieces/area/volume per zone",
+      "full calendar and horizon for OEE denominator"
+    ]
+  },
+  "production_timing": {
+    "raw_workbook_path": "work/furniture-data-research/deep-search/production-timing/version1_original.xlsx",
+    "raw_workbook_sheets": [
+      "work centers Loads"
+    ],
+    "raw_workbook_first_rows": [
+      {
+        "row": "1",
+        "cells": {
+          "A1": "Posting Date",
+          "B1": "Order No.",
+          "C1": "Work center Number",
+          "D1": "Department",
+          "E1": "Item",
+          "F1": "Time",
+          "G1": "Quantity",
+          "H1": "Sales order"
+        }
+      },
+      {
+        "row": "2",
+        "cells": {
+          "A2": "45152",
+          "B2": "POR-11047813",
+          "C2": "600",
+          "D2": "Control & Packing",
+          "E2": "Cabinet",
+          "F2": "0",
+          "G2": "8.8000000000000007",
+          "H2": "SSO-12150029"
+        }
+      }
+    ],
+    "csv_headers": {
+      "outputs/furniture-production-dataset-search/production-timing/production_timing.csv": [
+        "Posting Date",
+        "Order No.",
+        "Work center Number",
+        "Department",
+        "Item",
+        "Time",
+        "Quantity",
+        "Sales order"
+      ],
+      "outputs/furniture-production-dataset-search/production-timing/data actual time work 2023.csv": [
+        "Posting Date",
+        "Order No.",
+        "Item",
+        "Quantity",
+        "Department",
+        "Time",
+        "Direct \nCost",
+        "Overhead \nCost",
+        "Departement Code",
+        "Sales order"
+      ]
+    },
+    "verdict": "Event records contain time, quantity, dates, departments and work-center codes, not explicit employee counts, equipment inventory, rack occupancy or shift calendars. Work-center unique count is not physical machine quantity. Event posting dates cannot prove non-working days.",
+    "usable_complete_factory_capacity": false
+  },
+  "cross_checks": {
+    "original_archive_raw_workbooks": "No xlsx/xlsm/xls entries in the two supplied project ZIP archives. Raw Zenodo workbooks were reobtained during this audit. Mendeley raw original was not reobtained.",
+    "figshare_note": "Figshare capacityproduction.csv has capacity/workers observations for an independent factory and period unit requires publication evidence. Parent parallel primary-source audit covers it; it is not a source for the 8 drying zones of the Zenodo/SimPy shop.",
+    "required_before_calendar_commitment": [
+      "source-backed machine routing and whether machines are interchangeable",
+      "active capacity per stage including shared workers",
+      "drying capacity and physical unit (pieces/area/volume), batching, continuous-vs-shift elapsed drying",
+      "per-furniture bills of process and dimensions/material finish",
+      "factory calendar including weekdays, breaks, holidays and shift start",
+      "current queue and material availability"
+    ],
+    "recommended_behavior": "Keep unsupported resource capacity unknown and request/fill factory measurements or an explicitly labeled experimental scenario. Do not provide a factual promised date dependent on invented capacity; source-informed processing duration alone is not a confirmed large-order calendar date."
+  }
+}

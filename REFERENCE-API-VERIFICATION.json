@@ -1,0 +1,37 @@
+{
+  "passed": 24,
+  "checks": [
+    "No source profile is silently selected for an unknown workshop",
+    "Explicit profile activation succeeds",
+    "Published profile never forges manager inventory confirmation",
+    "Actual equipment count preserved; no invented packing machine",
+    "Full 1000-chair estimate succeeds",
+    "Trained RF and SimPy return one date",
+    "Requested date and order quantity preserved",
+    "Conditional reference basis explicit",
+    "No automatic extra machines or drying zones",
+    "All 1000 physical chairs packed",
+    "Existing longer 48-hour floor retained outside tunnel",
+    "Tunnel never exceeds documented 50-chair lower bound",
+    "External holding requirement computed, not presented as observed capacity",
+    "Current reference date visible in order list",
+    "Current profile quote survives read without masking",
+    "Unconfirmed estimates do not reserve reference queue",
+    "Reference order can be confirmed in its own scenario",
+    "Confirmed reference order enters its own queue",
+    "Legacy workshop order does not contaminate reference factory queue",
+    "Legacy actual order never acquires reference tunnel capacity",
+    "A wardrobe never gets a date from a chair-only drying capacity",
+    "Documented manual workshop configuration can replace active reference selection",
+    "Actual workshop queue excludes reference orders after switching back",
+    "A reference order retains its own saved source profile after switching"
+  ],
+  "example": {
+    "quantity": 1000,
+    "requested": "2027-02-03",
+    "computed": "2027-02-01",
+    "seconds": 0.88094,
+    "required_holding_chairs": 69
+  },
+  "storage": "disposable temporary SQLite and configuration; live orders untouched"
+}

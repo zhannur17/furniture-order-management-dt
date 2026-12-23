@@ -1,0 +1,47 @@
+{
+  "profile_id": "wooden-chair-reference-v1",
+  "profile_digest": "482802ed422fc52eb1c4a3d792643220ff4c943ccd5ea8810b1a9580e545ec2f",
+  "basis": "Explicit composite research configuration, not one observed factory",
+  "checked_date": "2026-12-17",
+  "order_id": "ORD-2026-0010",
+  "units": 1000,
+  "requested_date": "2027-02-03",
+  "computed_completion": "2027-02-01T12:10:40.127939+05:00",
+  "most_likely": "2027-02-01",
+  "coating_minimum_from_original_order_hours": 48.0,
+  "post_cure_minimum_observed_in_schedule_hours": 48.0,
+  "compute_seconds": 0.23451,
+  "simulation_runs": 1,
+  "model": "RandomForestRegressor",
+  "model_sha256": "136584847ae9783b9fdc91fbffa911af781a9226acb6ef0b7bf4c132c4ceda41",
+  "model_retrained": false,
+  "batch_count": 568,
+  "largest_actual_batch_in_this_schedule": 3,
+  "maximum_batch_capacity_from_source": 50,
+  "required_peak_holding_chairs": 69,
+  "holding_capacity_observed": null,
+  "requested_date_feasible_conditionally": true,
+  "committed_date": null,
+  "unchanged_other_orders": 9,
+  "total_orders": 10,
+  "source_urls": [
+    "https://zenodo.org/records/18778397",
+    "https://pidswebs.pids.gov.ph/CDN/PUBLICATIONS/pidsrp0207.pdf",
+    "https://downloads.unido.org/ot/48/20/4820340/15001-20000_17525.pdf"
+  ],
+  "browser_verification": {
+    "order_card_date": "1 February 2027",
+    "desired_date": "3 February 2027",
+    "holding_requirement_visible": 69,
+    "webgl_canvas_count": 1,
+    "research_conditions_and_sources_visible": true,
+    "commitment_not_submitted": true,
+    "project_language": "English"
+  },
+  "checks": {
+    "backend_tests_passed": 69,
+    "external_http_suite_skipped": true,
+    "ui_semantic_assertions_passed": 74,
+    "isolated_api_checks_passed": 24
+  }
+}
