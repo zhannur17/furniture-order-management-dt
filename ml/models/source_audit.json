@@ -1,0 +1,163 @@
+{
+  "zenodo_18778397": {
+    "sha256": "f6f789971a4ce21de0283e31192f4d6465664dbce72ec6707cc74f3ed5fde1a4",
+    "exact_matches": 231,
+    "range": "Lead_Time_Paired Data!B21:AH27"
+  },
+  "production_timing": {
+    "data actual time work 2023.csv": {
+      "sha256": "50dd297765bc26c22fcabb4504bf6547fa8e0b6ad255c55e2c703c6960fa9a51",
+      "events": 11033,
+      "distinct_rows": 11033,
+      "operations": {
+        "upholstery": 984,
+        "painting": 1977,
+        "assembly": 3017,
+        "cut": 2734,
+        "pack": 143,
+        "veneer": 1645,
+        "curtains": 533
+      },
+      "production_lines": 4921,
+      "excluded": {
+        "missing_stage": 4874,
+        "chronology": 20,
+        "ambiguous_or_internal": 3
+      },
+      "stable_line_posting_paths": 24,
+      "sales_order_values": 305,
+      "sales_orders_with_all_observed_lines_passing": 0,
+      "chair_posting_paths": [
+        {
+          "item": "arm chair",
+          "source_quantity": 4.0,
+          "first_machining_post": "2023-01-31",
+          "last_packing_post": "2023-03-09",
+          "posting_gap_days": 37,
+          "upholstery": true
+        },
+        {
+          "item": "arm chair",
+          "source_quantity": 5.0,
+          "first_machining_post": "2023-01-31",
+          "last_packing_post": "2023-02-01",
+          "posting_gap_days": 1,
+          "upholstery": true
+        },
+        {
+          "item": "arm chair",
+          "source_quantity": 1.0,
+          "first_machining_post": "2023-01-31",
+          "last_packing_post": "2023-03-31",
+          "posting_gap_days": 59,
+          "upholstery": true
+        },
+        {
+          "item": "arm chair",
+          "source_quantity": 2.0,
+          "first_machining_post": "2023-03-21",
+          "last_packing_post": "2023-05-30",
+          "posting_gap_days": 70,
+          "upholstery": true
+        },
+        {
+          "item": "bar chair",
+          "source_quantity": 3.0,
+          "first_machining_post": "2023-03-31",
+          "last_packing_post": "2023-05-31",
+          "posting_gap_days": 61,
+          "upholstery": true
+        },
+        {
+          "item": "arm chair",
+          "source_quantity": 4.0,
+          "first_machining_post": "2023-04-30",
+          "last_packing_post": "2023-05-28",
+          "posting_gap_days": 28,
+          "upholstery": true
+        },
+        {
+          "item": "dining arm chair",
+          "source_quantity": 4.0,
+          "first_machining_post": "2023-04-30",
+          "last_packing_post": "2023-05-31",
+          "posting_gap_days": 31,
+          "upholstery": true
+        },
+        {
+          "item": "arm chair",
+          "source_quantity": 2.0,
+          "first_machining_post": "2023-06-30",
+          "last_packing_post": "2023-08-08",
+          "posting_gap_days": 39,
+          "upholstery": true
+        },
+        {
+          "item": "arm chair",
+          "source_quantity": 1.0,
+          "first_machining_post": "2023-06-30",
+          "last_packing_post": "2023-08-20",
+          "posting_gap_days": 51,
+          "upholstery": true
+        },
+        {
+          "item": "dining side chair",
+          "source_quantity": 14.0,
+          "first_machining_post": "2023-08-16",
+          "last_packing_post": "2023-09-04",
+          "posting_gap_days": 19,
+          "upholstery": true
+        }
+      ],
+      "median_chair_posting_gap_days": 38.0,
+      "use": "Screening only. Posting dates cannot verify order release or actual final packing."
+    },
+    "production_timing.csv": {
+      "sha256": "43994b6724fac23895ccff63a76d69121f717e351e704e9dc698181815253252",
+      "events": 33989,
+      "distinct_rows": 31659,
+      "operations": {
+        "pack": 3550,
+        "painting": 12052,
+        "cut": 10315,
+        "assembly": 3730,
+        "upholstery": 3797,
+        "curtains": 545
+      },
+      "production_lines": 13934,
+      "excluded": {
+        "missing_stage": 13590,
+        "chronology": 260,
+        "inconsistent_or_nonpositive_quantity": 4,
+        "ambiguous_or_internal": 75
+      },
+      "stable_line_posting_paths": 5,
+      "sales_order_values": 325,
+      "sales_orders_with_all_observed_lines_passing": 0,
+      "chair_posting_paths": [],
+      "median_chair_posting_gap_days": null,
+      "use": "Screening only. Posting dates cannot verify order release or actual final packing."
+    }
+  },
+  "zenodo_24267310": {
+    "products": [
+      {
+        "product": "J1",
+        "units": 88,
+        "completion_workday": 34.0
+      },
+      {
+        "product": "J2",
+        "units": 100,
+        "completion_workday": 36.98
+      },
+      {
+        "product": "J3",
+        "units": 20,
+        "completion_workday": 44.91
+      }
+    ],
+    "use": "Anonymous products from one shared planning origin. No per-order elapsed time or chair ID."
+  },
+  "chair_posting_paths_with_quantity_100": 0
+}
