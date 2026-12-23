@@ -1,4 +1,5 @@
 # Preserve hashes of reproducible ML artifacts and vendored libraries across Git checkouts.
+*.cmd text eol=crlf
 ml/** -text
 frontend/vendor/three/** -text
 emulator/parameters.json text eol=lf

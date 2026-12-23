@@ -45,6 +45,8 @@ def confirm(order):
 
 
 def main():
+    if len(api("/catalog/products")["products"]) != 10:
+        raise RuntimeError("Expected the complete ten-product catalog")
     config = api("/factory/resources")
     current = api("/orders")
     if current["total"]:
