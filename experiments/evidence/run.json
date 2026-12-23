@@ -1,0 +1,40 @@
+{
+  "design": {
+    "seed": 20261217,
+    "loads": {
+      "low": 0.7,
+      "medium": 0.85,
+      "high": 0.95
+    },
+    "disturbances": [
+      "normal",
+      "high"
+    ],
+    "replications": 30,
+    "orders": 200,
+    "warmup_days": 20,
+    "history_orders": 100,
+    "b1_buffer": 0.2,
+    "b1_sensitivity": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "nominal_chairs_per_day": 29.92207792207792
+  },
+  "quick": false,
+  "synthetic_evaluation": true,
+  "training": false,
+  "profile_digest": "482802ed422fc52eb1c4a3d792643220ff4c943ccd5ea8810b1a9580e545ec2f",
+  "model_sha256": "136584847ae9783b9fdc91fbffa911af781a9226acb6ef0b7bf4c132c4ceda41",
+  "fitted_minutes": {
+    "cutting": 84.86147,
+    "assembly": 34.741133,
+    "puttying": 3.832811,
+    "sanding": 10.877151,
+    "painting": 26.759311,
+    "drying": 240.162671,
+    "packing": 10.856658
+  },
+  "seed_scheme": "sha256-json-v1"
+}

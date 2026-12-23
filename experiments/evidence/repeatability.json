@@ -1,0 +1,16 @@
+{
+  "identical_non_timing_hashes": {
+    "b1_sensitivity.csv": "a4db90d51f0cde476a3745ea17dcf504982c3c880a6e268a3cac06d49c5fa036",
+    "decisions.json": "0ce72e560a54c8fb35c492f23ec600733a8acd2d41c38ce95def80f99f69cfa4",
+    "history.csv": "fe89b62b6f40a51f96f3550bbfe612c05f5323f35bb297e39b8175d7473e2c37",
+    "inputs.csv": "e1df4a10f1a788fbb39c2ae8528acf581638dd278ae72daf1df09a41bda3f758",
+    "orders.csv": "cd4f6538a0b740007e9094882bc4f7d740d152210c50b0efea98e78a24e660dd",
+    "replications.csv": "3aeb34e8135460a480fb0f05d3150789d6da4bfd808c040bcf78c79925cc975f",
+    "run.json": "b49c85cb87497a51ab30096fa84ea5378227ed016de0b1cd20b8c7c99e1f5689",
+    "streams.csv": "c5b0b68440a45876ee4fe5794ae6279bf50439ed56ff3a01ae60d727204e3715",
+    "summary.csv": "cd6c52bcf776ced9a7e0666236f98728f1cf9aa8e421db1e722bd3aea7bbf186",
+    "tests.csv": "db56410f05c6edb1867ad8261c371c4792887c713e42af1a8e1b429f54ad2b19"
+  },
+  "first_workers": 8,
+  "second_workers": 6
+}
