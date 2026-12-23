@@ -1,0 +1,37 @@
+{
+  "unit_cycle": {
+    "file": "lead_time_pairs.csv",
+    "sha256": "615e24c7983cdb4c7448c815874402fceedb10f7b6ccf1f2d5a1a7953d561efb",
+    "observations": 231,
+    "training": 175,
+    "test": 56,
+    "duplicate_observation_keys": 0,
+    "sample_index_overlap": 0,
+    "target": "before_minutes_per_unit",
+    "test_mae_minutes": 2.994368986356822,
+    "mean_mae_minutes": 2.9923357142857134,
+    "artifact_sha256": "6c8e860519521be07c137d8951f3fbbe38f341e2880b233796bb8c76f43dc1c8",
+    "identical_predictions": true,
+    "identical_metrics": true,
+    "identical_bytes": true
+  },
+  "equipment": {
+    "file": "equipment_minutes.csv",
+    "sha256": "663e73a5f00f61fc598071f63f7288b918c708085b30f0f13cec782539cc1edd",
+    "observations": 342,
+    "training": 270,
+    "test": 72,
+    "duplicate_observation_keys": 0,
+    "sample_index_overlap": 0,
+    "target": "minutes",
+    "test_mae_minutes": 2.1211187357552315,
+    "mean_mae_minutes": 2.1194444444444445,
+    "artifact_sha256": "00de3edac9353c34b58f4a11e9276a1b994946bd39dbf1f9665d0790902eca6d",
+    "identical_predictions": true,
+    "identical_metrics": true,
+    "identical_bytes": true
+  },
+  "source": "https://doi.org/10.5281/zenodo.18778397",
+  "fit_includes_simulated_orders": false,
+  "verified_full_order_forecasts": false
+}
