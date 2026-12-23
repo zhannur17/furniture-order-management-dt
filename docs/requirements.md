@@ -1,4 +1,8 @@
+> **Implementation update · 23 December 2026.** The local manager uses per-unit Random Forest timings and 200 SimPy trials for one P80 recommendation. See [current assumptions and checks](18-factory-assumptions.md). The [historical experiment](14-experiment-results.md) uses a different scheduler. It does not validate the updated forecasts on actual orders. The original requirements below remain unchanged.
+
 # Functional and Non-Functional Requirements
+
+The [commission checklist](19-commission-checks.md) separates the implemented ten-product extension from this original proposal. The seven-stage route represents published chair work. Separate CNC, drilling and edge-banding stations remain outside the evidence for the reference workshop. The 3D view visualises the workshop and staff-reported states. Product configuration in 3D and direct machine connections remain out of scope.
 
 **Author:** Zhannur Meirambek
 

@@ -1,10 +1,12 @@
+> **Implementation update · 22 December 2026.** The review build uses a JavaScript manager interface, a Three.js workshop and a fitted Random Forest for operation durations. SimPy schedules the active orders and the new order in 200 trials. The 160th packing time provides the P80 date and the route preview. Ten catalog types use explicit engineering rules. See the [forecast checks](17-catalog-planning.md), [historical chair study](14-experiment-results.md) and [container verification](15-docker-verification.md). The original proposal follows.
+
 # Architecture Description
 
 **Author:** Zhannur Meirambek
 
 ## 1. Purpose
 
-This document describes how the system is built: which components it has, what each one is responsible for, and how they talk to each other. The component diagram is in [diagrams/component-diagram.png](../diagrams/component-diagram.png) (editable source: [diagrams/component-diagram.mmd](../diagrams/component-diagram.mmd), vector export: [diagrams/component-diagram.svg](../diagrams/component-diagram.svg)). Requirement IDs refer to [06-requirements.md](06-requirements.md), and technology choices are explained in [05-technology-comparison.md](05-technology-comparison.md).
+This document describes how the system is built: which components it has, what each one is responsible for, and how they talk to each other. The component diagram is in [diagrams/component-diagram.png](../diagrams/component-diagram.png) (editable source: [diagrams/component-diagram.mmd](../diagrams/component-diagram.mmd), vector export: [diagrams/component-diagram.svg](../diagrams/component-diagram.svg)). Requirement IDs refer to [requirements.md](requirements.md), and technology choices are explained in [05-technology-comparison.md](05-technology-comparison.md).
 
 ![Component diagram](../diagrams/component-diagram.png)
 
@@ -61,7 +63,7 @@ Inside the backend we separate four small services so that each has one job.
 | Experiment Runner | Digital Twin, Baselines, Emulator | Python function calls | Same orders to the twin and the baselines. Request of actual dates from the emulator |
 | Experiment Runner | Database / CSV | SQL and files | Estimates, actual dates, metrics, test results |
 
-The main digital order format is the JSON schema from [06-requirements.md](06-requirements.md), Section 6. All components use the same schema, so an order created by the manager and an order generated for an experiment look the same to the twin.
+The main digital order format is the JSON schema from [requirements.md](requirements.md), Section 6. All components use the same schema, so an order created by the manager and an order generated for an experiment look the same to the twin.
 
 ## 5. Main Flow: Estimating an Order
 

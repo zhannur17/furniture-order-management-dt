@@ -1,0 +1,227 @@
+{
+  "description": "Conditional production schedules for verification only. No training labels.",
+  "chair_inputs": {
+    "product_type": "chair",
+    "dimensions_mm": {
+      "width": 500,
+      "height": 800,
+      "depth": 350
+    },
+    "material": "solid_wood",
+    "finish": "painted",
+    "color": null,
+    "quantity": 100,
+    "options": [],
+    "product_parameters": {
+      "armrests": true,
+      "back_style": "solid"
+    },
+    "coating_min_drying_hours": 24.0
+  },
+  "table_inputs": {
+    "product_type": "dining_table",
+    "dimensions_mm": {
+      "width": 2000,
+      "height": 700,
+      "depth": 600
+    },
+    "material": "solid_wood",
+    "finish": "painted",
+    "color": null,
+    "quantity": 7,
+    "options": [],
+    "product_parameters": {
+      "seats": 4,
+      "top_shape": "oval",
+      "extendable": true
+    },
+    "coating_min_drying_hours": 24.0
+  },
+  "queue": [
+    [
+      {
+        "product_type": "chair",
+        "dimensions_mm": {
+          "width": 450,
+          "height": 650,
+          "depth": 700
+        },
+        "material": "solid_wood",
+        "finish": "painted",
+        "color": null,
+        "quantity": 4,
+        "options": [],
+        "product_parameters": {
+          "armrests": true,
+          "back_style": "solid"
+        },
+        "coating_min_drying_hours": 48.0,
+        "_completed_stages": [
+          "cutting",
+          "assembly",
+          "puttying"
+        ]
+      }
+    ],
+    [
+      {
+        "product_type": "chair",
+        "dimensions_mm": {
+          "width": 450,
+          "height": 650,
+          "depth": 700
+        },
+        "material": "solid_wood",
+        "finish": "raw",
+        "color": null,
+        "quantity": 2,
+        "options": [],
+        "product_parameters": {
+          "armrests": true,
+          "back_style": "solid"
+        },
+        "coating_min_drying_hours": 0.0
+      }
+    ]
+  ],
+  "one_hundred": {
+    "quantity": 100,
+    "start": "2026-12-23T15:54:17.118421+05:00",
+    "backlog_units": 6,
+    "p80": "2027-01-13",
+    "last_pack": "2027-01-13T15:21:38.094854+05:00",
+    "counts": {
+      "2027-01-13": 189,
+      "2027-01-14": 11
+    },
+    "interval": [
+      "2027-01-13",
+      "2027-01-13"
+    ],
+    "occupied_hours": {
+      "cutting": 131.97,
+      "assembly": 48.22,
+      "puttying": 5.93,
+      "sanding": 17.95,
+      "painting": 40.56,
+      "drying": 40.42,
+      "packing": 15.67
+    },
+    "peak_hold": 15
+  },
+  "empty_queue": {
+    "quantity": 100,
+    "start": "2026-12-23T15:54:17.118421+05:00",
+    "backlog_units": 0,
+    "p80": "2027-01-13",
+    "last_pack": "2027-01-13T14:24:07.264983+05:00",
+    "counts": {
+      "2027-01-13": 191,
+      "2027-01-14": 9
+    },
+    "interval": [
+      "2027-01-13",
+      "2027-01-13"
+    ],
+    "occupied_hours": {
+      "cutting": 131.39,
+      "assembly": 51.06,
+      "puttying": 5.87,
+      "sanding": 18.06,
+      "painting": 40.55,
+      "drying": 40.83,
+      "packing": 15.71
+    },
+    "peak_hold": 11
+  },
+  "one_cutter": {
+    "p80": "2027-01-28",
+    "runs": 200
+  },
+  "one_painter": {
+    "p80": "2027-01-13",
+    "runs": 200
+  },
+  "verification_plan_cv": {
+    "p80": "2027-01-13",
+    "runs": 200
+  },
+  "cycle_error_percent": {
+    "-30": {
+      "p80": "2027-01-08",
+      "runs": 200
+    },
+    "-20": {
+      "p80": "2027-01-11",
+      "runs": 200
+    },
+    "-10": {
+      "p80": "2027-01-12",
+      "runs": 200
+    },
+    "10": {
+      "p80": "2027-01-14",
+      "runs": 200
+    },
+    "20": {
+      "p80": "2027-01-15",
+      "runs": 200
+    },
+    "30": {
+      "p80": "2027-01-18",
+      "runs": 200
+    }
+  },
+  "seven_tables": {
+    "quantity": 7,
+    "start": "2026-12-22T20:38:27.906299+05:00",
+    "backlog_units": 6,
+    "p80": "2026-12-24",
+    "last_pack": "2026-12-24T14:58:42.399377+05:00",
+    "counts": {
+      "2026-12-24": 195,
+      "2026-12-25": 5
+    },
+    "interval": [
+      "2026-12-24",
+      "2026-12-24"
+    ],
+    "occupied_hours": {
+      "cutting": 3.95,
+      "assembly": 4.18,
+      "puttying": 0.13,
+      "sanding": 0.41,
+      "painting": 0.94,
+      "packing": 0.63
+    },
+    "peak_hold": 11
+  },
+  "one_thousand": {
+    "quantity": 1000,
+    "start": "2026-12-23T15:54:17.118421+05:00",
+    "backlog_units": 6,
+    "p80": "2027-06-03",
+    "last_pack": "2027-06-03T14:24:30.234953+05:00",
+    "counts": {
+      "2027-06-01": 24,
+      "2027-06-02": 90,
+      "2027-06-03": 59,
+      "2027-06-04": 25,
+      "2027-06-07": 2
+    },
+    "interval": [
+      "2027-06-03",
+      "2027-06-03"
+    ],
+    "occupied_hours": {
+      "cutting": 1306.57,
+      "assembly": 497.04,
+      "puttying": 58.44,
+      "sanding": 180.59,
+      "painting": 406.3,
+      "drying": 410.42,
+      "packing": 156.55
+    },
+    "peak_hold": 15
+  }
+}
