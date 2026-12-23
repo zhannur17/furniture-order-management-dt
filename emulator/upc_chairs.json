@@ -1,0 +1,55 @@
+{
+  "version": "independent-upc-1",
+  "source": {
+    "authors": "Ronie Armando Valenzuela Leandro and Ronald Arturo Castro Chara, UPC (2024)",
+    "title": "Modelo de optimización para reducir el tiempo de entrega en una Mype de muebles de madera en Lima-Perú, aplicando Estudio de Trabajo y Lean Manufacturing",
+    "url": "https://hdl.handle.net/10757/673182",
+    "pdf_url": "https://repositorioacademico.upc.edu.pe/server/api/core/bitstreams/ec5b2a51-9c35-591e-8a3a-604455dc82e6/content",
+    "pdf_sha256": "e6c2d83280eafe85e435af1ed5c09b46ac73b4f963b4903de015bd48e39fb5a8",
+    "license": "CC BY-NC-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "adaptation": "Translated and grouped chair tasks from printed pp. 49, 54–56, 161, 203–205. This UPC data extract is released under the same CC BY-NC-SA 4.0 terms. No endorsement is implied."
+  },
+  "shift_minutes": 480,
+  "lunch_minutes": 60,
+  "daily_setup_minutes": 30,
+  "nominal_minutes": {
+    "straighten": 3.2, "straight_cut": 53.6, "mortise": 0.3, "tenon": 0.4,
+    "check_fit": 2.2, "curved_cut": 0.4, "round_edges": 0.8, "assemble": 2.4,
+    "pre_sand": 3.7, "fill": 0.7, "sand": 1.0, "coat_one": 1.5, "coat_two": 1.5
+  },
+  "passive_minutes": {"glue": 100, "filler": 30, "coat_one": 0.2, "coat_two": 0.2},
+  "seconds_for_diagnostic_only": {
+    "straighten": [174,172,173,175,202,203,187,172,203,203,204,176],
+    "straight_cut": [2935,3336,3337,3135,3337,2935,2933,3337,2931,3335,2934,3135],
+    "mortise": [17,20,18,16,17,21,18,18,17,19,16,19],
+    "tenon": [21,24,24,21,21,26,25,25,22,23,20,24],
+    "check_fit": [120,135,136,129,118,138,137,139,138,119,120,119],
+    "curved_cut": [23,25,22,21,21,21,25,21,25,24,25,23],
+    "round_edges": [47,49,46,44,45,45,49,46,49,48,49,47],
+    "assemble": [140,152,129,128,128,128,152,128,152,151,152,140],
+    "finishing": [458,506,507,483,508,460,459,507,459,506,460,483]
+  },
+  "packing_proxy": {
+    "simple_items_per_shift": 90,
+    "source": "PT Wonojati Wijoyo interview, chapter IV, PDF p. 35, simple chairs and tables, lower end of reported 90–100+ per day",
+    "url": "https://etheses.iainkediri.ac.id/17240/5/20401091_Bab%20IV.pdf#page=35"
+  },
+  "defect_proxy": {
+    "chair_count": 134,
+    "assembly": 12, "sand": 7, "coat_two": 2,
+    "source": "Nur Irawan (2023), CV Halilintar Perkasa, tables 4.1 and 4.2, 2021 counts. Assembly combines 7 cracks and 5 shape defects.",
+    "url": "https://repository.unissula.ac.id/33041/1/Teknik%20Industri_31601900059_fullpdf.pdf"
+  },
+  "stress": {
+    "none": {"cv": 0, "mtbf_h": null, "mttr_h": 0, "late_probability": 0},
+    "normal": {"cv": 0.15, "mtbf_h": 200, "mttr_h": 3, "late_probability": 0.05},
+    "high": {"cv": 0.30, "mtbf_h": 100, "mttr_h": 4.5, "late_probability": 0.15}
+  },
+  "weekday_closures": [
+    "2026-01-01", "2026-01-02", "2026-01-07", "2026-03-09", "2026-03-23", "2026-03-24", "2026-03-25",
+    "2026-05-01", "2026-05-07", "2026-05-11", "2026-05-27", "2026-07-06", "2026-10-26", "2026-12-16",
+    "2027-01-01", "2027-01-04", "2027-01-07", "2027-03-08", "2027-03-15", "2027-03-22", "2027-03-23",
+    "2027-03-24", "2027-05-03", "2027-05-07", "2027-05-10", "2027-07-06", "2027-10-25", "2027-12-16"
+  ]
+}

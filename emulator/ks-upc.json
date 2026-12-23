@@ -1,0 +1,115 @@
+{
+  "profile_sha256": "1e2ba9d1a884f088f4a8965b21a5029f24b47630356c71971bbbe5b5891d9c0a",
+  "seed": 20261223,
+  "source": "https://hdl.handle.net/10757/673182",
+  "measure": "Observed seconds / first-six operation mean",
+  "test": "Exploratory two-sided two-sample KS, Holm across nine operation checks",
+  "checks": [
+    {
+      "operation": "straighten",
+      "n_reference": 6,
+      "n_observed": 6,
+      "n_simulated": 10000,
+      "observed_cv": 0.07625609540452914,
+      "normal_cv": 0.14876369888273594,
+      "ks_distance": 0.3598,
+      "p_value": 0.3357882302091383,
+      "p_holm": 1.0
+    },
+    {
+      "operation": "straight_cut",
+      "n_reference": 6,
+      "n_observed": 6,
+      "n_simulated": 10000,
+      "observed_cv": 0.06395158903594127,
+      "normal_cv": 0.1507657759962608,
+      "ks_distance": 0.3374,
+      "p_value": 0.40960603349010577,
+      "p_holm": 1.0
+    },
+    {
+      "operation": "mortise",
+      "n_reference": 6,
+      "n_observed": 6,
+      "n_simulated": 10000,
+      "observed_cv": 0.06555393613738386,
+      "normal_cv": 0.15081159978274228,
+      "ks_distance": 0.3581,
+      "p_value": 0.34111454989726964,
+      "p_holm": 1.0
+    },
+    {
+      "operation": "tenon",
+      "n_reference": 6,
+      "n_observed": 6,
+      "n_simulated": 10000,
+      "observed_cv": 0.0837751172835087,
+      "normal_cv": 0.15104877662725866,
+      "ks_distance": 0.26293333333333335,
+      "p_value": 0.7159582332386925,
+      "p_holm": 1.0
+    },
+    {
+      "operation": "check_fit",
+      "n_reference": 6,
+      "n_observed": 6,
+      "n_simulated": 10000,
+      "observed_cv": 0.07966479209858061,
+      "normal_cv": 0.15127876393220704,
+      "ks_distance": 0.3142,
+      "p_value": 0.49638534453851935,
+      "p_holm": 1.0
+    },
+    {
+      "operation": "curved_cut",
+      "n_reference": 6,
+      "n_observed": 6,
+      "n_simulated": 10000,
+      "observed_cv": 0.06722022288502334,
+      "normal_cv": 0.1500279530327435,
+      "ks_distance": 0.45893333333333336,
+      "p_value": 0.11236707403812651,
+      "p_holm": 0.7865695182668856
+    },
+    {
+      "operation": "round_edges",
+      "n_reference": 6,
+      "n_observed": 6,
+      "n_simulated": 10000,
+      "observed_cv": 0.02635231383473651,
+      "normal_cv": 0.1493262917502057,
+      "ks_distance": 0.5323,
+      "p_value": 0.04133288290148262,
+      "p_holm": 0.3719959461133436
+    },
+    {
+      "operation": "assemble",
+      "n_reference": 6,
+      "n_observed": 6,
+      "n_simulated": 10000,
+      "observed_cv": 0.0680782263132581,
+      "normal_cv": 0.14953519639135424,
+      "ks_distance": 0.47386666666666666,
+      "p_value": 0.09289470594718091,
+      "p_holm": 0.7431576475774473
+    },
+    {
+      "operation": "finishing",
+      "n_reference": 6,
+      "n_observed": 6,
+      "n_simulated": 10000,
+      "observed_cv": 0.048423438433165725,
+      "normal_cv": 0.07890147050374491,
+      "ks_distance": 0.2863,
+      "p_value": 0.6146386144710779,
+      "p_holm": 1.0
+    }
+  ],
+  "pooled_descriptive": {
+    "n_observed": 54,
+    "n_simulated": 90000,
+    "ks_distance": 0.25936296296296296,
+    "p_unadjusted": 0.0010860169338741449
+  },
+  "limitations": "Ties, six observations per operation, estimated reference means and possible cross-task dependence limit inference. Standard times use the published aggregates. This diagnostic tests service variation only, never complete dates."
+}
