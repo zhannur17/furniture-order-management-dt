@@ -1,0 +1,33 @@
+{
+  "full_design": false,
+  "for_team_review": true,
+  "orders_per_method": 1800,
+  "family_size": 24,
+  "alpha": 0.05,
+  "seed": 20261223,
+  "bootstrap_resamples": 10000,
+  "H1": {
+    "by_scenario": {
+      "high_high": null,
+      "high_normal": null,
+      "low_high": null,
+      "low_normal": null,
+      "medium_high": null,
+      "medium_normal": null
+    },
+    "supported_count": null,
+    "supported_overall": null
+  },
+  "H2": {
+    "by_scenario": {
+      "high_high": null,
+      "high_normal": null,
+      "low_high": null,
+      "low_normal": null,
+      "medium_high": null,
+      "medium_normal": null
+    },
+    "supported_count": null,
+    "supported_overall": null
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "scope": "Local sequential build_estimate calls with a fixed empty queue",
+  "python": "3.12.14",
+  "platform": "Windows",
+  "arrival": "2026-12-18T09:00:00+05:00",
+  "order": {
+    "customer": {
+      "name": "Timing fixture",
+      "contact": null
+    },
+    "requested_date": "2027-02-03",
+    "items": [
+      {
+        "product_type": "chair",
+        "dimensions_mm": {
+          "width": 450,
+          "height": 650,
+          "depth": 700
+        },
+        "material": "solid_wood",
+        "finish": "painted",
+        "color": null,
+        "quantity": 1,
+        "options": [],
+        "product_parameters": {
+          "armrests": true,
+          "back_style": "solid"
+        },
+        "coating_min_drying_hours": 48.0
+      }
+    ],
+    "allow_backorder": false
+  },
+  "profile": "wooden-chair-reference-v1",
+  "profile_digest": "482802ed422fc52eb1c4a3d792643220ff4c943ccd5ea8810b1a9580e545ec2f",
+  "engine": "SimPy 4.1.1",
+  "mode": "learned_durations_deterministic_schedule",
+  "model": "RandomForestRegressor",
+  "model_sha256": "136584847ae9783b9fdc91fbffa911af781a9226acb6ef0b7bf4c132c4ceda41",
+  "calls": 200,
+  "schedules_per_call": 1,
+  "total_simpy_schedules": 200,
+  "identical_completion_timestamps": true,
+  "last_packing": "2026-12-21T09:05:25.699740+05:00",
+  "cold_first_call_seconds": 0.607526,
+  "warm_median_seconds": 0.034618,
+  "total_wall_seconds": 7.05469,
+  "offline_batch_within_ten_seconds": true,
+  "single_http_request_with_200_runs_verified": false,
+  "date_confidence_interval_days": null,
+  "limitations": [
+    "The timer includes first model load. Input preparation, network and database work are excluded.",
+    "This measures repeated deterministic computation for one painted chair with no backlog.",
+    "The manager API still runs one schedule per request. This diagnostic cannot certify the 200-run HTTP target.",
+    "Identical dates show repeatability only. They cannot establish convergence, a 0.5-day interval or real order accuracy."
+  ]
+}

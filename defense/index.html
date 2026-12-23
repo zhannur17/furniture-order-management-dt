@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173f2e">
+<title>Sylva Twin · Forecast evaluation</title>
+<style>
+:root{color-scheme:light;--ink:#172e23;--green:#173f2e;--muted:#50655b;--line:#dce5dd;--paper:#fff;--ground:#f4f6f3;--accent:#21694c;--soft:#e6f0e9;--ochre:#906423}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #5e97c2;outline-offset:4px}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.wrap{width:min(1120px,92%);margin:auto}
+.top,nav,.brand,.status,.tools,.row,footer,.head,.intro,.name,.key,.findings{display:flex;align-items:center}
+.top,.tools,.head,footer,.intro{justify-content:space-between;gap:18px}
+.top{padding:18px 0}
+.brand,nav a,.primary{text-decoration:none}
+.brand{font-size:23px;letter-spacing:-1px;font-weight:720;color:var(--green);gap:10px}
+.icon{width:39px;height:39px;background:var(--green);border-radius:11px;padding:6px}
+nav{gap:23px}
+nav a{font-size:14px;font-weight:550;color:var(--muted)}
+nav a:hover{color:var(--accent);text-decoration:underline}
+.status,.label{font-size:12px;font-weight:650}
+.status{gap:7px;padding:6px 10px;border-radius:20px;background:#f7f1e6;color:#704911}
+.status:before,.name i{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.status.up{background:var(--soft);color:var(--accent)}
+main{padding:34px 0 0}
+.intro{margin-bottom:24px}
+.label{letter-spacing:1.6px;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(30px,3vw,40px);line-height:1.15;font-weight:660;letter-spacing:-.05em;margin:5px 0 9px}
+h2{font-size:20px;letter-spacing:-.025em;line-height:1.3;font-weight:650}
+h3{font-size:16px;letter-spacing:-.02em}
+.sub,.small,.note,footer{color:var(--muted)}
+.primary{display:inline-flex;align-items:center;gap:14px;font-size:15px;font-weight:600;background:var(--green);padding:12px 18px;color:white;border-radius:10px;white-space:nowrap}
+.primary:hover{background:var(--accent)}
+.primary span{font-size:20px;line-height:1}
+.banner{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;border-radius:16px;background:var(--green);padding:22px 28px;position:relative;overflow:hidden;color:white}
+.banner>div{padding-right:18px;position:relative}
+.banner>div+div{border-left:1px solid #ffffff37;padding-left:28px}
+.banner b{display:block;font-size:clamp(24px,2.8vw,32px);letter-spacing:-.04em;font-weight:620;line-height:1.2}
+.banner span{display:block;color:#d0e8d8;margin-top:4px;font-size:14px}
+.banner svg{position:absolute;right:22px;bottom:-9px;height:120px;opacity:.56}
+.box{border:1px solid var(--line);background:white;padding:24px 28px;border-radius:16px;margin-top:18px}
+.head{padding-bottom:17px;border-bottom:1px solid var(--line)}
+.head p{margin-top:4px}
+.small,footer,.note{font-size:13px}
+.tools{gap:10px;font-size:13px;font-weight:600}
+select{cursor:pointer;background:white;border:1px solid #bbcbbf;border-radius:9px;color:var(--ink);padding:10px;font:inherit}
+.chart{display:grid;gap:0 34px;grid-template-columns:1.05fr 1.4fr 1.4fr}
+.chart>*{padding:14px 0}
+.chart .col{font-size:13px;font-weight:650;display:flex;gap:6px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;padding:18px 0 8px}
+.col span{font-size:12px;color:var(--muted);font-weight:400}
+.name{font-size:14px;font-weight:620;gap:10px}
+.name i{background:var(--color);width:10px;height:10px}
+.method{display:contents;--color:#247455}
+.method.b1{--color:#aa7235}
+.method.b2{--color:#6b7f94}
+.cell{display:flex;align-items:center;gap:10px}
+.cell b{width:64px;flex:none;text-align:right;font-weight:600}
+.track{height:12px;border-radius:4px;background:#edf1ec;flex:auto;overflow:hidden}
+.fill{height:100%;background:var(--color);border-radius:inherit;transition:width .24s ease}
+.mobile{display:none}
+.key{margin:6px 0 16px;flex-wrap:wrap;gap:6px 25px}
+.note{background:#f2f6f2;padding:13px 16px;border-radius:9px;color:var(--green);font-size:14px}
+.grid{display:grid;gap:18px;grid-template-columns:1fr 1fr}
+.grid p{font-size:14px;color:var(--muted);margin:10px 0 0}
+.findings{gap:12px;margin-top:14px;font-size:14px}
+.pill{display:inline-block;white-space:nowrap;background:var(--soft);padding:5px 9px;color:var(--accent);border-radius:7px;font-size:13px;font-weight:650}
+.pill.warn{background:#f7f1e6;color:#79511c}
+.box a{font-weight:550}
+details{margin:18px 0;border-top:1px solid var(--line);padding:18px 2px 0}
+summary{cursor:pointer;font-weight:620}
+details p{font-size:14px;color:var(--muted);margin-top:10px;max-width:95ch}
+code{overflow-wrap:anywhere}
+footer{padding:8px 0 30px;flex-wrap:wrap}
+@media(max-width:990px){.banner svg{display:none}.chart{gap:0 18px}.top{flex-wrap:wrap}.head{flex-wrap:wrap}.grid{grid-template-columns:1fr;gap:0}.banner>div+div{padding-left:20px}}
+@media(max-width:750px){.wrap{width:92%}.top{gap:12px}nav{order:3;width:100%;gap:15px;flex-wrap:wrap}nav a{font-size:13px}main{padding-top:24px}.intro{align-items:start;flex-direction:column}.banner,.box{padding:18px}.banner{gap:10px}.banner>div{padding-right:0}.banner>div+div{padding-left:10px}.banner b{font-size:clamp(19px,4.7vw,26px)}.banner span{font-size:12px}.chart{display:block}.chart .col{display:none}.method{display:block;padding:12px 0}.method+.method{border-top:1px solid var(--line)}.mobile{display:block;width:86px;font-size:12px;color:var(--muted)}.cell{margin-top:6px;gap:6px}.cell b{font-size:14px;width:53px}.tools{align-items:start;flex-direction:column;width:100%;gap:5px}.tools select{width:100%}.key{display:grid}.findings{align-items:start}.name{font-size:15px}footer{gap:6px}}
+@media(max-width:1160px){.banner svg{display:none}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+@media print{body{background:white}.wrap{width:100%}.banner{color:var(--green);background:white;border:1px solid var(--line)}.banner span{color:var(--muted)}.primary,nav,.status,.banner svg{display:none}.box{break-inside:avoid}.track{print-color-adjust:exact}}
+.policies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:18px}
+.policies b{display:block;font-size:26px;font-weight:610;letter-spacing:-.03em}
+.policies .track{margin:10px 0 8px;position:relative;height:10px}
+.policies .track:after{content:"";position:absolute;top:0;bottom:0;left:var(--target);width:2px;background:#172e23}
+.policies .fill{background:#317354}
+.policies small{color:var(--muted);font-size:13px}
+.example{display:grid;grid-template-columns:repeat(auto-fit,minmax(144px,1fr));gap:12px;margin-top:15px}
+.example div{padding:14px;border:1px solid var(--line);border-radius:10px}
+.example b{display:block;font-size:18px;font-weight:620}
+.example div:first-child{background:var(--soft)}
+@media(max-width:640px){.policies{grid-template-columns:1fr;gap:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="/#new"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7" stroke-linecap="round"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3M3 11a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-3a2 2 0 0 0-4 0v1H5v-1a2 2 0 0 0-2-2ZM5 18v2m14-2v2"/></svg>Sylva Twin</a>
+    <nav aria-label="Application"><a href="/#orders">Orders &amp; 3D twin</a><a href="/#factory">Factory status</a><a href="/ml/">Model research</a><a href="/docs">API docs</a></nav>
+    <span id="health" class="status" role="status">Checking API</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div>
+      <div class="label">Workshop study · Solid wood chairs</div>
+      <h1>Order completion forecasts</h1>
+      <p class="sub">200 SimPy runs per P80 forecast · paired with an independent chair emulator. <a href="./chair-replay.html">Explore the 100-chair example</a></p>
+    </div>
+    <a class="primary" href="/#new">Create order <span aria-hidden="true">→</span></a>
+  </div>
+  <section class="banner" aria-label="Full study">
+    <svg aria-hidden="true" viewBox="0 0 150 134" fill="none" stroke="#b4dabb" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M6 104l62 27 76-39-60-24zM36 91V12l45-9v53m-45-44 7 2 45-9-7-2m7 2v51m-45-42v42M43 33l45-11M48 14v16m34-23v15M44 42l44-11m-45 6 45-11"/>
+      <path d="M36 54l51-12 38 19-48 19zM36 54v7l41 26 48-19v-7M77 80v7m-41-26v39l6 2 1-37m12 8v-6l48-17m-29 35v37l6-2 2-35m34-14 1 30 6-2 2-31M83 84v3l5 1V76M42 93l31 22m10-4 33-16M16 47l13 9M65 127l26-11" />
+    </svg>
+    <div><b id="sample">—</b><span>Simulated orders scored</span></div>
+    <div><b>6 scenarios</b><span>3 loads × 2 disruption levels</span></div>
+    <div><b id="paired">30 × 200</b><span>Replications × orders scored per stream</span></div>
+  </section>
+  <section class="box" aria-labelledby="comparison">
+    <div class="head">
+      <div><h2 id="comparison">Forecast comparison</h2><p class="small" id="scope">Saved study results · 1–6 chairs per order</p></div>
+      <label class="tools">Scenario <select id="scenario"><option value="all">All six scenarios</option></select></label>
+    </div>
+    <noscript>Enable JavaScript to explore the saved study results.</noscript>
+    <div class="chart" id="chart" role="group" aria-label="Method comparison">
+      <div class="col">Method</div>
+      <div class="col">Mean absolute error <span>Workdays ↓</span></div>
+      <div class="col">Ready by promised date <span>Share ↑</span></div>
+    </div>
+    <div class="key small"><span><b>B1</b> Historical average plus a 20% buffer</span><span><b>B2</b> Static station capacity and booked work</span></div>
+    <p class="note" id="insight" role="status"></p>
+  </section>
+  <section class="box" aria-labelledby="policy-title">
+    <h2 id="policy-title">Ready by the forecast date</h2>
+    <p class="small">The scenario filter applies here too. Markers show nominal 80% and 90% coverage. Errors below use calendar days.</p>
+    <div class="policies">
+        <div style="--target:105%">Mean<b id="share-mean">—</b>
+          <div class="track"><div id="bar-mean" class="fill"></div></div><small id="mae-mean"></small></div>
+        <div style="--target:80%">P80 · manager policy<b id="share-p80">—</b>
+          <div class="track"><div id="bar-p80" class="fill"></div></div><small id="mae-p80"></small></div>
+        <div style="--target:90%">P90<b id="share-p90">—</b>
+          <div class="track"><div id="bar-p90" class="fill"></div></div><small id="mae-p90"></small></div>
+    </div>
+    <details><summary>Can a time allowance improve coverage?</summary>
+      <p id="calibration-result"></p>
+      <p>The allowance comes from the first 15 replications of each scenario. The check uses the remaining 15. This exploratory rule has no effect on manager quotes.</p>
+    </details>
+  </section>
+  <section class="box">
+    <div class="head"><h2>Same order, three forecasts</h2><label class="tools">Case
+      <select id="example-scenario" aria-label="Example scenario"></select></label></div>
+    <p class="small" id="example-info"></p>
+    <div class="example" aria-live="polite">
+      <div>P80 · RF + SimPy<b id="example-twin"></b></div>
+      <div>B1 · Historical<b id="example-B1"></b></div>
+      <div>B2 · Static<b id="example-B2"></b></div>
+      <div>Emulator packing<b id="example-actual"></b></div>
+    </div>
+  </section>
+  <div class="grid">
+    <section class="box"><h2>Hypothesis tests</h2>
+      <div class="findings"><span class="pill" id="h1">H1</span>Lower error than both baselines</div>
+      <div class="findings"><span class="pill warn" id="h2">H2</span>Higher on-time share than both baselines</div>
+      <p id="hypotheses">Counts show the scenarios that supported each hypothesis. The study used paired Wilcoxon tests with Holm correction across 24 comparisons.</p>
+    </section>
+    <section class="box"><h2>Operation model</h2>
+      <p id="model"></p>
+      <p>Replacing both forests with measured group averages left all 180 sampled P80 calendar dates unchanged under the same queue and schedule. The comparison with B1 and B2 cannot isolate a benefit from the forest.</p>
+      <p>The full-order study tests the combined scheduling system. Its simulated results cannot establish accuracy on real customer orders.</p>
+      <p><a href="/ml/">View errors by operation →</a></p>
+    </section>
+  </div>
+  <details>
+    <summary>Study design, timing and source files</summary>
+    <p>The emulator uses independent chair operation data from a UPC case study. A separate composite workshop supplies the forecast. Both systems share the order inputs. Each method is evaluated against the same simulated packing dates. The six scenarios have equal weight. Loads describe offered demand at the saw.</p>
+    <p id="precision"></p>
+    <p id="speed"></p>
+    <p>Read <code>experiments/V4.md</code> for the study design, transfer limitations and reproduction commands. The source list below identifies this snapshot.</p>
+    <ul id="files" class="small"></ul>
+  </details>
+</main>
+<footer class="wrap"><span>Zhannur Meirambek &amp; Ayazhan Orynbasar · SE-2412</span><span>Research prototype · December 2026</span></footer>
+<script src="./evidence.js"></script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const rows=Object.entries(study.scenarios);
+const select=byId('scenario');
+const exampleSelect=byId('example-scenario');
+for(const [id,s] of rows)exampleSelect.add(new Option(s.load+'% · '+s.disruptions+' disruptions',id));
+const fmtDate=date=>new Date(date+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+function showExample(){
+  const e=study.scenarios[exampleSelect.value].example;
+  byId('example-info').textContent='Replication 1, arrival 110 · '+e.quantity+' '+e.finish+' chair'+(e.quantity===1?'':'s')+' · received '+fmtDate(e.accepted)+' · '+e.queue+(e.queue===1?' order':' orders')+' ahead';
+  for(const key of ['twin','B1','B2','actual'])byId('example-'+key).textContent=fmtDate(e[key]);
+}
+exampleSelect.addEventListener('change',showExample);
+for(const [id,s] of rows)select.add(new Option(s.load+'% load · '+s.disruptions+' disruptions',id));
+const methods=[['twin','Random Forest + SimPy'],['B1','B1 · Historical average'],['B2','B2 · Static capacity']];
+const average=values=>values.reduce((total,x)=>total+x,0)/values.length;
+const number=(value,digits)=>value.toLocaleString('en-US',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+const chart=byId('chart');
+const cells=methods.map(([key,name])=>{
+  const row=document.createElement('div');
+  row.className='method '+key.toLowerCase();
+  row.innerHTML='<div class="name"><i></i></div>'+['MAE · days','On time'].map(title=>'<div class="cell"><span class="mobile">'+title+'</span><div class="track" aria-hidden="true"><div class="fill"></div></div><b></b></div>').join('');
+  row.querySelector('.name').append(name);
+  chart.append(row);
+  return Array.from(row.querySelectorAll('.cell'));
+});
+function update(){
+  if(select.value!=='all')exampleSelect.value=select.value;
+  showExample();
+  const group=select.value==='all'?rows:rows.filter(([id])=>id===select.value);
+  const scores=methods.map(([key])=>[0,1].map(i=>average(group.map(([,s])=>s.methods[key][i]))));
+  scores.forEach((values,i)=>values.forEach((value,j)=>{
+    const cell=cells[i][j];
+    cell.querySelector('.fill').style.width=(value*(j===0?100/Math.max(.001,...scores.map(r=>r[0])):100))+'%';
+    cell.querySelector('b').textContent=j===0?number(value,3):number(value*100,1)+'%';
+    cell.querySelector('b').setAttribute('aria-label',j===0?number(value,3)+' working days of mean absolute error':number(value*100,1)+'% on time');
+  }));
+  byId('scope').textContent='Saved results · '+number(study.paired*study.cases*group.length,0)+' simulated orders · 1–6 chairs each';
+  const coverage=scores[0][1];
+  const cal=study.calibration[select.value==='all'?'overall':select.value];
+  const a=cal.p80, b=cal.p80_plus_buffer;
+  byId('calibration-result').textContent='On '+number(a.n,0)+' held-out emulator orders, adding '+study.calibration.days+' calendar days changed coverage from '+number(100*a.on_time_share,1)+'% to '+number(100*b.on_time_share,1)+'%. Mean absolute error changed from '+number(a.mae_calendar_days,2)+' to '+number(b.mae_calendar_days,2)+' calendar days.';
+  byId('insight').textContent='By the P80 date, '+number(coverage*100,1)+'% of these emulator orders had finished. The 80% target refers to the simulated forecast distribution. Customer-order accuracy remains unverified.';
+  for(const policy of ['mean','p80','p90']){
+    const values=group.map(([,s])=>s.policies[policy]);
+    const share=average(values.map(v=>v[1]));
+    byId('share-'+policy).textContent=number(share*100,1)+'%';
+    byId('mae-'+policy).textContent=number(average(values.map(v=>v[0])),2)+' calendar days MAE';
+    byId('bar-'+policy).style.width=(100*share)+'%';
+  }
+
+}
+select.addEventListener('change',update);
+update();
+byId('sample').textContent=number(study.paired*study.cases*rows.length,0);
+byId('paired').textContent=study.paired+' × '+study.cases;
+for(const h of ['H1','H2']){
+  const el=byId(h.toLowerCase());
+  el.textContent=h+' · '+(study.complete?study.levels[h]+' / '+rows.length:'Pilot');
+  el.classList.toggle('warn',!study.complete||study.levels[h]<4);
+}
+if(!study.complete)byId('hypotheses').textContent='Pilot sample only. Decisions require the full 36,000 orders. The paired tests use Wilcoxon with Holm correction.';
+const m=study.stage;
+byId('model').textContent='On '+m.test_observations+' held-out measurements, the mean absolute error was '+number(m.rf_mae_minutes,3)+' minutes for Random Forest and '+number(m.group_mean_mae_minutes,3)+' minutes for the group mean.';
+const t=study.latency;
+byId('speed').textContent=t.requests+' isolated local HTTP requests with '+t.simulations_per_request+' simulations each and 1–6 chairs took up to '+number(t.max_seconds,3)+' s (P95 '+number(t.p95_seconds,3)+' s). A separate 1,000-chair request took '+number(t.separate_1000_painted_chairs_seconds,3)+' s. These checks used SQLite and an empty queue.';
+byId('precision').textContent=study.precision_pass+' of '+study.checked+' catalog cases met the 12-hour sampling interval target at 200 runs. Four cases crossed shift closures. Each met the target in an independent 6,400-run check. The manager still receives a 200-run estimate with a review warning when needed.';
+for(const path of Object.keys(study.provenance)){
+  const item=document.createElement('li'),code=document.createElement('code');
+  code.textContent=path;item.append(code);byId('files').append(item);
+}
+async function health(){
+  const el=byId('health');
+  try{
+    const reply=await fetch('/api/health',{cache:'no-store',signal:AbortSignal.timeout(5000)});
+    if(!reply.ok||(await reply.json()).status!=='ok')throw Error();
+    el.classList.add('up');el.textContent='API online';
+  }catch{el.classList.remove('up');el.textContent='API unavailable'}
+}
+health();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)health()});
+</script>
+</body>
+</html>
