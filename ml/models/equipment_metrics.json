@@ -1,0 +1,64 @@
+{
+  "observations": 342,
+  "test_observations": 72,
+  "test_mae_minutes": 2.1211187357552315,
+  "mean_mae_minutes": 2.1194444444444445,
+  "legacy_mae_minutes": 19.92732612037037,
+  "per_operation": {
+    "cutting": {
+      "observations": 152,
+      "test_observations": 32,
+      "test_mae_minutes": 1.6902894590308772,
+      "mean_mae_minutes": 1.69375,
+      "legacy_mae_minutes": 10.6908825
+    },
+    "assembly": {
+      "observations": 76,
+      "test_observations": 16,
+      "test_mae_minutes": 1.6607630020836996,
+      "mean_mae_minutes": 1.6583333333333332,
+      "legacy_mae_minutes": 8.88844416666666
+    },
+    "painting": {
+      "observations": 114,
+      "test_observations": 24,
+      "test_mae_minutes": 3.002461593835392,
+      "mean_mae_minutes": 2.994444444444444,
+      "legacy_mae_minutes": 39.60183891666667
+    }
+  },
+  "training_observations": 270,
+  "split": "Group by measurement column across all devices. Train C:AF (1-30), test AG:AN (31-38). No timestamps supplied.",
+  "baseline": "Mean per device on training columns only.",
+  "legacy_comparison": "Diagnostic only. Previous before-scenario stage RF times adjusted for the reference armchair and device factors from all 38 columns, including test. This is not an independent benchmark.",
+  "legacy_chair_factors": {
+    "cutting": 0.25,
+    "assembly": 0.8333333333333334,
+    "painting": 0.25
+  },
+  "source": "https://doi.org/10.5281/zenodo.18778397",
+  "workbook_sha256": "f6f789971a4ce21de0283e31192f4d6465664dbce72ec6707cc74f3ed5fde1a4",
+  "data_sha256": "663e73a5f00f61fc598071f63f7288b918c708085b30f0f13cec782539cc1edd",
+  "target": "Service minutes per source job. No product, order size or order completion labels.",
+  "features": [
+    "operation",
+    "device_id"
+  ],
+  "estimator": "RandomForestRegressor",
+  "n_estimators": 200,
+  "random_state": 42,
+  "sklearn": "1.7.2",
+  "refit_observations": 342,
+  "refit_device_minutes": {
+    "band_saw": 25.924319420762817,
+    "table_saw": 29.380795064186383,
+    "miter_saw": 32.31387221298284,
+    "planer": 39.479486081970364,
+    "nail_gun_1": 18.21048391077723,
+    "nail_gun_2": 22.33195385742221,
+    "spray_gun_1": 44.68814024824302,
+    "spray_gun_2": 47.80079884385869,
+    "spray_gun_3": 46.740584088403104
+  },
+  "end_to_end_accuracy_verified": false
+}

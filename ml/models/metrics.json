@@ -1,0 +1,80 @@
+{
+  "trained_at_utc": "2026-12-17T10:07:36.657423+00:00",
+  "model": "RandomForestRegressor",
+  "parameters": {
+    "n_estimators": 200,
+    "max_depth": 6,
+    "min_samples_leaf": 2,
+    "random_state": 42
+  },
+  "stage_model": {
+    "training_observations": 336,
+    "test_observations": 126,
+    "source_paired_rows": 231,
+    "expanded_observations": 462,
+    "rf_mae_minutes": 5.318598545188454,
+    "group_mean_mae_minutes": 5.200208333333331,
+    "per_operation": {
+      "assembly": {
+        "test_n": 18,
+        "rf_mae_minutes": 0.4239245592070099,
+        "group_mean_mae_minutes": 0.43900462962962966
+      },
+      "cutting": {
+        "test_n": 18,
+        "rf_mae_minutes": 4.052970953745904,
+        "group_mean_mae_minutes": 4.016134259259259
+      },
+      "drying": {
+        "test_n": 18,
+        "rf_mae_minutes": 30.230038920730003,
+        "group_mean_mae_minutes": 30.098981481481474
+      },
+      "packing": {
+        "test_n": 18,
+        "rf_mae_minutes": 0.8288764743035953,
+        "group_mean_mae_minutes": 0.4037962962962965
+      },
+      "painting": {
+        "test_n": 18,
+        "rf_mae_minutes": 0.6430278399709981,
+        "group_mean_mae_minutes": 0.6482638888888891
+      },
+      "puttying": {
+        "test_n": 18,
+        "rf_mae_minutes": 0.29659367156904765,
+        "group_mean_mae_minutes": 0.2953472222222222
+      },
+      "sanding": {
+        "test_n": 18,
+        "rf_mae_minutes": 0.7547573967926139,
+        "group_mean_mae_minutes": 0.4999305555555552
+      }
+    }
+  },
+  "whole_production_order_model": {
+    "eligible_production_orders": 24,
+    "excluded_internal_records": 3,
+    "chronological_cutoff": "2023-06-01",
+    "train_completed_before_cutoff": 13,
+    "test_started_on_or_after_cutoff": 7,
+    "purged_orders_spanning_cutoff": 4,
+    "shared_sales_orders": 0,
+    "rf_mae_calendar_days": 25.774841836734687,
+    "training_median_baseline_days": 49.0,
+    "median_baseline_mae_calendar_days": 25.285714285714285,
+    "unseen_test_item_types": [
+      "banquette",
+      "dining side chair",
+      "stand"
+    ],
+    "target": "First machining posting to last packing posting for one production item/batch; not full customer delivery.",
+    "drying_observability": "No separate drying events; paint-to-pack gaps are NOT drying labels.",
+    "validation_status": "Experimental: seven test cases, no reliable generalization claim."
+  },
+  "end_to_end_hybrid_accuracy": "Not measured: no matched factory resources/calendar/curing records.",
+  "data_sha256": {
+    "lead_time_pairs.csv": "615e24c7983cdb4c7448c815874402fceedb10f7b6ccf1f2d5a1a7953d561efb",
+    "order_paths.csv": "01c3461830f6dcafc1a5baf3d092a8e2647ab4e31a3f3c5df03d0855ed9688b0"
+  }
+}

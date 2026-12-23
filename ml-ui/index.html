@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sylva Twin · Trained forecast</title>
+  <link rel="stylesheet" href="style.css?v=english1">
+  <script src="app.js?v=english1" defer></script>
+</head>
+<body>
+  <aside>
+    <a class="brand" href="/">◈ Sylva Twin</a>
+    <p class="overline">LOCAL LABORATORY</p>
+    <a class="active" href="/ml/">Forecast and digital twin</a>
+    <a href="/">Create order</a>
+    <a href="/#orders">Application orders</a>
+    <a href="/#factory">Factory capacity</a>
+    <a href="/api/docs" target="_blank" rel="noopener">API documentation ↗</a>
+    <div class="side-note">Random Forest × SimPy<br>Two trained models.<br>One schedule calculation.</div>
+  </aside>
+  <main>
+    <header>
+      <div><p class="overline">SYLVA TWIN / ML PREVIEW</p><h1>Model and digital twin inspector</h1><p class="muted">Managers should use the main order form. This page inspects models and workshop scenarios.</p></div>
+      <span class="badge">Local · experimental</span>
+    </header>
+    <div class="notice"><strong>Accuracy is currently limited.</strong> The duration model was evaluated on 7 routes and did not outperform the median baseline. Painting appears in the source routes; separate drying appears only in stage measurements from another factory. You specify the minimum coating hold.</div>
+    <div class="notice" id="capacity-status">A calendar calculation requires documented workshop capacity.</div>
+    <div class="workspace">
+      <section class="card">
+        <h2>Trial order</h2>
+        <form id="form">
+          <label>Calculation start · Almaty<input id="start" type="datetime-local" required></label>
+          <div class="two">
+            <label>Production scenario<select id="scenario"><option value="before">Before improvements</option><option value="after">After improvements</option></select></label>
+            <label>Minimum drying time, hours<input id="drying" type="number" min="1" max="720" value="48" required></label>
+          </div>
+          <p class="hint">48 hours is an example setting, not a learned coating requirement.</p>
+          <label>Identical orders sharing the queue<input id="repetitions" type="number" min="1" max="5000" value="1" required></label>
+          <p class="hint">To inspect a large workload, enter 1000 or 1001. All orders arrive simultaneously and share resources. This is a SimPy scenario, not actual training records. Preview limit: 5,000 units in total.</p>
+          <div id="items"></div>
+          <button id="add" class="secondary" type="button">+ Add item</button>
+          <details>
+            <summary>Workshop resources</summary>
+            <p class="hint">Each active workstation has a worker. Drying occupies a space without a worker. Mon–Fri 09:00–17:00; drying runs around the clock.</p>
+            <div id="capacities" class="two"></div>
+          </details>
+          <p class="hint">“Source quantity” is a separate ML feature: its units in the log are unverified. “Units” determine the SimPy workload.</p>
+          <button id="submit" type="submit">Calculate with trained model →</button>
+          <p id="error" role="alert"></p>
+        </form>
+      </section>
+      <section class="card result">
+        <div class="section-head"><h2>Order result</h2><span id="order-id" class="muted"></span></div>
+        <p id="empty" class="muted">Select a product and press “Calculate”. Actual outputs from saved models will appear here.</p>
+        <div id="result" hidden>
+          <div class="date-grid"><div class="chosen"><small id="result-caption">Scenario estimate · not a customer commitment</small><strong id="final-date"></strong></div></div>
+          <p class="hint" id="pipeline-note">The model predicts operation durations; the twin schedules each unit in the shared queue. The date is the completion of the last packing operation.</p>
+          <div id="batch-summary" class="notice" hidden></div>
+          <h3>What the stage model learned</h3><div id="stages" class="stage-grid"></div>
+          <h3>Production route</h3>
+          <div class="scrub"><label>Schedule preview, not actual workshop state<input id="time" type="range" min="0" max="1000" value="0"></label><strong id="time-label"></strong></div>
+          <div id="twin" class="twin"></div>
+          <p class="hint">The digital twin diagram shows calculated station occupancy. This is a 2D view without an equipment connection.</p>
+          <details><summary>All stages and dates</summary><div class="table-wrap"><table><thead><tr><th>Item</th><th>Stage</th><th>Start</th><th>Finish</th></tr></thead><tbody id="timeline"></tbody></table></div></details>
+          <button id="download" class="secondary" type="button">Download result JSON</button>
+        </div>
+      </section>
+    </div>
+    <section class="card">
+      <h2>Training evaluation</h2>
+      <p class="muted">MAE is the mean absolute error on held-out data. Lower is better.</p>
+      <div id="metrics" class="metrics"></div>
+      <div class="sources">
+        <p><strong>Stage model:</strong> <a href="https://zenodo.org/records/18778397" target="_blank" rel="noopener">Zenodo · CC BY 4.0 ↗</a><br>231 measurement pairs → 462 observations. Features: operation and scenario. These are not customer order histories.</p>
+        <p><strong>Duration model:</strong> <a href="https://www.kaggle.com/datasets/engamohammed/production-timing" target="_blank" rel="noopener">Production timing · CC0 ↗</a><br>24 selected routes. Target: first processing → last packing of a product / batch. This is not the delivery duration of a whole customer order.</p>
+      </div>
+    </section>
+    <section class="card"><h2>Saved trial calculations</h2><p class="hint">Stored locally in SQLite and available after restart. They are not added to the training dataset.</p><div id="history"></div></section>
+    <footer>The application and ML catalogues differ. ML is available only for trained product types. Pressing the button does not start new training.</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,69 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.18778397",
+  "source_range": "Lead_Time_Paired Data!B21:AH27",
+  "data_sha256": "615e24c7983cdb4c7448c815874402fceedb10f7b6ccf1f2d5a1a7953d561efb",
+  "target": "before_minutes_per_unit",
+  "features": [
+    "operation"
+  ],
+  "model": "RandomForestRegressor",
+  "sklearn": "1.7.2",
+  "training_observations": 175,
+  "test_observations": 56,
+  "refit_observations": 231,
+  "split": "Sample indices 1 to 25 train, 26 to 33 test. No timestamps or linked order IDs.",
+  "test_mae_minutes": 2.994368986356822,
+  "mean_mae_minutes": 2.9923357142857134,
+  "per_operation": {
+    "cutting": {
+      "mean_minutes": 84.85939393939394,
+      "prediction_minutes": 84.86328132839216,
+      "service_cv": 0.005451381507253253,
+      "test_mae_minutes": 0.3974999999999991,
+      "mean_mae_minutes": 0.3974999999999991
+    },
+    "assembly": {
+      "mean_minutes": 34.800909090909094,
+      "prediction_minutes": 34.804211336084144,
+      "service_cv": 0.01168991604123495,
+      "test_mae_minutes": 0.34999999999999964,
+      "mean_mae_minutes": 0.34999999999999964
+    },
+    "puttying": {
+      "mean_minutes": 3.826363636363636,
+      "prediction_minutes": 3.826654433828803,
+      "service_cv": 0.0953478994193011,
+      "test_mae_minutes": 0.3717796241778687,
+      "mean_mae_minutes": 0.3720000000000001
+    },
+    "sanding": {
+      "mean_minutes": 11.888484848484849,
+      "prediction_minutes": 11.893077632390906,
+      "service_cv": 0.035450834516653304,
+      "test_mae_minutes": 0.37354015420612585,
+      "mean_mae_minutes": 0.37090000000000023
+    },
+    "painting": {
+      "mean_minutes": 26.733939393939394,
+      "prediction_minutes": 26.736726674535802,
+      "service_cv": 0.031767266022764064,
+      "test_mae_minutes": 0.7462499999999999,
+      "mean_mae_minutes": 0.7462499999999999
+    },
+    "drying": {
+      "mean_minutes": 240.2630303030303,
+      "prediction_minutes": 240.65319687956628,
+      "service_cv": 0.09702836730887848,
+      "test_mae_minutes": 18.412658322781375,
+      "mean_mae_minutes": 18.399249999999995
+    },
+    "packing": {
+      "mean_minutes": 9.84,
+      "prediction_minutes": 9.842124314177202,
+      "service_cv": 0.03469732318306127,
+      "test_mae_minutes": 0.30885480333238724,
+      "mean_mae_minutes": 0.3104500000000001
+    }
+  },
+  "end_to_end_accuracy_verified": false
+}
