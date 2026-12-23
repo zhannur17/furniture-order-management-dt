@@ -1,0 +1,53 @@
+{
+  "scope": "One 100-chair order. Empty queues. Simulated outcomes only.",
+  "start": "2026-12-23 15:54:17.118421+05:00",
+  "hold_hours": 24.0,
+  "deployed_empty_queue_p80": "2027-01-13T14:24:07.264983+05:00",
+  "first_seed": 2026122300,
+  "normal": {
+    "trials": 200,
+    "p50": "2027-01-21",
+    "p80": "2027-01-21",
+    "p90": "2027-01-22",
+    "p80_calendar_days": 29,
+    "finished_by_twin_date": 0,
+    "packing_dates": {
+      "2027-01-20": 7,
+      "2027-01-21": 170,
+      "2027-01-22": 18,
+      "2027-01-25": 5
+    },
+    "events": {
+      "material_delays": 5,
+      "reworks": 3185,
+      "breakdowns": 96,
+      "setups": 3816,
+      "tunnel_batches": 0,
+      "air_dry_holds": 20000
+    }
+  },
+  "high": {
+    "trials": 200,
+    "p50": "2027-01-21",
+    "p80": "2027-01-22",
+    "p90": "2027-01-25",
+    "p80_calendar_days": 30,
+    "finished_by_twin_date": 0,
+    "packing_dates": {
+      "2027-01-20": 20,
+      "2027-01-21": 108,
+      "2027-01-22": 48,
+      "2027-01-25": 19,
+      "2027-01-26": 3,
+      "2027-01-27": 2
+    },
+    "events": {
+      "material_delays": 29,
+      "reworks": 3185,
+      "breakdowns": 178,
+      "setups": 3854,
+      "tunnel_batches": 0,
+      "air_dry_holds": 20000
+    }
+  }
+}

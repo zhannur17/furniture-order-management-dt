@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>100 chairs · Sylva Twin evaluation</title>
+<style>
+:root{--ink:#18392e;--muted:#50675d;--paper:#fff;--ground:#f3f6f2;--border:#d9e3da;--pine:#16563f;--gold:#f6ce73}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header{max-width:1060px;margin:auto;padding:0 26px}main{padding-bottom:48px}
+header,nav,.topline,.bar,.comparison{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header{padding-block:24px}nav{flex-wrap:wrap;gap:16px}nav a{font-size:14px}
+a{color:#155d46;text-underline-offset:3px}a:hover{color:#913f18}a:focus-visible,summary:focus-visible{outline:3px solid #cb8a32;outline-offset:3px}
+header strong{font-size:21px;letter-spacing:-.6px;white-space:nowrap}
+section,details{padding:26px 30px;border-radius:18px;border:1px solid var(--border);background:var(--paper);margin-top:16px}
+h1,h2,p{margin:0}h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.044em;line-height:1.08;margin:13px 0}
+h2{font-size:21px;line-height:1.27;letter-spacing:-.4px;margin-bottom:12px}
+p{color:var(--muted);margin-top:10px}small{color:var(--muted);display:block;font-size:14px;margin-top:10px}
+.eyebrow{font-weight:700;text-transform:uppercase;letter-spacing:.11em;font-size:12px}
+.hero{margin-top:0;background:linear-gradient(115deg,#10372c,#19583f);color:white;border:0;padding:38px}
+.hero .eyebrow{color:#d5e9cc}.hero p{max-width:680px;color:#e1eee7}.topline{align-items:start}.pill{border:1px solid #91b49b;color:#e4f8e6;font-size:13px;padding:4px 12px;border-radius:50px}
+.result{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px;border-top:1px solid #547964;padding-top:22px;margin-top:28px}
+.result b{display:block;font-size:clamp(23px,3.1vw,35px);line-height:1.2;letter-spacing:-.035em;margin-bottom:4px}
+.result div:first-child b{color:var(--gold)}.result span{font-size:14px;color:#dce9e2}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bar{display:grid;grid-template-columns:80px minmax(0,1fr) 62px;gap:10px;margin-top:12px;font-size:14px}
+.bar b{text-align:right}.bar i{height:12px;border-radius:4px;background:linear-gradient(to right,var(--fill,#407e66) var(--part),#edf2ed var(--part))}
+.comparison{border-bottom:1px solid #e4eae3;padding:9px 0;font-size:14px}.comparison b{white-space:nowrap}.chosen{color:#11643d}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:18px 0}.days div{background:#edf3ed;padding:13px 5px;border-radius:9px;text-align:center}
+.days span{display:block;font-size:13px}.days b{display:block;font-size:22px;line-height:1.4;letter-spacing:-.04em}
+.days .base{background:var(--pine);color:white}summary{cursor:pointer;font-weight:650}
+li{margin-top:9px;color:var(--muted)}.foot{font-size:14px;padding:15px 6px}
+@media(max-width:740px){main,header{padding-inline:14px}header,.topline{flex-wrap:wrap;gap:10px}.hero,section,details{padding:20px}.split{display:block}.result{grid-template-columns:1fr 1fr;gap:16px}.result div:first-child{grid-column:1/-1}.days{grid-template-columns:repeat(4,1fr)}.days b{font-size:18px}nav{gap:12px}}
+@media print{body{background:white}header nav{display:none}.hero,.days .base{background:#edf3ed;color:#173f2e}.hero p,.hero .eyebrow,.result span,.result div:first-child b,.pill{color:inherit}section,details{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><strong>Sylva Twin</strong><nav><a href="/#orders">Orders</a><a href="/#factory">Factory status</a><a href="/ml/">Model research</a><a href="./">Historical study</a></nav></header>
+<main>
+<section class="hero">
+<div class="topline"><span class="eyebrow">Research workshop · Saved replay</span><span class="pill">200 SimPy runs</span></div>
+<h1>100 painted chairs</h1>
+<p>Solid wood, armrests and solid backs. The simulation starts on 23 December 2026 at 15:54 in Almaty with six other units in the queue. Materials are ready.</p>
+<div class="result">
+<div><b>13 Jan 2027</b><span>P80 final packing date</span></div>
+<div><b>21 days</b><span>Calendar date difference</span></div>
+<div><b>189 of 200</b><span>Runs packed by that date</span></div>
+</div>
+</section>
+<section>
+<h2>Why cutting sets the pace</h2>
+<p>The original data give 84.86 minutes for the full cutting stage of a reference unit. A single saw operation covers only part of this estimate. The chair dimensions reduce the nominal cutting time to 77.38 minutes before machine assignment.</p>
+<p>Each of two operators has 380 productive minutes per weekday after a 50-minute break and 50 minutes of setup. At 760 combined minutes a day, cutting alone needs about 10.2 full shifts. Assembly and coating can start while later chairs are still being cut.</p>
+</section>
+<div class="split">
+<section>
+<h2>Resource hours by stage</h2>
+<small>Combined occupied hours in the selected P80 run</small>
+<div class="bar">Cutting<i style="--part:100%;--fill:#b7761c"></i><b>131.97</b></div>
+<div class="bar">Assembly<i style="--part:36.54%"></i><b>48.22</b></div>
+<div class="bar">Puttying<i style="--part:4.49%"></i><b>5.93</b></div>
+<div class="bar">Sanding<i style="--part:13.6%"></i><b>17.95</b></div>
+<div class="bar">Painting<i style="--part:30.73%"></i><b>40.56</b></div>
+<div class="bar">Tunnel<i style="--part:30.63%"></i><b>40.42</b></div>
+<div class="bar">Packing<i style="--part:11.87%"></i><b>15.67</b></div>
+<small>Tunnel batches count once. The separate 24-hour hold runs continuously and requires space for up to 15 units including the queue.</small>
+</section>
+<section>
+<h2>What changes the date?</h2>
+<small>Same order and start time · 200 runs per scenario</small>
+<div class="comparison chosen"><span>Two cutters, two painters</span><b>13 Jan</b></div>
+<div class="comparison"><span>Empty queue</span><b>13 Jan</b></div>
+<div class="comparison"><span>Only one painter</span><b>13 Jan</b></div>
+<div class="comparison"><span>Only one cutter</span><b>28 Jan</b></div>
+<div class="comparison"><span>15% service time variation</span><b>13 Jan</b></div>
+<p>The earlier orders include four chairs past cutting and two that skip painting. Their work moves the packing time within the same day.</p>
+</section>
+</div>
+<section>
+<h2>If the operation estimates are wrong</h2>
+<p>Each test changes all active operation times together. The calendar, queue, staff and coating rules stay fixed. Dates below are in January 2027.</p>
+<div class="days">
+<div><span>−30%</span><b>8 Jan</b></div><div><span>−20%</span><b>11 Jan</b></div><div><span>−10%</span><b>12 Jan</b></div>
+<div class="base"><span>Base</span><b>13 Jan</b></div>
+<div><span>+10%</span><b>14 Jan</b></div><div><span>+20%</span><b>15 Jan</b></div><div><span>+30%</span><b>18 Jan</b></div>
+</div>
+<small>These scenarios test sensitivity to errors in processing times. They do not estimate customer-order accuracy.</small>
+</section>
+<section>
+<h2>Can another workshop meet the same date?</h2>
+<p>One order of 100 painted chairs, released on 23 December at 15:54. Both workshops start with empty queues and use a 24-hour coating hold. Each row uses 200 runs.</p>
+<div class="comparison chosen"><span>Reference twin · P80</span><b>13 Jan · 21 days</b></div>
+<div class="comparison"><span>Independent emulator · normal disruptions</span><b>21 Jan · 29 days</b></div>
+<div class="comparison"><span>Independent emulator · high disruptions</span><b>22 Jan · 30 days</b></div>
+<p>None of the 400 independent runs finished by 13 January. The second workshop uses a shared saw and a different finishing route. This gap shows how much the result depends on the workshop. Neither workshop supplied a verified customer completion record.</p>
+<small>Source for the independent workshop: <a href="https://alicia.concytec.gob.pe/vufind/Record/UUPC_ba1d5fc31ff02e60b4ac1f007d1f8315">UPC wooden-chair study</a>. Additional packing and disturbance assumptions are recorded in emulator/UPC.md. Reproduce with <code>python -m experiments.bulk_check</code>.</small>
+</section>
+<section>
+<h2>How much evidence supports this date?</h2>
+<p>The Random Forest learned from 231 original stage timings. On 56 held-out observations the error was 2.994 minutes per operation versus 2.992 for the stage average. The equipment forest uses 342 timings to adjust relative speeds.</p>
+<p><strong>Accuracy on complete customer orders is still unknown.</strong> The source mixes furniture types, and no verified 100-chair release and packing record was available. The workshop combines independent staffing and drying sources. The simulation excludes procurement, shipping, exceptional closures and shared workers.</p>
+</section>
+<details><summary>Sources and calendar</summary>
+<ul>
+<li><a href="https://doi.org/10.5281/zenodo.18778397">Furniture workbook</a> · baseline operation times, equipment measurements and staffing.</li>
+<li><a href="https://pidswebs.pids.gov.ph/CDN/PUBLICATIONS/pidsrp0207.pdf#page=67">FPRDI tunnel</a> and <a href="https://downloads.unido.org/ot/48/20/4820340/15001-20000_17525.pdf#page=211">UNIDO coating guide</a> · conditional on compatible lacquer and adequate space.</li>
+<li><a href="https://www.gov.kz/org/almaty-bala/press/news/details/1352835?lang=ru">Kazakhstan New Year calendar</a> · no staffed work on 1–4 or 7 January. Shifts run Monday to Friday, 09:00–17:00.</li>
+</ul></details>
+<p class="foot">Fixed replay for the evaluation chapter. New estimates use the current queue and starting time. <a href="/#new">Calculate a new order</a></p>
+</main>
+</body></html>
