@@ -1,0 +1,12 @@
+{
+  "seed": 20261217,
+  "loads": {"low": 0.70, "medium": 0.85, "high": 0.95},
+  "disturbances": ["normal", "high"],
+  "replications": 30,
+  "orders": 200,
+  "warmup_days": 20,
+  "history_orders": 100,
+  "b1_buffer": 0.20,
+  "b1_sensitivity": [0.10, 0.20, 0.30],
+  "nominal_chairs_per_day": 29.92207792207792
+}
