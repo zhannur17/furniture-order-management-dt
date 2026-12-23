@@ -24,3 +24,7 @@ defense
 demo
 work
 outputs
+results
+**/.pytest_cache
+**/.coverage
+**/server.*.log

@@ -1,0 +1,76 @@
+{
+  "design": {
+    "seed": 20261223,
+    "loads": {
+      "low": 0.7,
+      "medium": 0.85,
+      "high": 0.95
+    },
+    "disturbances": [
+      "normal",
+      "high"
+    ],
+    "nominal_chairs_per_day": 7.222222222222222,
+    "replications": 30,
+    "orders": 200,
+    "warmup_days": 20,
+    "history_orders": 100,
+    "b1_buffer": 0.2,
+    "trials": 200,
+    "sample_positions": [
+      10,
+      30,
+      50,
+      70,
+      90,
+      110,
+      130,
+      150,
+      170,
+      190
+    ],
+    "sensitivity_position": 110,
+    "perturbations_pct": [
+      -30,
+      -20,
+      -10,
+      10,
+      20,
+      30
+    ]
+  },
+  "mode": "sample",
+  "positions": [
+    10,
+    30,
+    50,
+    70,
+    90,
+    110,
+    130,
+    150,
+    170,
+    190
+  ],
+  "replications": 30,
+  "synthetic_evaluation": true,
+  "training": false,
+  "profile_digest": "482802ed422fc52eb1c4a3d792643220ff4c943ccd5ea8810b1a9580e545ec2f",
+  "model_sha256": "6c8e860519521be07c137d8951f3fbbe38f341e2880b233796bb8c76f43dc1c8",
+  "equipment_sha256": "00de3edac9353c34b58f4a11e9276a1b994946bd39dbf1f9665d0790902eca6d",
+  "fitted_minutes": {
+    "cutting": 84.86328132839216,
+    "assembly": 34.804211336084144,
+    "puttying": 3.826654433828803,
+    "sanding": 11.893077632390906,
+    "painting": 26.736726674535802,
+    "drying": 240.65319687956628,
+    "packing": 9.842124314177202
+  },
+  "seed_scheme": "sha256-json-v1",
+  "trial_seed": 20261217,
+  "emulator": "emulator.independent",
+  "forecast": "app.forecast_runs.ForecastTrials",
+  "emulator_sha256": "b46cc1829d778f2f1ca9ab542e93dda6565ffde3c219efdaeb5afff5aae72099",
+  "inputs_sha256": "1e2ba9d1a884f088f4a8965b21a5029f24b47630356c71971bbbe5b5891d9c0a"
+}

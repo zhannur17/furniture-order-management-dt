@@ -1,0 +1,6 @@
+name: sylva-twin-local
+
+services:
+  web:
+    volumes:
+      - ./defense:/usr/share/nginx/html/defense:ro
