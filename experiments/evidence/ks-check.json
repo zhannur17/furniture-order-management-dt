@@ -1,0 +1,26 @@
+{
+  "seed": 20261217,
+  "source": "https://doi.org/10.5281/zenodo.18778397",
+  "measure": "Device service time relative to the first 19 measurements per machine",
+  "scope": "Normal variation only. Ties and shared sources limit inference. This does not validate order completion dates.",
+  "checks": [
+    {
+      "stage": "cutting",
+      "n_per_group": 76,
+      "ks_distance": 0.3157894736842105,
+      "p_value": 0.0009445578929588963
+    },
+    {
+      "stage": "assembly",
+      "n_per_group": 38,
+      "ks_distance": 0.18421052631578946,
+      "p_value": 0.5452867518859059
+    },
+    {
+      "stage": "painting",
+      "n_per_group": 57,
+      "ks_distance": 0.19298245614035087,
+      "p_value": 0.2403521409814761
+    }
+  ]
+}
