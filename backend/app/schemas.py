@@ -15,9 +15,10 @@ from pydantic import (
     ValidationError,
     ValidationInfo,
     field_validator,
+    model_validator,
 )
 
-from .catalog import PRODUCTS
+from .catalog import PRODUCTS, normalize_parameters
 
 
 class ApiModel(BaseModel):
@@ -34,7 +35,7 @@ Name = Annotated[
     str, StringConstraints(min_length=1, max_length=160), AfterValidator(valid_text)
 ]
 Text = Annotated[str, StringConstraints(max_length=250), AfterValidator(valid_text)]
-ProductType = Literal["wardrobe", "kitchen_cabinet", "credenza", "bookcase"]
+ProductType = Literal['wardrobe','kitchen','kitchen_cabinet','credenza','bookcase','dining_table','chair','desk','bed','chest_of_drawers']
 
 
 class Customer(ApiModel):
@@ -43,19 +44,43 @@ class Customer(ApiModel):
 
 
 class Dimensions(ApiModel):
-    width: int = Field(strict=True, ge=300, le=3000)
-    height: int = Field(strict=True, ge=300, le=2800)
-    depth: int = Field(strict=True, ge=200, le=1000)
+    width: int = Field(strict=True, ge=300, le=12000)
+    height: int = Field(strict=True, ge=300, le=3000)
+    depth: int = Field(strict=True, ge=200, le=2400)
 
 
 class Item(ApiModel):
     product_type: ProductType
     dimensions_mm: Dimensions
     material: str
+    material_available_on: date | None = Field(default=None, exclude_if=lambda day: day is None)
     finish: str
     color: Text | None = None
-    quantity: int = Field(strict=True, ge=1, le=50)
+    quantity: int = Field(strict=True, ge=1, le=5000)
     options: list[str] = Field(default_factory=list, max_length=3)
+    product_parameters: dict = Field(default_factory=dict)
+    coating_min_drying_hours: float | None = Field(default=None,ge=0,le=720,allow_inf_nan=False)
+
+    @field_validator("material_available_on", mode="before")
+    @classmethod
+    def material_date(cls, value):
+        if value is None:
+            return value
+        day = date.fromisoformat(date_input(value)) if isinstance(value, str) else date_input(value)
+        if day.year > 2100:
+            raise ValueError("Material release must be within the planning horizon through 2100")
+        return day
+
+    @model_validator(mode='after')
+    def configure_product(self):
+        self.product_parameters=normalize_parameters(self.product_type,self.product_parameters)
+        coated=self.finish in ('painted','veneer')
+        if self.coating_min_drying_hours is None:
+            self.coating_min_drying_hours=48.0 if self.finish=='painted' else 24.0 if coated else 0.0
+        if coated and self.coating_min_drying_hours<=0:
+            raise ValueError('Supply a positive technology-specific minimum drying time for the finish.')
+        if not coated:self.coating_min_drying_hours=0.0
+        return self
 
     @field_validator("dimensions_mm")
     @classmethod
@@ -158,6 +183,12 @@ class OrderInput(ApiModel):
 
     model_config = ConfigDict(json_schema_extra={"examples": [ORDER_EXAMPLE]})
 
+    @model_validator(mode='after')
+    def local_unit_limit(self):
+        if sum(item.quantity for item in self.items)>5000:
+            raise ValueError('The local prototype supports at most 5000 items in one order.')
+        return self
+
 
 class Confirmation(ApiModel):
     order_id: Annotated[
@@ -173,18 +204,38 @@ class Reason(ApiModel):
 
 
 class Simulation(ApiModel):
+    engine: str = "legacy"
+    mode: str = "legacy"
     runs: int
-    seed: int
+    seed: int | None = None
     factory_state_time: datetime
     duration_seconds: float
+    distinct_completions: int | None = None
+    distinct_dates: int | None = None
+    disruption_runs: int | None = None
+    delayed_delivery_runs: int | None = None
+    completion_counts: dict[date, int] | None = None
+    p80_interval_days: tuple[date, date] | None = None
+    p80_interval_times: tuple[datetime, datetime] | None = None
+    p80_interval_hours: float | None = Field(default=None, ge=0)
+    precision_target_met: bool | None = None
+    p80_rank: int | None = None
+    representative_run: int | None = None
 
 
 class Estimate(ApiModel):
-    earliest: date
-    most_likely: date
-    latest: date
-    probability_on_requested_date: float = Field(ge=0, le=1)
-    assessment: Literal["on_time", "at_risk", "late"]
+    method: str = "legacy_saved_estimate"
+    scheduled_completion: datetime | None = None
+    timeline: list[dict] = Field(default_factory=list)
+    model_info: dict | None = None
+    production_summary: dict | None = None
+    deadline_plan: dict | None = None
+    earliest: date | None = None
+    most_likely: date | None = None
+    p80: date | None = None
+    latest: date | None = None
+    probability_on_requested_date: float | None = Field(default=None, ge=0, le=1)
+    assessment: Literal["on_time", "at_risk", "late", "insufficient_data"]
     material_ready_date: date | None = None
     reasons: list[Reason]
     simulation: Simulation
@@ -209,15 +260,21 @@ class OrderDetail(ApiModel):
     committed_date: date | None = None
     confirmed_at: datetime | None = None
     completed_date: date | None = None
+    production: dict | None = None
 
 
 class OrderSummary(ApiModel):
+    archived_forecast: bool = False
     order_id: str
     customer: str
     status: OrderStatus
     requested_date: date
     committed_date: date | None = None
     most_likely: date | None = None
+    p80: date | None = None
+    production_stage: str | None = None
+    requested_date_feasible: bool | None = None
+    recommended_commitment: date | None = None
 
 
 class OrderPage(ApiModel):
@@ -231,6 +288,9 @@ class CatalogProduct(ApiModel):
     materials: list[str]
     finishes: list[str]
     options: list[str]
+    title: str
+    dimension_labels: dict[str,str]
+    parameters_schema: list[dict]
 
 
 class Catalog(ApiModel):
@@ -239,10 +299,10 @@ class Catalog(ApiModel):
 
 class StationStatus(ApiModel):
     station: str
-    utilization: float
+    utilization: float | None
     queue_length: int
-    work_ahead_hours: float
-    free_capacity_hours: float
+    work_ahead_hours: float | None
+    free_capacity_hours: float | None
 
 
 class FactoryStatus(ApiModel):
@@ -250,3 +310,6 @@ class FactoryStatus(ApiModel):
     stations: list[StationStatus]
     bottleneck: str | None
     orders_in_progress: int
+    profile_info: dict | None = None
+    configuration_status: str = 'documented_inputs'
+    missing_data: list[str] = Field(default_factory=list)

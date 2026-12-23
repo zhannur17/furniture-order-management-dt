@@ -1,0 +1,109 @@
+{
+  "name": "Sylva furniture photo references",
+  "checked_on": "2026-12-23",
+  "source": "Wikimedia Commons",
+  "scope": "One example per catalog category. The source pages provide the photographs. No images are embedded, modified or used as forecasting inputs.",
+  "selection": "Category matches are based on file titles, captions and author-provided descriptions. Period pieces illustrate furniture types only.",
+  "entries": [
+    {
+      "product_type": "wardrobe",
+      "file": "Empty wooden wardrobe closeup.jpg",
+      "caption": "Empty wooden wardrobe",
+      "credit": "Shixart1985",
+      "date": "2022-02-03",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Empty_wooden_wardrobe_closeup.jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    {
+      "product_type": "kitchen",
+      "file": "Modern Kitchen.jpg",
+      "caption": "Fitted kitchen layout",
+      "credit": "Pbroks13",
+      "date": "2005-04-07",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Modern_Kitchen.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "product_type": "kitchen_cabinet",
+      "file": "KraftMaid Wall Cabinet Lazy Susan.jpg",
+      "caption": "Individual wall cabinet with rotating shelves",
+      "credit": "Stilfehler",
+      "date": "2016-01-16",
+      "source_url": "https://commons.wikimedia.org/wiki/File:KraftMaid_Wall_Cabinet_Lazy_Susan.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "product_type": "credenza",
+      "file": "Louis majorelle, credenza, 1910 ca.jpg",
+      "caption": "Louis Majorelle credenza, c. 1910",
+      "credit": "Sailko",
+      "date": "2016-11-06",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Louis_majorelle,_credenza,_1910_ca.jpg",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    {
+      "product_type": "bookcase",
+      "file": "Wooden bookcase.jpg",
+      "caption": "Tall wooden bookcase",
+      "credit": "E.M. Colby",
+      "date": "2026-04-27",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Wooden_bookcase.jpg",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "product_type": "dining_table",
+      "file": "Dining table brown.jpg",
+      "caption": "Teak dining table",
+      "credit": "Vaibhavratnaparkhi",
+      "date": "2024-08-14",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Dining_table_brown.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "product_type": "chair",
+      "file": "Wooden Dining Chair.jpg",
+      "caption": "Wooden dining chair",
+      "credit": "Wikiediter2029",
+      "date": "2025-08-22",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Wooden_Dining_Chair.jpg",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "product_type": "desk",
+      "file": "Writing desk.jpg",
+      "caption": "Rolltop writing desk",
+      "credit": "Dvortygirl",
+      "date": "2009-10-24",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Writing_desk.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "product_type": "bed",
+      "file": "Antique Oak Sleigh Bed, High Headboard.jpg",
+      "caption": "Oak bed with a high headboard",
+      "credit": "JGKlein",
+      "date": "1985",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Antique_Oak_Sleigh_Bed,_High_Headboard.jpg",
+      "license": "Public domain (author release)",
+      "license_url": "https://commons.wikimedia.org/wiki/File:Antique_Oak_Sleigh_Bed,_High_Headboard.jpg#Licensing"
+    },
+    {
+      "product_type": "chest_of_drawers",
+      "file": "At Peranakan Museum, Singapore 2023 011.jpg",
+      "caption": "Wooden chest of drawers at the Peranakan Museum",
+      "credit": "Photograph by Mike Peel (www.mikepeel.net).",
+      "date": "2023-08-20",
+      "source_url": "https://commons.wikimedia.org/wiki/File:At_Peranakan_Museum,_Singapore_2023_011.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ]
+}
