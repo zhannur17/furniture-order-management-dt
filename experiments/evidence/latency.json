@@ -1,0 +1,14 @@
+{
+  "requests": 200,
+  "scope": "Loopback HTTP including persistence and JSON decoding, empty confirmed queue",
+  "units_per_order": "1 to 6",
+  "simulations_per_request": 1,
+  "first_seconds": 0.49077309999847785,
+  "mean_seconds": 0.04563097499989453,
+  "p95_seconds": 0.0659881999999925,
+  "max_seconds": 0.49077309999847785,
+  "http_total_seconds": 9.126194999978907,
+  "reported_estimator_total_seconds": 6.01667,
+  "share_within_ten_seconds": 1.0,
+  "separate_1000_painted_chairs_seconds": 0.37569060000168975
+}

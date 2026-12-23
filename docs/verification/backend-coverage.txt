@@ -1,0 +1,23 @@
+coverage.py 7.10.7 | 99 tests | source=app
+Separate uninstrumented checks: four timing tests and the HTTP class.
+Name                       Stmts   Miss   Cover
+-----------------------------------------------
+app\__init__.py                0      0 100.00%
+app\catalog.py                28      1  96.43%
+app\db.py                     80      6  92.50%
+app\errors.py                 59     24  59.32%
+app\estimation.py            286     40  86.01%
+app\factory_resources.py      92      7  92.39%
+app\factory_twin.py          150      8  94.67%
+app\forecast_accuracy.py      61      1  98.36%
+app\forecast_runs.py          99      1  98.99%
+app\main.py                  235    118  49.79%
+app\ml_duration.py            79     11  86.08%
+app\production.py            291     25  91.41%
+app\reference_profile.py      24      0 100.00%
+app\reference_twin.py        173     15  91.33%
+app\schemas.py               210      8  96.19%
+app\technology.py             79      2  97.47%
+app\work_calendar.py           6      0 100.00%
+-----------------------------------------------
+TOTAL                       1952    267  86.32%
