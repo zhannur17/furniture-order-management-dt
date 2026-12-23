@@ -1,0 +1,11 @@
+{
+  "mode": "full",
+  "paired_orders": 36000,
+  "forecasts": 108000,
+  "sensitivity_rows": 2340,
+  "twin_spot_replays": 6,
+  "recalculated_statistics": true,
+  "emulator_labels_replayed": true,
+  "matching_pilot_inputs": 1800,
+  "pilot_sensitivity_cases_identical": true
+}

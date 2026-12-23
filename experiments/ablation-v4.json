@@ -1,0 +1,1820 @@
+{
+  "summary": {
+    "cases": 180,
+    "same_date": 180,
+    "trials_per_case": 200,
+    "position": 110,
+    "labels": "independent_emulator",
+    "exploratory": true,
+    "rf": {
+      "mae_calendar_days": 2.1555555555555554,
+      "coverage": 0.46111111111111114
+    },
+    "mean": {
+      "mae_calendar_days": 2.1555555555555554,
+      "coverage": 0.46111111111111114
+    }
+  },
+  "pairs": [
+    {
+      "scenario": "low_normal",
+      "replication": 1,
+      "order_id": "SYN-9639021801246367659-000134",
+      "actual": "2027-06-03",
+      "rf": "2027-06-02",
+      "mean": "2027-06-02",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 2,
+      "order_id": "SYN-13701674161342942175-000141",
+      "actual": "2027-06-02",
+      "rf": "2027-06-02",
+      "mean": "2027-06-02",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 3,
+      "order_id": "SYN-5995785005048649278-000138",
+      "actual": "2027-05-20",
+      "rf": "2027-05-21",
+      "mean": "2027-05-21",
+      "rf_error": 1,
+      "mean_error": 1
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 4,
+      "order_id": "SYN-5951414372372088770-000134",
+      "actual": "2027-06-09",
+      "rf": "2027-06-10",
+      "mean": "2027-06-10",
+      "rf_error": 1,
+      "mean_error": 1
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 5,
+      "order_id": "SYN-11126367637454077986-000133",
+      "actual": "2027-05-25",
+      "rf": "2027-05-25",
+      "mean": "2027-05-25",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 6,
+      "order_id": "SYN-12535066593614861400-000143",
+      "actual": "2027-05-28",
+      "rf": "2027-05-28",
+      "mean": "2027-05-28",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 7,
+      "order_id": "SYN-9194554888509253013-000135",
+      "actual": "2027-06-07",
+      "rf": "2027-06-07",
+      "mean": "2027-06-07",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 8,
+      "order_id": "SYN-1396493726589037120-000133",
+      "actual": "2027-06-14",
+      "rf": "2027-06-16",
+      "mean": "2027-06-16",
+      "rf_error": 2,
+      "mean_error": 2
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 9,
+      "order_id": "SYN-11878151868853692650-000145",
+      "actual": "2027-06-09",
+      "rf": "2027-06-07",
+      "mean": "2027-06-07",
+      "rf_error": -2,
+      "mean_error": -2
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 10,
+      "order_id": "SYN-13382586912628595238-000134",
+      "actual": "2027-06-04",
+      "rf": "2027-06-04",
+      "mean": "2027-06-04",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 11,
+      "order_id": "SYN-14206776813514197315-000134",
+      "actual": "2027-05-26",
+      "rf": "2027-05-27",
+      "mean": "2027-05-27",
+      "rf_error": 1,
+      "mean_error": 1
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 12,
+      "order_id": "SYN-10817953705593123693-000136",
+      "actual": "2027-05-27",
+      "rf": "2027-05-27",
+      "mean": "2027-05-27",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 13,
+      "order_id": "SYN-8516042048571318341-000141",
+      "actual": "2027-05-24",
+      "rf": "2027-05-24",
+      "mean": "2027-05-24",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 14,
+      "order_id": "SYN-16970602018173517233-000134",
+      "actual": "2027-06-11",
+      "rf": "2027-06-09",
+      "mean": "2027-06-09",
+      "rf_error": -2,
+      "mean_error": -2
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 15,
+      "order_id": "SYN-12005907105373274671-000131",
+      "actual": "2027-06-02",
+      "rf": "2027-06-02",
+      "mean": "2027-06-02",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 16,
+      "order_id": "SYN-9710432895935941886-000133",
+      "actual": "2027-06-02",
+      "rf": "2027-06-01",
+      "mean": "2027-06-01",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 17,
+      "order_id": "SYN-8229480597342642553-000142",
+      "actual": "2027-06-14",
+      "rf": "2027-06-11",
+      "mean": "2027-06-11",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 18,
+      "order_id": "SYN-14705714168320922179-000132",
+      "actual": "2027-06-15",
+      "rf": "2027-06-14",
+      "mean": "2027-06-14",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 19,
+      "order_id": "SYN-14430306843604302534-000144",
+      "actual": "2027-06-02",
+      "rf": "2027-06-02",
+      "mean": "2027-06-02",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 20,
+      "order_id": "SYN-3904355417680776638-000142",
+      "actual": "2027-06-04",
+      "rf": "2027-06-04",
+      "mean": "2027-06-04",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 21,
+      "order_id": "SYN-6101569534424184258-000151",
+      "actual": "2027-05-26",
+      "rf": "2027-05-25",
+      "mean": "2027-05-25",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 22,
+      "order_id": "SYN-6409756609224740772-000144",
+      "actual": "2027-06-16",
+      "rf": "2027-06-16",
+      "mean": "2027-06-16",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 23,
+      "order_id": "SYN-10065719861728513119-000142",
+      "actual": "2027-06-15",
+      "rf": "2027-06-16",
+      "mean": "2027-06-16",
+      "rf_error": 1,
+      "mean_error": 1
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 24,
+      "order_id": "SYN-6505891811538279130-000136",
+      "actual": "2027-05-24",
+      "rf": "2027-05-24",
+      "mean": "2027-05-24",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 25,
+      "order_id": "SYN-4591409265742333445-000135",
+      "actual": "2027-05-24",
+      "rf": "2027-05-24",
+      "mean": "2027-05-24",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 26,
+      "order_id": "SYN-1460654007257268855-000146",
+      "actual": "2027-05-27",
+      "rf": "2027-05-24",
+      "mean": "2027-05-24",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 27,
+      "order_id": "SYN-8149502563215454986-000136",
+      "actual": "2027-06-04",
+      "rf": "2027-06-04",
+      "mean": "2027-06-04",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 28,
+      "order_id": "SYN-17576716332687960359-000142",
+      "actual": "2027-06-11",
+      "rf": "2027-06-08",
+      "mean": "2027-06-08",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 29,
+      "order_id": "SYN-7657355482208584603-000139",
+      "actual": "2027-05-24",
+      "rf": "2027-05-24",
+      "mean": "2027-05-24",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_normal",
+      "replication": 30,
+      "order_id": "SYN-5462880816395814254-000138",
+      "actual": "2027-06-04",
+      "rf": "2027-06-04",
+      "mean": "2027-06-04",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_high",
+      "replication": 1,
+      "order_id": "SYN-9639021801246367659-000134",
+      "actual": "2027-06-03",
+      "rf": "2027-06-02",
+      "mean": "2027-06-02",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "low_high",
+      "replication": 2,
+      "order_id": "SYN-13701674161342942175-000141",
+      "actual": "2027-06-03",
+      "rf": "2027-06-02",
+      "mean": "2027-06-02",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "low_high",
+      "replication": 3,
+      "order_id": "SYN-5995785005048649278-000138",
+      "actual": "2027-05-27",
+      "rf": "2027-05-21",
+      "mean": "2027-05-21",
+      "rf_error": -6,
+      "mean_error": -6
+    },
+    {
+      "scenario": "low_high",
+      "replication": 4,
+      "order_id": "SYN-5951414372372088770-000134",
+      "actual": "2027-06-10",
+      "rf": "2027-06-10",
+      "mean": "2027-06-10",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_high",
+      "replication": 5,
+      "order_id": "SYN-11126367637454077986-000133",
+      "actual": "2027-05-26",
+      "rf": "2027-05-25",
+      "mean": "2027-05-25",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "low_high",
+      "replication": 6,
+      "order_id": "SYN-12535066593614861400-000143",
+      "actual": "2027-05-28",
+      "rf": "2027-05-28",
+      "mean": "2027-05-28",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_high",
+      "replication": 7,
+      "order_id": "SYN-9194554888509253013-000135",
+      "actual": "2027-06-07",
+      "rf": "2027-06-07",
+      "mean": "2027-06-07",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_high",
+      "replication": 8,
+      "order_id": "SYN-1396493726589037120-000133",
+      "actual": "2027-06-14",
+      "rf": "2027-06-16",
+      "mean": "2027-06-16",
+      "rf_error": 2,
+      "mean_error": 2
+    },
+    {
+      "scenario": "low_high",
+      "replication": 9,
+      "order_id": "SYN-11878151868853692650-000145",
+      "actual": "2027-06-09",
+      "rf": "2027-06-07",
+      "mean": "2027-06-07",
+      "rf_error": -2,
+      "mean_error": -2
+    },
+    {
+      "scenario": "low_high",
+      "replication": 10,
+      "order_id": "SYN-13382586912628595238-000134",
+      "actual": "2027-06-04",
+      "rf": "2027-06-07",
+      "mean": "2027-06-07",
+      "rf_error": 3,
+      "mean_error": 3
+    },
+    {
+      "scenario": "low_high",
+      "replication": 11,
+      "order_id": "SYN-14206776813514197315-000134",
+      "actual": "2027-05-27",
+      "rf": "2027-05-28",
+      "mean": "2027-05-28",
+      "rf_error": 1,
+      "mean_error": 1
+    },
+    {
+      "scenario": "low_high",
+      "replication": 12,
+      "order_id": "SYN-10817953705593123693-000136",
+      "actual": "2027-05-27",
+      "rf": "2027-05-27",
+      "mean": "2027-05-27",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_high",
+      "replication": 13,
+      "order_id": "SYN-8516042048571318341-000141",
+      "actual": "2027-05-24",
+      "rf": "2027-05-24",
+      "mean": "2027-05-24",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_high",
+      "replication": 14,
+      "order_id": "SYN-16970602018173517233-000134",
+      "actual": "2027-06-10",
+      "rf": "2027-06-09",
+      "mean": "2027-06-09",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "low_high",
+      "replication": 15,
+      "order_id": "SYN-12005907105373274671-000131",
+      "actual": "2027-06-03",
+      "rf": "2027-06-02",
+      "mean": "2027-06-02",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "low_high",
+      "replication": 16,
+      "order_id": "SYN-9710432895935941886-000133",
+      "actual": "2027-06-02",
+      "rf": "2027-06-02",
+      "mean": "2027-06-02",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_high",
+      "replication": 17,
+      "order_id": "SYN-8229480597342642553-000142",
+      "actual": "2027-06-14",
+      "rf": "2027-06-11",
+      "mean": "2027-06-11",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "low_high",
+      "replication": 18,
+      "order_id": "SYN-14705714168320922179-000132",
+      "actual": "2027-06-14",
+      "rf": "2027-06-14",
+      "mean": "2027-06-14",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_high",
+      "replication": 19,
+      "order_id": "SYN-14430306843604302534-000144",
+      "actual": "2027-06-02",
+      "rf": "2027-06-02",
+      "mean": "2027-06-02",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_high",
+      "replication": 20,
+      "order_id": "SYN-3904355417680776638-000142",
+      "actual": "2027-06-04",
+      "rf": "2027-06-04",
+      "mean": "2027-06-04",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_high",
+      "replication": 21,
+      "order_id": "SYN-6101569534424184258-000151",
+      "actual": "2027-05-26",
+      "rf": "2027-05-25",
+      "mean": "2027-05-25",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "low_high",
+      "replication": 22,
+      "order_id": "SYN-6409756609224740772-000144",
+      "actual": "2027-06-16",
+      "rf": "2027-06-16",
+      "mean": "2027-06-16",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_high",
+      "replication": 23,
+      "order_id": "SYN-10065719861728513119-000142",
+      "actual": "2027-06-14",
+      "rf": "2027-06-16",
+      "mean": "2027-06-16",
+      "rf_error": 2,
+      "mean_error": 2
+    },
+    {
+      "scenario": "low_high",
+      "replication": 24,
+      "order_id": "SYN-6505891811538279130-000136",
+      "actual": "2027-05-24",
+      "rf": "2027-05-24",
+      "mean": "2027-05-24",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_high",
+      "replication": 25,
+      "order_id": "SYN-4591409265742333445-000135",
+      "actual": "2027-06-02",
+      "rf": "2027-05-26",
+      "mean": "2027-05-26",
+      "rf_error": -7,
+      "mean_error": -7
+    },
+    {
+      "scenario": "low_high",
+      "replication": 26,
+      "order_id": "SYN-1460654007257268855-000146",
+      "actual": "2027-05-26",
+      "rf": "2027-05-24",
+      "mean": "2027-05-24",
+      "rf_error": -2,
+      "mean_error": -2
+    },
+    {
+      "scenario": "low_high",
+      "replication": 27,
+      "order_id": "SYN-8149502563215454986-000136",
+      "actual": "2027-06-04",
+      "rf": "2027-06-04",
+      "mean": "2027-06-04",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_high",
+      "replication": 28,
+      "order_id": "SYN-17576716332687960359-000142",
+      "actual": "2027-06-09",
+      "rf": "2027-06-08",
+      "mean": "2027-06-08",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "low_high",
+      "replication": 29,
+      "order_id": "SYN-7657355482208584603-000139",
+      "actual": "2027-05-24",
+      "rf": "2027-05-24",
+      "mean": "2027-05-24",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "low_high",
+      "replication": 30,
+      "order_id": "SYN-5462880816395814254-000138",
+      "actual": "2027-06-07",
+      "rf": "2027-06-04",
+      "mean": "2027-06-04",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 1,
+      "order_id": "SYN-12284896020013838442-000149",
+      "actual": "2027-05-17",
+      "rf": "2027-05-17",
+      "mean": "2027-05-17",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 2,
+      "order_id": "SYN-3674836776966729677-000145",
+      "actual": "2027-05-26",
+      "rf": "2027-05-24",
+      "mean": "2027-05-24",
+      "rf_error": -2,
+      "mean_error": -2
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 3,
+      "order_id": "SYN-8591827256928001839-000145",
+      "actual": "2027-05-24",
+      "rf": "2027-05-21",
+      "mean": "2027-05-21",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 4,
+      "order_id": "SYN-17026850424579165724-000134",
+      "actual": "2027-05-21",
+      "rf": "2027-05-20",
+      "mean": "2027-05-20",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 5,
+      "order_id": "SYN-2649185496534284928-000146",
+      "actual": "2027-06-03",
+      "rf": "2027-05-31",
+      "mean": "2027-05-31",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 6,
+      "order_id": "SYN-16719592036644050489-000147",
+      "actual": "2027-05-17",
+      "rf": "2027-05-14",
+      "mean": "2027-05-14",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 7,
+      "order_id": "SYN-1928923936640957926-000133",
+      "actual": "2027-05-26",
+      "rf": "2027-05-26",
+      "mean": "2027-05-26",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 8,
+      "order_id": "SYN-12494225649175014401-000130",
+      "actual": "2027-05-27",
+      "rf": "2027-05-20",
+      "mean": "2027-05-20",
+      "rf_error": -7,
+      "mean_error": -7
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 9,
+      "order_id": "SYN-11528520786723969349-000140",
+      "actual": "2027-05-12",
+      "rf": "2027-05-13",
+      "mean": "2027-05-13",
+      "rf_error": 1,
+      "mean_error": 1
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 10,
+      "order_id": "SYN-12348956291871074569-000130",
+      "actual": "2027-05-28",
+      "rf": "2027-05-26",
+      "mean": "2027-05-26",
+      "rf_error": -2,
+      "mean_error": -2
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 11,
+      "order_id": "SYN-4215066897684751217-000158",
+      "actual": "2027-05-31",
+      "rf": "2027-05-27",
+      "mean": "2027-05-27",
+      "rf_error": -4,
+      "mean_error": -4
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 12,
+      "order_id": "SYN-10323950098282645309-000152",
+      "actual": "2027-05-20",
+      "rf": "2027-05-20",
+      "mean": "2027-05-20",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 13,
+      "order_id": "SYN-2027216502898243367-000138",
+      "actual": "2027-05-21",
+      "rf": "2027-05-21",
+      "mean": "2027-05-21",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 14,
+      "order_id": "SYN-11306612476254756301-000147",
+      "actual": "2027-05-13",
+      "rf": "2027-05-17",
+      "mean": "2027-05-17",
+      "rf_error": 4,
+      "mean_error": 4
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 15,
+      "order_id": "SYN-10065684688120797941-000157",
+      "actual": "2027-05-25",
+      "rf": "2027-05-25",
+      "mean": "2027-05-25",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 16,
+      "order_id": "SYN-14980904137745194392-000147",
+      "actual": "2027-05-20",
+      "rf": "2027-05-20",
+      "mean": "2027-05-20",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 17,
+      "order_id": "SYN-13502246385864613943-000136",
+      "actual": "2027-05-25",
+      "rf": "2027-05-21",
+      "mean": "2027-05-21",
+      "rf_error": -4,
+      "mean_error": -4
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 18,
+      "order_id": "SYN-3132108550936652125-000150",
+      "actual": "2027-05-20",
+      "rf": "2027-05-19",
+      "mean": "2027-05-19",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 19,
+      "order_id": "SYN-10796437741744775760-000144",
+      "actual": "2027-06-10",
+      "rf": "2027-06-09",
+      "mean": "2027-06-09",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 20,
+      "order_id": "SYN-1672768045799780784-000137",
+      "actual": "2027-05-17",
+      "rf": "2027-05-17",
+      "mean": "2027-05-17",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 21,
+      "order_id": "SYN-7773391613043502725-000139",
+      "actual": "2027-05-20",
+      "rf": "2027-05-19",
+      "mean": "2027-05-19",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 22,
+      "order_id": "SYN-11398384831603151207-000144",
+      "actual": "2027-05-24",
+      "rf": "2027-05-24",
+      "mean": "2027-05-24",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 23,
+      "order_id": "SYN-14887489356697017874-000148",
+      "actual": "2027-05-18",
+      "rf": "2027-05-20",
+      "mean": "2027-05-20",
+      "rf_error": 2,
+      "mean_error": 2
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 24,
+      "order_id": "SYN-6632750852972655971-000151",
+      "actual": "2027-05-31",
+      "rf": "2027-05-26",
+      "mean": "2027-05-26",
+      "rf_error": -5,
+      "mean_error": -5
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 25,
+      "order_id": "SYN-14549258751567454050-000140",
+      "actual": "2027-05-11",
+      "rf": "2027-05-11",
+      "mean": "2027-05-11",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 26,
+      "order_id": "SYN-757109450568238807-000139",
+      "actual": "2027-05-31",
+      "rf": "2027-05-25",
+      "mean": "2027-05-25",
+      "rf_error": -6,
+      "mean_error": -6
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 27,
+      "order_id": "SYN-12223695109604985950-000147",
+      "actual": "2027-05-27",
+      "rf": "2027-05-26",
+      "mean": "2027-05-26",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 28,
+      "order_id": "SYN-16040396821336220266-000140",
+      "actual": "2027-05-21",
+      "rf": "2027-05-20",
+      "mean": "2027-05-20",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 29,
+      "order_id": "SYN-14601392015216695465-000144",
+      "actual": "2027-05-06",
+      "rf": "2027-05-13",
+      "mean": "2027-05-13",
+      "rf_error": 7,
+      "mean_error": 7
+    },
+    {
+      "scenario": "medium_normal",
+      "replication": 30,
+      "order_id": "SYN-3733112933020977391-000148",
+      "actual": "2027-06-07",
+      "rf": "2027-06-04",
+      "mean": "2027-06-04",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 1,
+      "order_id": "SYN-12284896020013838442-000149",
+      "actual": "2027-05-28",
+      "rf": "2027-05-20",
+      "mean": "2027-05-20",
+      "rf_error": -8,
+      "mean_error": -8
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 2,
+      "order_id": "SYN-3674836776966729677-000145",
+      "actual": "2027-05-25",
+      "rf": "2027-05-21",
+      "mean": "2027-05-21",
+      "rf_error": -4,
+      "mean_error": -4
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 3,
+      "order_id": "SYN-8591827256928001839-000145",
+      "actual": "2027-05-24",
+      "rf": "2027-05-21",
+      "mean": "2027-05-21",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 4,
+      "order_id": "SYN-17026850424579165724-000134",
+      "actual": "2027-05-24",
+      "rf": "2027-05-20",
+      "mean": "2027-05-20",
+      "rf_error": -4,
+      "mean_error": -4
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 5,
+      "order_id": "SYN-2649185496534284928-000146",
+      "actual": "2027-06-07",
+      "rf": "2027-05-31",
+      "mean": "2027-05-31",
+      "rf_error": -7,
+      "mean_error": -7
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 6,
+      "order_id": "SYN-16719592036644050489-000147",
+      "actual": "2027-05-17",
+      "rf": "2027-05-14",
+      "mean": "2027-05-14",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 7,
+      "order_id": "SYN-1928923936640957926-000133",
+      "actual": "2027-05-27",
+      "rf": "2027-05-28",
+      "mean": "2027-05-28",
+      "rf_error": 1,
+      "mean_error": 1
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 8,
+      "order_id": "SYN-12494225649175014401-000130",
+      "actual": "2027-05-28",
+      "rf": "2027-05-20",
+      "mean": "2027-05-20",
+      "rf_error": -8,
+      "mean_error": -8
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 9,
+      "order_id": "SYN-11528520786723969349-000140",
+      "actual": "2027-05-12",
+      "rf": "2027-05-13",
+      "mean": "2027-05-13",
+      "rf_error": 1,
+      "mean_error": 1
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 10,
+      "order_id": "SYN-12348956291871074569-000130",
+      "actual": "2027-05-28",
+      "rf": "2027-05-27",
+      "mean": "2027-05-27",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 11,
+      "order_id": "SYN-4215066897684751217-000158",
+      "actual": "2027-06-09",
+      "rf": "2027-06-03",
+      "mean": "2027-06-03",
+      "rf_error": -6,
+      "mean_error": -6
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 12,
+      "order_id": "SYN-10323950098282645309-000152",
+      "actual": "2027-05-20",
+      "rf": "2027-05-21",
+      "mean": "2027-05-21",
+      "rf_error": 1,
+      "mean_error": 1
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 13,
+      "order_id": "SYN-2027216502898243367-000138",
+      "actual": "2027-05-21",
+      "rf": "2027-05-20",
+      "mean": "2027-05-20",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 14,
+      "order_id": "SYN-11306612476254756301-000147",
+      "actual": "2027-05-21",
+      "rf": "2027-05-17",
+      "mean": "2027-05-17",
+      "rf_error": -4,
+      "mean_error": -4
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 15,
+      "order_id": "SYN-10065684688120797941-000157",
+      "actual": "2027-05-25",
+      "rf": "2027-05-25",
+      "mean": "2027-05-25",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 16,
+      "order_id": "SYN-14980904137745194392-000147",
+      "actual": "2027-05-20",
+      "rf": "2027-05-20",
+      "mean": "2027-05-20",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 17,
+      "order_id": "SYN-13502246385864613943-000136",
+      "actual": "2027-05-25",
+      "rf": "2027-05-21",
+      "mean": "2027-05-21",
+      "rf_error": -4,
+      "mean_error": -4
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 18,
+      "order_id": "SYN-3132108550936652125-000150",
+      "actual": "2027-05-25",
+      "rf": "2027-05-19",
+      "mean": "2027-05-19",
+      "rf_error": -6,
+      "mean_error": -6
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 19,
+      "order_id": "SYN-10796437741744775760-000144",
+      "actual": "2027-06-10",
+      "rf": "2027-06-09",
+      "mean": "2027-06-09",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 20,
+      "order_id": "SYN-1672768045799780784-000137",
+      "actual": "2027-05-14",
+      "rf": "2027-05-14",
+      "mean": "2027-05-14",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 21,
+      "order_id": "SYN-7773391613043502725-000139",
+      "actual": "2027-05-20",
+      "rf": "2027-05-19",
+      "mean": "2027-05-19",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 22,
+      "order_id": "SYN-11398384831603151207-000144",
+      "actual": "2027-05-28",
+      "rf": "2027-05-25",
+      "mean": "2027-05-25",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 23,
+      "order_id": "SYN-14887489356697017874-000148",
+      "actual": "2027-05-18",
+      "rf": "2027-05-20",
+      "mean": "2027-05-20",
+      "rf_error": 2,
+      "mean_error": 2
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 24,
+      "order_id": "SYN-6632750852972655971-000151",
+      "actual": "2027-05-28",
+      "rf": "2027-05-27",
+      "mean": "2027-05-27",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 25,
+      "order_id": "SYN-14549258751567454050-000140",
+      "actual": "2027-05-17",
+      "rf": "2027-05-17",
+      "mean": "2027-05-17",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 26,
+      "order_id": "SYN-757109450568238807-000139",
+      "actual": "2027-05-31",
+      "rf": "2027-05-24",
+      "mean": "2027-05-24",
+      "rf_error": -7,
+      "mean_error": -7
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 27,
+      "order_id": "SYN-12223695109604985950-000147",
+      "actual": "2027-05-27",
+      "rf": "2027-05-26",
+      "mean": "2027-05-26",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 28,
+      "order_id": "SYN-16040396821336220266-000140",
+      "actual": "2027-05-14",
+      "rf": "2027-05-17",
+      "mean": "2027-05-17",
+      "rf_error": 3,
+      "mean_error": 3
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 29,
+      "order_id": "SYN-14601392015216695465-000144",
+      "actual": "2027-05-17",
+      "rf": "2027-05-14",
+      "mean": "2027-05-14",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "medium_high",
+      "replication": 30,
+      "order_id": "SYN-3733112933020977391-000148",
+      "actual": "2027-06-07",
+      "rf": "2027-06-04",
+      "mean": "2027-06-04",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 1,
+      "order_id": "SYN-5675737318746245690-000151",
+      "actual": "2027-05-13",
+      "rf": "2027-05-11",
+      "mean": "2027-05-11",
+      "rf_error": -2,
+      "mean_error": -2
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 2,
+      "order_id": "SYN-3058562051540196686-000154",
+      "actual": "2027-05-20",
+      "rf": "2027-05-24",
+      "mean": "2027-05-24",
+      "rf_error": 4,
+      "mean_error": 4
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 3,
+      "order_id": "SYN-3864419857869557181-000154",
+      "actual": "2027-05-12",
+      "rf": "2027-05-12",
+      "mean": "2027-05-12",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 4,
+      "order_id": "SYN-2576111652798166706-000139",
+      "actual": "2027-05-17",
+      "rf": "2027-05-17",
+      "mean": "2027-05-17",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 5,
+      "order_id": "SYN-3260947258459630597-000150",
+      "actual": "2027-05-19",
+      "rf": "2027-05-17",
+      "mean": "2027-05-17",
+      "rf_error": -2,
+      "mean_error": -2
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 6,
+      "order_id": "SYN-3707758555849891923-000157",
+      "actual": "2027-05-17",
+      "rf": "2027-05-14",
+      "mean": "2027-05-14",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 7,
+      "order_id": "SYN-2506690648005139198-000151",
+      "actual": "2027-05-17",
+      "rf": "2027-05-13",
+      "mean": "2027-05-13",
+      "rf_error": -4,
+      "mean_error": -4
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 8,
+      "order_id": "SYN-12049038647178422479-000152",
+      "actual": "2027-05-14",
+      "rf": "2027-05-12",
+      "mean": "2027-05-12",
+      "rf_error": -2,
+      "mean_error": -2
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 9,
+      "order_id": "SYN-1151442827604056612-000153",
+      "actual": "2027-05-12",
+      "rf": "2027-05-04",
+      "mean": "2027-05-04",
+      "rf_error": -8,
+      "mean_error": -8
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 10,
+      "order_id": "SYN-11138691191269497829-000148",
+      "actual": "2027-05-27",
+      "rf": "2027-05-24",
+      "mean": "2027-05-24",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 11,
+      "order_id": "SYN-4993470147383994153-000144",
+      "actual": "2027-04-30",
+      "rf": "2027-05-05",
+      "mean": "2027-05-05",
+      "rf_error": 5,
+      "mean_error": 5
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 12,
+      "order_id": "SYN-6603809445614459482-000147",
+      "actual": "2027-05-13",
+      "rf": "2027-05-12",
+      "mean": "2027-05-12",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 13,
+      "order_id": "SYN-7528480235927272196-000155",
+      "actual": "2027-05-20",
+      "rf": "2027-05-19",
+      "mean": "2027-05-19",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 14,
+      "order_id": "SYN-8379215268865709647-000140",
+      "actual": "2027-05-06",
+      "rf": "2027-05-11",
+      "mean": "2027-05-11",
+      "rf_error": 5,
+      "mean_error": 5
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 15,
+      "order_id": "SYN-4802627186210344198-000147",
+      "actual": "2027-05-11",
+      "rf": "2027-05-04",
+      "mean": "2027-05-04",
+      "rf_error": -7,
+      "mean_error": -7
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 16,
+      "order_id": "SYN-9901357013503172054-000151",
+      "actual": "2027-05-13",
+      "rf": "2027-05-06",
+      "mean": "2027-05-06",
+      "rf_error": -7,
+      "mean_error": -7
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 17,
+      "order_id": "SYN-3983388905991103360-000150",
+      "actual": "2027-05-24",
+      "rf": "2027-05-20",
+      "mean": "2027-05-20",
+      "rf_error": -4,
+      "mean_error": -4
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 18,
+      "order_id": "SYN-14619889499881125847-000158",
+      "actual": "2027-05-11",
+      "rf": "2027-05-11",
+      "mean": "2027-05-11",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 19,
+      "order_id": "SYN-11511666366745786977-000151",
+      "actual": "2027-06-04",
+      "rf": "2027-06-02",
+      "mean": "2027-06-02",
+      "rf_error": -2,
+      "mean_error": -2
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 20,
+      "order_id": "SYN-5154114225160774899-000155",
+      "actual": "2027-05-21",
+      "rf": "2027-05-21",
+      "mean": "2027-05-21",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 21,
+      "order_id": "SYN-17901601312100177236-000149",
+      "actual": "2027-05-19",
+      "rf": "2027-05-19",
+      "mean": "2027-05-19",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 22,
+      "order_id": "SYN-1000968234429138663-000155",
+      "actual": "2027-05-31",
+      "rf": "2027-05-26",
+      "mean": "2027-05-26",
+      "rf_error": -5,
+      "mean_error": -5
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 23,
+      "order_id": "SYN-6286299878178854021-000151",
+      "actual": "2027-05-13",
+      "rf": "2027-05-12",
+      "mean": "2027-05-12",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 24,
+      "order_id": "SYN-17477219781996140497-000138",
+      "actual": "2027-05-21",
+      "rf": "2027-05-18",
+      "mean": "2027-05-18",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 25,
+      "order_id": "SYN-11722240956946922824-000143",
+      "actual": "2027-05-21",
+      "rf": "2027-05-21",
+      "mean": "2027-05-21",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 26,
+      "order_id": "SYN-9819211983309024254-000168",
+      "actual": "2027-05-31",
+      "rf": "2027-05-25",
+      "mean": "2027-05-25",
+      "rf_error": -6,
+      "mean_error": -6
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 27,
+      "order_id": "SYN-1040866359216514848-000157",
+      "actual": "2027-05-14",
+      "rf": "2027-05-11",
+      "mean": "2027-05-11",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 28,
+      "order_id": "SYN-3469191998836707242-000146",
+      "actual": "2027-05-11",
+      "rf": "2027-05-11",
+      "mean": "2027-05-11",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 29,
+      "order_id": "SYN-8215906924869924933-000140",
+      "actual": "2027-05-17",
+      "rf": "2027-05-17",
+      "mean": "2027-05-17",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "high_normal",
+      "replication": 30,
+      "order_id": "SYN-12726417037326627335-000159",
+      "actual": "2027-05-18",
+      "rf": "2027-05-21",
+      "mean": "2027-05-21",
+      "rf_error": 3,
+      "mean_error": 3
+    },
+    {
+      "scenario": "high_high",
+      "replication": 1,
+      "order_id": "SYN-5675737318746245690-000151",
+      "actual": "2027-05-14",
+      "rf": "2027-05-13",
+      "mean": "2027-05-13",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "high_high",
+      "replication": 2,
+      "order_id": "SYN-3058562051540196686-000154",
+      "actual": "2027-06-08",
+      "rf": "2027-06-01",
+      "mean": "2027-06-01",
+      "rf_error": -7,
+      "mean_error": -7
+    },
+    {
+      "scenario": "high_high",
+      "replication": 3,
+      "order_id": "SYN-3864419857869557181-000154",
+      "actual": "2027-05-12",
+      "rf": "2027-05-12",
+      "mean": "2027-05-12",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "high_high",
+      "replication": 4,
+      "order_id": "SYN-2576111652798166706-000139",
+      "actual": "2027-05-17",
+      "rf": "2027-05-14",
+      "mean": "2027-05-14",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "high_high",
+      "replication": 5,
+      "order_id": "SYN-3260947258459630597-000150",
+      "actual": "2027-05-24",
+      "rf": "2027-05-17",
+      "mean": "2027-05-17",
+      "rf_error": -7,
+      "mean_error": -7
+    },
+    {
+      "scenario": "high_high",
+      "replication": 6,
+      "order_id": "SYN-3707758555849891923-000157",
+      "actual": "2027-05-17",
+      "rf": "2027-05-14",
+      "mean": "2027-05-14",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "high_high",
+      "replication": 7,
+      "order_id": "SYN-2506690648005139198-000151",
+      "actual": "2027-05-14",
+      "rf": "2027-05-13",
+      "mean": "2027-05-13",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "high_high",
+      "replication": 8,
+      "order_id": "SYN-12049038647178422479-000152",
+      "actual": "2027-05-21",
+      "rf": "2027-05-17",
+      "mean": "2027-05-17",
+      "rf_error": -4,
+      "mean_error": -4
+    },
+    {
+      "scenario": "high_high",
+      "replication": 9,
+      "order_id": "SYN-1151442827604056612-000153",
+      "actual": "2027-05-13",
+      "rf": "2027-04-30",
+      "mean": "2027-04-30",
+      "rf_error": -13,
+      "mean_error": -13
+    },
+    {
+      "scenario": "high_high",
+      "replication": 10,
+      "order_id": "SYN-11138691191269497829-000148",
+      "actual": "2027-05-24",
+      "rf": "2027-05-21",
+      "mean": "2027-05-21",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "high_high",
+      "replication": 11,
+      "order_id": "SYN-4993470147383994153-000144",
+      "actual": "2027-05-04",
+      "rf": "2027-05-04",
+      "mean": "2027-05-04",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "high_high",
+      "replication": 12,
+      "order_id": "SYN-6603809445614459482-000147",
+      "actual": "2027-05-13",
+      "rf": "2027-05-12",
+      "mean": "2027-05-12",
+      "rf_error": -1,
+      "mean_error": -1
+    },
+    {
+      "scenario": "high_high",
+      "replication": 13,
+      "order_id": "SYN-7528480235927272196-000155",
+      "actual": "2027-05-26",
+      "rf": "2027-05-24",
+      "mean": "2027-05-24",
+      "rf_error": -2,
+      "mean_error": -2
+    },
+    {
+      "scenario": "high_high",
+      "replication": 14,
+      "order_id": "SYN-8379215268865709647-000140",
+      "actual": "2027-05-06",
+      "rf": "2027-05-11",
+      "mean": "2027-05-11",
+      "rf_error": 5,
+      "mean_error": 5
+    },
+    {
+      "scenario": "high_high",
+      "replication": 15,
+      "order_id": "SYN-4802627186210344198-000147",
+      "actual": "2027-05-04",
+      "rf": "2027-05-04",
+      "mean": "2027-05-04",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "high_high",
+      "replication": 16,
+      "order_id": "SYN-9901357013503172054-000151",
+      "actual": "2027-05-04",
+      "rf": "2027-05-04",
+      "mean": "2027-05-04",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "high_high",
+      "replication": 17,
+      "order_id": "SYN-3983388905991103360-000150",
+      "actual": "2027-05-26",
+      "rf": "2027-05-21",
+      "mean": "2027-05-21",
+      "rf_error": -5,
+      "mean_error": -5
+    },
+    {
+      "scenario": "high_high",
+      "replication": 18,
+      "order_id": "SYN-14619889499881125847-000158",
+      "actual": "2027-05-17",
+      "rf": "2027-05-18",
+      "mean": "2027-05-18",
+      "rf_error": 1,
+      "mean_error": 1
+    },
+    {
+      "scenario": "high_high",
+      "replication": 19,
+      "order_id": "SYN-11511666366745786977-000151",
+      "actual": "2027-06-03",
+      "rf": "2027-05-31",
+      "mean": "2027-05-31",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "high_high",
+      "replication": 20,
+      "order_id": "SYN-5154114225160774899-000155",
+      "actual": "2027-05-20",
+      "rf": "2027-05-21",
+      "mean": "2027-05-21",
+      "rf_error": 1,
+      "mean_error": 1
+    },
+    {
+      "scenario": "high_high",
+      "replication": 21,
+      "order_id": "SYN-17901601312100177236-000149",
+      "actual": "2027-05-19",
+      "rf": "2027-05-19",
+      "mean": "2027-05-19",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "high_high",
+      "replication": 22,
+      "order_id": "SYN-1000968234429138663-000155",
+      "actual": "2027-05-25",
+      "rf": "2027-05-18",
+      "mean": "2027-05-18",
+      "rf_error": -7,
+      "mean_error": -7
+    },
+    {
+      "scenario": "high_high",
+      "replication": 23,
+      "order_id": "SYN-6286299878178854021-000151",
+      "actual": "2027-05-20",
+      "rf": "2027-05-17",
+      "mean": "2027-05-17",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "high_high",
+      "replication": 24,
+      "order_id": "SYN-17477219781996140497-000138",
+      "actual": "2027-05-21",
+      "rf": "2027-05-18",
+      "mean": "2027-05-18",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "high_high",
+      "replication": 25,
+      "order_id": "SYN-11722240956946922824-000143",
+      "actual": "2027-05-24",
+      "rf": "2027-05-21",
+      "mean": "2027-05-21",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "high_high",
+      "replication": 26,
+      "order_id": "SYN-9819211983309024254-000168",
+      "actual": "2027-06-18",
+      "rf": "2027-06-03",
+      "mean": "2027-06-03",
+      "rf_error": -15,
+      "mean_error": -15
+    },
+    {
+      "scenario": "high_high",
+      "replication": 27,
+      "order_id": "SYN-1040866359216514848-000157",
+      "actual": "2027-05-20",
+      "rf": "2027-05-17",
+      "mean": "2027-05-17",
+      "rf_error": -3,
+      "mean_error": -3
+    },
+    {
+      "scenario": "high_high",
+      "replication": 28,
+      "order_id": "SYN-3469191998836707242-000146",
+      "actual": "2027-05-17",
+      "rf": "2027-05-17",
+      "mean": "2027-05-17",
+      "rf_error": 0,
+      "mean_error": 0
+    },
+    {
+      "scenario": "high_high",
+      "replication": 29,
+      "order_id": "SYN-8215906924869924933-000140",
+      "actual": "2027-05-14",
+      "rf": "2027-05-17",
+      "mean": "2027-05-17",
+      "rf_error": 3,
+      "mean_error": 3
+    },
+    {
+      "scenario": "high_high",
+      "replication": 30,
+      "order_id": "SYN-12726417037326627335-000159",
+      "actual": "2027-05-17",
+      "rf": "2027-05-17",
+      "mean": "2027-05-17",
+      "rf_error": 0,
+      "mean_error": 0
+    }
+  ]
+}
