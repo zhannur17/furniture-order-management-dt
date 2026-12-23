@@ -1,0 +1,8 @@
+production_id,item,sales_order,first_machining_posting,last_painting_posting,last_packing_posting,observed_days_machining_to_packing,paint_to_pack_calendar_gap_days,events,id_stable_across_original_file,quantity_min,quantity_max,quantity_varies,prediction_days,baseline_days
+POR-11044921,stool,SOJ-12003924,2023-06-01,2023-08-08,2023-08-17,77,9,5,True,1.0,1.0,False,63.886196428571424,49.0
+POR-11044924,banquette,SOJ-12003924,2023-06-01,2023-08-08,2023-09-21,112,44,5,True,1.0,1.0,False,63.886196428571424,49.0
+POR-11044935,banquette,SOJ-12003892,2023-06-30,2023-08-08,2023-08-08,39,0,5,True,1.0,1.0,False,63.31574999999999,49.0
+POR-11045059,arm chair,SOJ-12003892,2023-06-30,2023-08-08,2023-08-08,39,0,5,True,2.0,2.0,False,63.033999999999985,49.0
+POR-11045135,arm chair,SOJ-12003924,2023-06-30,2023-08-08,2023-08-20,51,12,5,True,1.0,1.0,False,62.999666666666656,49.0
+POR-11045237,stand,SSO-12158884,2023-07-17,2023-07-30,2023-08-01,15,2,4,True,2.0,2.0,False,63.92052976190475,49.0
+POR-11045311,dining side chair,SSO-12118290,2023-08-16,2023-08-30,2023-09-04,19,5,5,True,14.0,14.0,False,28.926339285714285,49.0

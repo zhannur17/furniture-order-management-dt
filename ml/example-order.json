@@ -1,0 +1,10 @@
+{
+  "as_of": "2026-12-17T09:00:00+05:00",
+  "scenario": "before",
+  "coating_min_drying_hours": {"painted": 48},
+  "station_capacities": {"drying": 2},
+  "items": [
+    {"id": "chair-batch", "source_item": "arm chair", "units": 2, "quantity_source_units": 2, "finish": "painted"},
+    {"id": "mirror-batch", "source_item": "mirror", "units": 1, "quantity_source_units": 1, "finish": "painted"}
+  ]
+}

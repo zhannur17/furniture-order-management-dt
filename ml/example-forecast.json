@@ -1,0 +1,399 @@
+{
+  "method": "experimental_random_forest_plus_simpy",
+  "forecast_completion": "2027-02-22T20:00:41.485714+05:00",
+  "simpy_completion": "2026-12-21T11:51:55.712030+05:00",
+  "ml_order_completion": "2027-02-22T20:00:41.485714+05:00",
+  "aggregation_rule": "max(SimPy resource/calendar completion, experimental ML completion across items)",
+  "order_ml": [
+    {
+      "item_id": "chair-batch",
+      "predicted_total_calendar_days": 61.42063492063491,
+      "completion": "2027-02-16T19:05:42.857143+05:00",
+      "coverage": "experimental observed machining-to-packing target",
+      "finish_not_a_learned_feature": true
+    },
+    {
+      "item_id": "mirror-batch",
+      "predicted_total_calendar_days": 67.45881349206347,
+      "completion": "2027-02-22T20:00:41.485714+05:00",
+      "coverage": "experimental observed machining-to-packing target",
+      "finish_not_a_learned_feature": true
+    }
+  ],
+  "stage_predictions_minutes": {
+    "cutting": 84.86146970565362,
+    "assembly": 34.74113300236701,
+    "puttying": 3.8328112231142866,
+    "sanding": 10.877151321009178,
+    "painting": 26.759310964949545,
+    "drying": 240.1626705086123,
+    "packing": 10.856657615724295
+  },
+  "timeline": [
+    {
+      "item_id": "chair-batch",
+      "unit": 1,
+      "stage": "cutting",
+      "start": "2026-12-17T09:00:00+05:00",
+      "finish": "2026-12-17T10:24:51.688182+05:00",
+      "hours": 1.4143578284275604,
+      "passive": false,
+      "work_segments": [
+        {
+          "start": "2026-12-17T09:00:00+05:00",
+          "finish": "2026-12-17T10:24:51.688182+05:00",
+          "hours": 1.4143578284275604
+        }
+      ],
+      "duration_source": "ML stage model"
+    },
+    {
+      "item_id": "chair-batch",
+      "unit": 1,
+      "stage": "assembly",
+      "start": "2026-12-17T10:24:51.688182+05:00",
+      "finish": "2026-12-17T10:59:36.156162+05:00",
+      "hours": 0.5790188833727835,
+      "passive": false,
+      "work_segments": [
+        {
+          "start": "2026-12-17T10:24:51.688182+05:00",
+          "finish": "2026-12-17T10:59:36.156162+05:00",
+          "hours": 0.5790188833727835
+        }
+      ],
+      "duration_source": "ML stage model"
+    },
+    {
+      "item_id": "chair-batch",
+      "unit": 1,
+      "stage": "puttying",
+      "start": "2026-12-17T10:59:36.156162+05:00",
+      "finish": "2026-12-17T11:03:26.124836+05:00",
+      "hours": 0.06388018705190478,
+      "passive": false,
+      "work_segments": [
+        {
+          "start": "2026-12-17T10:59:36.156162+05:00",
+          "finish": "2026-12-17T11:03:26.124836+05:00",
+          "hours": 0.06388018705190478
+        }
+      ],
+      "duration_source": "ML stage model"
+    },
+    {
+      "item_id": "chair-batch",
+      "unit": 1,
+      "stage": "sanding",
+      "start": "2026-12-17T11:03:26.124836+05:00",
+      "finish": "2026-12-17T11:14:18.753915+05:00",
+      "hours": 0.18128585535015296,
+      "passive": false,
+      "work_segments": [
+        {
+          "start": "2026-12-17T11:03:26.124836+05:00",
+          "finish": "2026-12-17T11:14:18.753915+05:00",
+          "hours": 0.18128585535015296
+        }
+      ],
+      "duration_source": "ML stage model"
+    },
+    {
+      "item_id": "chair-batch",
+      "unit": 1,
+      "stage": "painting",
+      "start": "2026-12-17T11:14:18.753915+05:00",
+      "finish": "2026-12-17T11:41:04.312573+05:00",
+      "hours": 0.4459885160824924,
+      "passive": false,
+      "work_segments": [
+        {
+          "start": "2026-12-17T11:14:18.753915+05:00",
+          "finish": "2026-12-17T11:41:04.312573+05:00",
+          "hours": 0.4459885160824924
+        }
+      ],
+      "duration_source": "ML stage model"
+    },
+    {
+      "item_id": "chair-batch",
+      "unit": 2,
+      "stage": "cutting",
+      "start": "2026-12-17T10:24:51.688182+05:00",
+      "finish": "2026-12-17T11:49:43.376365+05:00",
+      "hours": 1.4143578284275604,
+      "passive": false,
+      "work_segments": [
+        {
+          "start": "2026-12-17T10:24:51.688182+05:00",
+          "finish": "2026-12-17T11:49:43.376365+05:00",
+          "hours": 1.4143578284275604
+        }
+      ],
+      "duration_source": "ML stage model"
+    },
+    {
+      "item_id": "chair-batch",
+      "unit": 2,
+      "stage": "assembly",
+      "start": "2026-12-17T11:49:43.376365+05:00",
+      "finish": "2026-12-17T12:24:27.844345+05:00",
+      "hours": 0.5790188833727835,
+      "passive": false,
+      "work_segments": [
+        {
+          "start": "2026-12-17T11:49:43.376365+05:00",
+          "finish": "2026-12-17T12:24:27.844345+05:00",
+          "hours": 0.5790188833727835
+        }
+      ],
+      "duration_source": "ML stage model"
+    },
+    {
+      "item_id": "chair-batch",
+      "unit": 2,
+      "stage": "puttying",
+      "start": "2026-12-17T12:24:27.844345+05:00",
+      "finish": "2026-12-17T12:28:17.813019+05:00",
+      "hours": 0.06388018705190478,
+      "passive": false,
+      "work_segments": [
+        {
+          "start": "2026-12-17T12:24:27.844345+05:00",
+          "finish": "2026-12-17T12:28:17.813019+05:00",
+          "hours": 0.06388018705190478
+        }
+      ],
+      "duration_source": "ML stage model"
+    },
+    {
+      "item_id": "chair-batch",
+      "unit": 2,
+      "stage": "sanding",
+      "start": "2026-12-17T12:28:17.813019+05:00",
+      "finish": "2026-12-17T12:39:10.442098+05:00",
+      "hours": 0.18128585535015296,
+      "passive": false,
+      "work_segments": [
+        {
+          "start": "2026-12-17T12:28:17.813019+05:00",
+          "finish": "2026-12-17T12:39:10.442098+05:00",
+          "hours": 0.18128585535015296
+        }
+      ],
+      "duration_source": "ML stage model"
+    },
+    {
+      "item_id": "chair-batch",
+      "unit": 2,
+      "stage": "painting",
+      "start": "2026-12-17T12:39:10.442098+05:00",
+      "finish": "2026-12-17T13:05:56.000756+05:00",
+      "hours": 0.4459885160824924,
+      "passive": false,
+      "work_segments": [
+        {
+          "start": "2026-12-17T12:39:10.442098+05:00",
+          "finish": "2026-12-17T13:05:56.000756+05:00",
+          "hours": 0.4459885160824924
+        }
+      ],
+      "duration_source": "ML stage model"
+    },
+    {
+      "item_id": "mirror-batch",
+      "unit": 1,
+      "stage": "cutting",
+      "start": "2026-12-17T11:49:43.376365+05:00",
+      "finish": "2026-12-17T13:14:35.064547+05:00",
+      "hours": 1.4143578284275604,
+      "passive": false,
+      "work_segments": [
+        {
+          "start": "2026-12-17T11:49:43.376365+05:00",
+          "finish": "2026-12-17T13:14:35.064547+05:00",
+          "hours": 1.4143578284275604
+        }
+      ],
+      "duration_source": "ML stage model"
+    },
+    {
+      "item_id": "mirror-batch",
+      "unit": 1,
+      "stage": "assembly",
+      "start": "2026-12-17T13:14:35.064547+05:00",
+      "finish": "2026-12-17T13:49:19.532527+05:00",
+      "hours": 0.5790188833727835,
+      "passive": false,
+      "work_segments": [
+        {
+          "start": "2026-12-17T13:14:35.064547+05:00",
+          "finish": "2026-12-17T13:49:19.532527+05:00",
+          "hours": 0.5790188833727835
+        }
+      ],
+      "duration_source": "ML stage model"
+    },
+    {
+      "item_id": "mirror-batch",
+      "unit": 1,
+      "stage": "puttying",
+      "start": "2026-12-17T13:49:19.532527+05:00",
+      "finish": "2026-12-17T13:53:09.501201+05:00",
+      "hours": 0.06388018705190478,
+      "passive": false,
+      "work_segments": [
+        {
+          "start": "2026-12-17T13:49:19.532527+05:00",
+          "finish": "2026-12-17T13:53:09.501201+05:00",
+          "hours": 0.06388018705190478
+        }
+      ],
+      "duration_source": "ML stage model"
+    },
+    {
+      "item_id": "mirror-batch",
+      "unit": 1,
+      "stage": "sanding",
+      "start": "2026-12-17T13:53:09.501201+05:00",
+      "finish": "2026-12-17T14:04:02.130280+05:00",
+      "hours": 0.18128585535015296,
+      "passive": false,
+      "work_segments": [
+        {
+          "start": "2026-12-17T13:53:09.501201+05:00",
+          "finish": "2026-12-17T14:04:02.130280+05:00",
+          "hours": 0.18128585535015296
+        }
+      ],
+      "duration_source": "ML stage model"
+    },
+    {
+      "item_id": "mirror-batch",
+      "unit": 1,
+      "stage": "painting",
+      "start": "2026-12-17T14:04:02.130280+05:00",
+      "finish": "2026-12-17T14:30:47.688938+05:00",
+      "hours": 0.4459885160824924,
+      "passive": false,
+      "work_segments": [
+        {
+          "start": "2026-12-17T14:04:02.130280+05:00",
+          "finish": "2026-12-17T14:30:47.688938+05:00",
+          "hours": 0.4459885160824924
+        }
+      ],
+      "duration_source": "ML stage model"
+    },
+    {
+      "item_id": "chair-batch",
+      "unit": 1,
+      "stage": "drying",
+      "start": "2026-12-17T11:41:04.312573+05:00",
+      "finish": "2026-12-19T11:41:04.312573+05:00",
+      "hours": 48.0,
+      "passive": true,
+      "work_segments": [],
+      "duration_source": "ML stage model + configured coating minimum"
+    },
+    {
+      "item_id": "chair-batch",
+      "unit": 2,
+      "stage": "drying",
+      "start": "2026-12-17T13:05:56.000756+05:00",
+      "finish": "2026-12-19T13:05:56.000756+05:00",
+      "hours": 48.0,
+      "passive": true,
+      "work_segments": [],
+      "duration_source": "ML stage model + configured coating minimum"
+    },
+    {
+      "item_id": "chair-batch",
+      "unit": 1,
+      "stage": "packing",
+      "start": "2026-12-21T09:00:00+05:00",
+      "finish": "2026-12-21T09:10:51.399457+05:00",
+      "hours": 0.18094429359540493,
+      "passive": false,
+      "work_segments": [
+        {
+          "start": "2026-12-21T09:00:00+05:00",
+          "finish": "2026-12-21T09:10:51.399457+05:00",
+          "hours": 0.18094429359540493
+        }
+      ],
+      "duration_source": "ML stage model"
+    },
+    {
+      "item_id": "chair-batch",
+      "unit": 2,
+      "stage": "packing",
+      "start": "2026-12-21T09:10:51.399457+05:00",
+      "finish": "2026-12-21T09:21:42.798914+05:00",
+      "hours": 0.18094429359540493,
+      "passive": false,
+      "work_segments": [
+        {
+          "start": "2026-12-21T09:10:51.399457+05:00",
+          "finish": "2026-12-21T09:21:42.798914+05:00",
+          "hours": 0.18094429359540493
+        }
+      ],
+      "duration_source": "ML stage model"
+    },
+    {
+      "item_id": "mirror-batch",
+      "unit": 1,
+      "stage": "drying",
+      "start": "2026-12-19T11:41:04.312573+05:00",
+      "finish": "2026-12-21T11:41:04.312573+05:00",
+      "hours": 48.0,
+      "passive": true,
+      "work_segments": [],
+      "duration_source": "ML stage model + configured coating minimum"
+    },
+    {
+      "item_id": "mirror-batch",
+      "unit": 1,
+      "stage": "packing",
+      "start": "2026-12-21T11:41:04.312573+05:00",
+      "finish": "2026-12-21T11:51:55.712030+05:00",
+      "hours": 0.18094429359540493,
+      "passive": false,
+      "work_segments": [
+        {
+          "start": "2026-12-21T11:41:04.312573+05:00",
+          "finish": "2026-12-21T11:51:55.712030+05:00",
+          "hours": 0.18094429359540493
+        }
+      ],
+      "duration_source": "ML stage model"
+    }
+  ],
+  "simulation": {
+    "engine": "SimPy",
+    "runs": 1,
+    "shift": "Mon-Fri 09:00-17:00 Asia/Almaty",
+    "workers": "Dedicated worker per active station slot",
+    "drying": "Passive 24/7 with finite rack capacity"
+  },
+  "assumptions": {
+    "coating_min_drying_hours": {
+      "painted": 48
+    },
+    "station_capacities": {
+      "cutting": 1,
+      "assembly": 1,
+      "puttying": 1,
+      "sanding": 1,
+      "painting": 1,
+      "drying": 2,
+      "packing": 1
+    },
+    "cross_factory_combination": true,
+    "stage_lead_times_used_as_service_time_proxy": true,
+    "active_operation_preemption": "Pause at shift end; machine reserved until continuation.",
+    "work_in_progress": "Only route prefix completed; in-progress partial work and external backlog not represented."
+  },
+  "validation_status": "Experimental. End-to-end accuracy unmeasured; actual drying completion not present in order training labels."
+}
