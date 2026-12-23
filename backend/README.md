@@ -2,6 +2,8 @@
 
 The DIP-19 backend stores showroom orders and their delivery estimates in PostgreSQL. A manager can estimate an order, choose a commitment date, and follow the order through production.
 
+The initial estimator uses synthetic station times. This version has no dependency on the later digital twin or trained models. The schema reserves an optional JSONB document for future production records. On startup, existing rows without a document retain SQL NULL.
+
 To start the showroom interface with the API, use the [full-stack instructions](../README.md#run-the-showroom-locally) from the repository root.
 
 ## Run with Docker Compose

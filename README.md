@@ -4,6 +4,20 @@ Diploma project, Software Engineering
 
 Zhannur Meirambek, Ayazhan Orynbasar, group SE-2412.
 
+## DIP-19 · Initial backend prototype
+
+This snapshot runs the showroom, FastAPI and PostgreSQL independently. It supports
+drafts, estimates, order confirmation and status changes. On first startup the
+API adds a nullable production record to earlier order tables. Existing orders
+keep their original values. Restarting the API preserves the records.
+
+The prototype calculates example dates using synthetic station assumptions.
+The fitted operation models, SimPy workshop and experimental evaluation belong
+to later tasks. Use this version to test the order workflow only.
+
+Follow the [Docker instructions](#run-the-showroom-locally) below. Run the
+[HTTP tests](backend/tests/test_order_api.py) against a separate test database.
+
 ## Problem
 Customized furniture orders combine many dimensions, materials, components and fittings, so each order is effectively a small engineering task. The delivery date is usually promised in the showroom before anyone has checked factory capacity and material availability. This leads to missed deadlines, rescheduling and expediting.
 

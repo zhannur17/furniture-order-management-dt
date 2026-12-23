@@ -63,6 +63,7 @@ class Order(Base):
     committed_date: Mapped[date | None] = mapped_column(Date)
     confirmed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     completed_date: Mapped[date | None] = mapped_column(Date)
+    production: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True), nullable=True)
 
 
 def initialize_schema() -> None:
@@ -70,6 +71,11 @@ def initialize_schema() -> None:
         # Multiple Uvicorn workers may start against the same empty database.
         connection.execute(text("SELECT pg_advisory_xact_lock(19019, 1)"))
         Base.metadata.create_all(connection)
+        # Existing prototype orders have no recorded workshop events.
+        # Keep them intact when preparing the schema for production tracking.
+        connection.execute(text(
+            "ALTER TABLE furniture_orders ADD COLUMN IF NOT EXISTS production JSONB"
+        ))
 
 
 def get_session() -> Iterator[Session]:
