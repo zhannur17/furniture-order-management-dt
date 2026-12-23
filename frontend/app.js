@@ -1,5 +1,5 @@
-import { renderNewOrder } from './new-order.js';
-import { renderOrders, renderFactory } from './overview.js';
+import { renderNewOrder } from './new-order.js?v=cycle4';
+import { renderOrders, renderFactory } from './overview.js?v=cycle4';
 
 const pages = new Map([
   ['new', { title: 'New order', render: renderNewOrder }],
@@ -10,7 +10,8 @@ const pages = new Map([
 async function navigate() {
   const hash = location.hash.slice(1);
   if (hash === 'main-content') return;
-  const route = pages.has(hash) ? hash : 'new';
+  const orderId=/^order\/(ORD-[A-Za-z0-9-]+)$/.exec(hash)?.[1];
+  const route = orderId ? 'orders' : pages.has(hash) ? hash : 'new';
   const page = pages.get(route);
   document.title = `Sylva Twin · ${page.title}`;
   document.querySelector('#title').textContent = page.title;
@@ -25,7 +26,7 @@ async function navigate() {
   document.querySelector('#view').replaceChildren(screen);
   window.scrollTo(0, 0);
   try {
-    await page.render(screen);
+    await page.render(screen,orderId);
   } catch (error) {
     const alert = document.createElement('p');
     alert.className = 'message error';
