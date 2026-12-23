@@ -14,14 +14,9 @@ services:
       timeout: 3s
       retries: 20
   api:
-    build:
-      context: ..
-      dockerfile: backend/Dockerfile
+    build: .
     environment:
       DATABASE_URL: postgresql+psycopg://furniture:furniture@db:5432/furniture
-      SYLVA_FACTORY_RESOURCES_FILE: /srv/state/factory-resources.json
-    volumes:
-      - factory_state:/srv/state
     ports:
       - "127.0.0.1:${API_PORT:-8000}:8000"
     depends_on:
@@ -34,4 +29,3 @@ services:
       retries: 10
 volumes:
   order_data:
-  factory_state:

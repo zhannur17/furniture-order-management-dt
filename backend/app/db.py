@@ -1,13 +1,12 @@
 """PostgreSQL storage for the DIP-19 order workflow."""
 
 import os
-from copy import deepcopy
 from collections.abc import Iterator
 from datetime import date, datetime
 
 from sqlalchemy import (
-    Boolean, CheckConstraint, Date, DateTime, Index, Sequence, String, JSON,
-    create_engine, select, text, inspect,
+    Boolean, CheckConstraint, Date, DateTime, Index, Sequence, String,
+    create_engine, select, text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
@@ -24,9 +23,9 @@ def database_url() -> str:
     return url
 
 
-LOCAL_SQLITE = database_url().startswith("sqlite")
-engine = create_engine(database_url(), pool_pre_ping=True, connect_args={"check_same_thread": False, "timeout": 15} if LOCAL_SQLITE else {"connect_timeout": 5})
-JSON_VALUE = JSON if LOCAL_SQLITE else JSONB
+engine = create_engine(
+    database_url(), pool_pre_ping=True, connect_args={"connect_timeout": 5}
+)
 
 
 class Base(DeclarativeBase):
@@ -53,33 +52,30 @@ class Order(Base):
 
     order_id: Mapped[str] = mapped_column(String, primary_key=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
-    customer: Mapped[dict] = mapped_column(JSON_VALUE)
+    customer: Mapped[dict] = mapped_column(JSONB)
     requested_date: Mapped[date] = mapped_column(Date)
-    items: Mapped[list] = mapped_column(JSON_VALUE)
+    items: Mapped[list] = mapped_column(JSONB)
     allow_backorder: Mapped[bool] = mapped_column(Boolean)
     status: Mapped[str] = mapped_column(String)
     # SQL NULL marks drafts and omitted comparisons.
-    estimate: Mapped[dict | None] = mapped_column(JSON_VALUE(none_as_null=True))
-    comparison: Mapped[dict | None] = mapped_column(JSON_VALUE(none_as_null=True))
+    estimate: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
+    comparison: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
     committed_date: Mapped[date | None] = mapped_column(Date)
     confirmed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     completed_date: Mapped[date | None] = mapped_column(Date)
-    production: Mapped[dict | None] = mapped_column(JSON_VALUE(none_as_null=True), nullable=True)
+    production: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True), nullable=True)
 
 
 def initialize_schema() -> None:
     with engine.begin() as connection:
         # Multiple Uvicorn workers may start against the same empty database.
-        if not LOCAL_SQLITE:
-            connection.execute(text("SELECT pg_advisory_xact_lock(19019, 1)"))
+        connection.execute(text("SELECT pg_advisory_xact_lock(19019, 1)"))
         Base.metadata.create_all(connection)
-        # create_all preserves existing tables; add the nullable document without
-        # deleting or backfilling any existing order or execution timestamps.
-        if 'production' not in {column['name'] for column in inspect(connection).get_columns('furniture_orders')}:
-            connection.execute(text('ALTER TABLE furniture_orders ADD COLUMN production ' + ('JSON' if LOCAL_SQLITE else 'JSONB')))
-        if LOCAL_SQLITE:
-            connection.execute(text("CREATE TABLE IF NOT EXISTS local_order_counter (id INTEGER PRIMARY KEY, value INTEGER NOT NULL)"))
-            connection.execute(text("INSERT OR IGNORE INTO local_order_counter (id,value) VALUES (1,0)"))
+        # Existing prototype orders have no recorded workshop events.
+        # Keep them intact when preparing the schema for production tracking.
+        connection.execute(text(
+            "ALTER TABLE furniture_orders ADD COLUMN IF NOT EXISTS production JSONB"
+        ))
 
 
 def get_session() -> Iterator[Session]:
@@ -90,36 +86,11 @@ def get_session() -> Iterator[Session]:
 def lock_workload(session: Session) -> None:
     # Confirmations on different rows compete for the same material stock.
     # The next statement sees committed changes after the previous holder exits.
-    if not LOCAL_SQLITE:
-        session.execute(text("SELECT pg_advisory_xact_lock(19019, 2)"))
+    session.execute(text("SELECT pg_advisory_xact_lock(19019, 2)"))
 
 
-def active_items(session: Session, exclude_id: str | None = None, *, profile_id: str | None = None, exclude_profiles: bool = False) -> list[list[dict]]:
-    query = select(Order).where(Order.status.in_(("confirmed", "in_production")))
-    if profile_id is not None:
-        query=query.where(Order.estimate['model_info']['resource_configuration']['profile_id'].as_string()==profile_id)
-    if exclude_profiles:
-        query=query.where(Order.estimate['model_info']['resource_configuration']['profile_id'].as_string().is_(None))
+def active_items(session: Session, exclude_id: str | None = None) -> list[list[dict]]:
+    query = select(Order.items).where(Order.status.in_(("confirmed", "in_production")))
     if exclude_id is not None:
         query = query.where(Order.order_id != exclude_id)
-    result=[]
-    for order in session.scalars(query.order_by(Order.confirmed_at, Order.order_id)):
-        items=deepcopy(order.items)
-        production=order.production or {}
-        completed=[]
-        active=None
-        # Only a contiguous, explicitly completed prefix is removed from queue
-        # demand. A legacy "in production" status alone proves no completion.
-        for stage in production.get('stages',[]):
-            if stage.get('status')=='completed' and active is None:
-                completed.append(stage['stage'])
-            else:
-                active=stage if stage.get('status')=='active' else None
-                break
-        for item in items:
-            item['_completed_stages']=completed
-            item['_active_stage']=active.get('stage') if active else None
-            item['_active_stage_started_at']=active.get('started_at') if active else None
-            item['_active_stage_not_before']=active.get('not_before') if active else None
-        result.append(items)
-    return result
+    return list(session.scalars(query.order_by(Order.confirmed_at, Order.order_id)))

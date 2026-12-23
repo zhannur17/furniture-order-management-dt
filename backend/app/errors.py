@@ -6,7 +6,6 @@ from sqlalchemy.exc import OperationalError, TimeoutError as PoolTimeout
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .estimation import MaterialShortage
-from .ml_duration import ModelUnavailable
 
 
 class ErrorInfo(BaseModel):
@@ -48,10 +47,6 @@ def field_path(location) -> str:
 
 
 def install_handlers(app: FastAPI) -> None:
-    @app.exception_handler(ModelUnavailable)
-    async def model_unavailable(request: Request, exc: ModelUnavailable):
-        return error_response(503, 'model_unavailable', str(exc))
-
     @app.exception_handler(RequestValidationError)
     async def invalid_request(request: Request, exc: RequestValidationError):
         errors = exc.errors()
